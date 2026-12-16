@@ -15,7 +15,7 @@ async function main() {
   // 1. Admin & Demo Member + 7 Public Verified Members
   const admin = await prisma.user.upsert({
     where: { email: "admin@qtcci.org.au" },
-    update: {},
+    update: { avatarUrl: "/images/board/tugrul-durali.jpg" },
     create: {
       email: "admin@qtcci.org.au",
       passwordHash: adminHash,
@@ -35,7 +35,7 @@ async function main() {
       phone: "1300 284 268",
       website: "https://qtcci.org.au",
       linkedinUrl: "https://www.linkedin.com/in/tugrul-durali-b70b741b/",
-      avatarUrl: "/images/board/tugrul-durali.png",
+      avatarUrl: "/images/board/tugrul-durali.jpg",
       isDirectoryPublic: true,
       joinedAt: now,
       expiresAt: nextYear,
@@ -86,7 +86,7 @@ async function main() {
       country: "Australia",
       tradeFocus: "Legal Advisory · Education · Corporate Structuring",
       linkedinUrl: "https://www.linkedin.com/in/cem-ercan-729937203/",
-      avatarUrl: "/images/board/cem-ercan.jpg",
+      avatarUrl: "/images/board/cem-ercan.webp",
     },
     {
       email: "hasan@qtcci.org.au",

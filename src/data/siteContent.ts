@@ -142,7 +142,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
     qualificationsTr: "Veteriner Hekimliği Doktorası (DVM)",
     email: "president@qtcci.org.au",
     linkedinUrl: "https://www.linkedin.com/in/tugrul-durali-b70b741b/",
-    imageUrl: "/images/board/tugrul-durali.png",
+    imageUrl: "/images/board/tugrul-durali.jpg",
   },
   {
     id: "cem-ercan",
@@ -155,7 +155,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
     qualificationsTr: "Hukuk Lisansı (LLB), Hukuk Uygulamaları Yüksek Lisans Diploması",
     email: "cem@qtcci.org.au",
     linkedinUrl: "https://www.linkedin.com/in/cem-ercan-729937203/",
-    imageUrl: "/images/board/cem-ercan.jpg",
+    imageUrl: "/images/board/cem-ercan.webp",
   },
   {
     id: "hasan-basyigit",

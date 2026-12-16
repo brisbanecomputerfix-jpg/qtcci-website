@@ -37,11 +37,13 @@ export default function AboutPage() {
                 className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between"
               >
                 <div>
-                  <div className="aspect-[4/4.3] bg-slate-100 overflow-hidden relative">
+                  <div className="aspect-[3/4] bg-slate-100 overflow-hidden relative">
                     <img
                       src={member.imageUrl}
                       alt={member.name}
-                      className="w-full h-full object-cover object-top"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-[50%_15%]"
                     />
                   </div>
                   <div className="p-5">

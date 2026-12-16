@@ -182,7 +182,7 @@ function DirectoryContent() {
                             <img
                               src={m.avatarUrl}
                               alt={m.fullName}
-                              className="w-12 h-12 rounded-full object-cover border border-slate-200"
+                              className="w-12 h-12 rounded-full object-cover object-top border border-slate-200"
                             />
                           ) : (
                             <div className="w-12 h-12 rounded-full bg-[#0B1F3A] text-[#F3E8CE] flex items-center justify-center font-serif-display font-bold text-lg">
