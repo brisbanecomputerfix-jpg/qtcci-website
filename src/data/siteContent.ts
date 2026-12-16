@@ -194,7 +194,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
     qualificationsTr: "Uluslararası İlişkiler Yüksek Lisansı",
     email: "aykut@qtcci.org.au",
     linkedinUrl: "https://www.linkedin.com/in/aykutkalmaz/",
-    imageUrl: "/images/board/aykut-kalmaz.jpg",
+    imageUrl: "/images/board/aykut-kalmaz.webp",
   },
   {
     id: "sam-yilmaz",

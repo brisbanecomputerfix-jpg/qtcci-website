@@ -44,7 +44,7 @@ async function main() {
 
   const demoMember = await prisma.user.upsert({
     where: { email: "member@qtcci.org.au" },
-    update: {},
+    update: { avatarUrl: "/images/board/aykut-kalmaz.webp" },
     create: {
       email: "member@qtcci.org.au",
       passwordHash: memberHash,
@@ -64,7 +64,7 @@ async function main() {
       phone: "+61 400 123 456",
       website: "https://qtcci.org.au",
       linkedinUrl: "https://www.linkedin.com/in/aykutkalmaz/",
-      avatarUrl: "/images/board/aykut-kalmaz.jpg",
+      avatarUrl: "/images/board/aykut-kalmaz.webp",
       isDirectoryPublic: true,
       joinedAt: now,
       expiresAt: nextYear,
