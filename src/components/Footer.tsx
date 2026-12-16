@@ -18,7 +18,7 @@ export function Footer() {
             <img
               src="/images/brand/qtcci-logo.png"
               alt="QTCCI Logo"
-              className="h-14 w-14 rounded-full bg-white p-1 object-contain"
+              className="h-16 w-16 rounded-full bg-white p-1.5 object-contain ring-2 ring-[#C89B3C]/60"
             />
             <div>
               <p className="font-serif-display text-xl font-bold text-white">

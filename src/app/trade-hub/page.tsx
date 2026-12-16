@@ -119,7 +119,7 @@ export default function TradeHubPage() {
       />
 
       {/* Sticky Quick-Jump Bar */}
-      <div className="bg-white border-b border-slate-200 sticky top-20 z-30">
+      <div className="bg-white border-b border-slate-200 sticky top-[104px] lg:top-10 z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center gap-2.5">
           <a
             href="#brisbane-2032"

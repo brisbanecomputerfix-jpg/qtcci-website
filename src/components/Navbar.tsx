@@ -3,203 +3,290 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ShieldCheck, UserCircle2, X } from "lucide-react";
+import {
+  Award,
+  Briefcase,
+  Building2,
+  Calendar,
+  Compass,
+  Handshake,
+  Home,
+  Info,
+  LogOut,
+  Mail,
+  Menu,
+  Newspaper,
+  ShieldCheck,
+  UserCircle2,
+  X,
+} from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { useAuth } from "./AuthProvider";
 
-export function Navbar() {
-  const pathname = usePathname();
-  const { t } = useLanguage();
-  const { user, logout } = useAuth();
-  const [mobileOpen, setMobileOpen] = useState(false);
+interface NavGroup {
+  headingEn: string;
+  headingTr: string;
+  items: Array<{
+    href: string;
+    labelKey:
+      | "home"
+      | "about"
+      | "services"
+      | "seminars"
+      | "news"
+      | "contact"
+      | "tradeHub"
+      | "directory"
+      | "tradeBoard"
+      | "membership";
+    icon: React.ComponentType<{ className?: string }>;
+    badge?: string;
+  }>;
+}
 
-  const links = [
-    { href: "/", label: t.nav.home },
-    { href: "/about", label: t.nav.about },
-    { href: "/services", label: t.nav.services },
-    { href: "/seminars", label: t.nav.seminars },
-    { href: "/directory", label: t.nav.directory },
-    { href: "/trade-hub", label: t.nav.tradeHub },
-    { href: "/trade-board", label: t.nav.tradeBoard },
-    { href: "/news", label: t.nav.news },
-    { href: "/membership", label: t.nav.membership },
-    { href: "/contact", label: t.nav.contact },
-  ];
+const NAV_GROUPS: NavGroup[] = [
+  {
+    headingEn: "Chamber",
+    headingTr: "Oda",
+    items: [
+      { href: "/", labelKey: "home", icon: Home },
+      { href: "/about", labelKey: "about", icon: Info },
+      { href: "/services", labelKey: "services", icon: Briefcase },
+      { href: "/seminars", labelKey: "seminars", icon: Calendar },
+      { href: "/news", labelKey: "news", icon: Newspaper },
+      { href: "/contact", labelKey: "contact", icon: Mail },
+    ],
+  },
+  {
+    headingEn: "Trade & Network",
+    headingTr: "Ticaret ve Ağ",
+    items: [
+      { href: "/trade-hub", labelKey: "tradeHub", icon: Compass, badge: "2032" },
+      { href: "/directory", labelKey: "directory", icon: Building2 },
+      { href: "/trade-board", labelKey: "tradeBoard", icon: Handshake },
+      { href: "/membership", labelKey: "membership", icon: Award },
+    ],
+  },
+];
+
+function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+  const pathname = usePathname();
+  const { lang, t } = useLanguage();
+  const { user, logout } = useAuth();
 
   return (
-    <header className="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Logo + Title */}
-        <Link href="/" className="flex items-center gap-3 shrink-0 group">
+    <div className="flex flex-col h-full bg-[#0B1F3A] text-slate-200">
+      {/* Prominent Brand Crest */}
+      <Link
+        href="/"
+        onClick={onNavigate}
+        className="px-5 py-6 border-b border-white/10 flex flex-col items-center text-center group"
+      >
+        <div className="h-24 w-24 rounded-full bg-white p-1.5 shadow-lg ring-2 ring-[#C89B3C]/70 group-hover:scale-105 transition">
           <img
             src="/images/brand/qtcci-logo.png"
-            alt="QTCCI Crest"
-            className="h-12 w-12 rounded-full object-contain border border-slate-200 bg-white p-0.5 group-hover:scale-105 transition"
+            alt="Queensland Turkish Chamber of Commerce & Industry Logo"
+            className="h-full w-full rounded-full object-contain"
           />
-          <div className="leading-tight">
-            <div className="font-serif-display font-bold text-xl tracking-tight text-[#0B1F3A]">
+        </div>
+        <div className="mt-3 font-serif-display font-bold text-2xl tracking-tight text-white">
+          QTCCI
+        </div>
+        <p className="mt-0.5 text-[11px] leading-snug text-slate-300 max-w-[200px]">
+          Queensland Turkish Chamber of Commerce &amp; Industry
+        </p>
+      </Link>
+
+      {/* Grouped Vertical Nav */}
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        {NAV_GROUPS.map((group) => (
+          <div key={group.headingEn}>
+            <div className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-[#C89B3C]">
+              {lang === "tr" ? group.headingTr : group.headingEn}
+            </div>
+            <div className="space-y-1">
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const active =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={onNavigate}
+                    className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
+                      active
+                        ? "bg-[#C8102E] text-white shadow-sm"
+                        : "text-slate-200 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <Icon
+                        className={`w-4 h-4 shrink-0 ${
+                          active ? "text-white" : "text-[#C89B3C]"
+                        }`}
+                      />
+                      <span className="truncate">{t.nav[item.labelKey]}</span>
+                    </span>
+                    {item.badge && (
+                      <span
+                        className={`text-[10px] font-mono-data font-bold px-1.5 py-0.5 rounded ${
+                          active
+                            ? "bg-white/20 text-white"
+                            : "bg-[#F3E8CE]/15 text-[#F3E8CE]"
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </nav>
+
+      {/* Account Footer */}
+      <div className="p-3.5 border-t border-white/10 bg-[#08172C] space-y-2">
+        {user ? (
+          <>
+            <Link
+              href="/portal"
+              onClick={onNavigate}
+              className="flex items-center justify-center gap-2 w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#132B4C] border border-[#C89B3C]/40 text-white hover:bg-[#1a3a66] transition"
+            >
+              <UserCircle2 className="w-4 h-4 text-[#C89B3C]" />
+              {t.nav.portal}
+            </Link>
+            {user.role === "ADMIN" && (
+              <Link
+                href="/admin"
+                onClick={onNavigate}
+                className="flex items-center justify-center gap-2 w-full px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F3E8CE] text-[#0B1F3A] hover:bg-[#ebd9ad] transition"
+              >
+                <ShieldCheck className="w-4 h-4 text-[#C8102E]" />
+                {t.nav.admin}
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                logout();
+                onNavigate?.();
+              }}
+              className="flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              {t.nav.signOut}
+            </button>
+          </>
+        ) : (
+          <>
+            <Link
+              href="/membership#apply"
+              onClick={onNavigate}
+              className="block w-full text-center px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#C8102E] text-white hover:bg-[#9E0B23] shadow-xs transition"
+            >
+              {t.nav.joinUs}
+            </Link>
+            <Link
+              href="/login"
+              onClick={onNavigate}
+              className="block w-full text-center px-4 py-2 rounded-xl text-xs font-semibold border border-white/25 text-slate-200 hover:bg-white/10 hover:text-white transition"
+            >
+              {t.nav.signIn}
+            </Link>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function DesktopSidebar() {
+  return (
+    <aside className="no-print hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 z-40 border-r border-[#C89B3C]/25 shadow-xl">
+      <SidebarContent />
+    </aside>
+  );
+}
+
+export function Navbar() {
+  const { t } = useLanguage();
+  const { user } = useAuth();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  return (
+    <>
+      <header className="no-print lg:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 h-16 flex items-center justify-between gap-3">
+        <Link href="/" className="flex items-center gap-3 min-w-0">
+          <div className="h-12 w-12 rounded-full bg-white p-0.5 border border-[#C89B3C]/60 shadow-xs shrink-0">
+            <img
+              src="/images/brand/qtcci-logo.png"
+              alt="QTCCI Crest"
+              className="h-full w-full rounded-full object-contain"
+            />
+          </div>
+          <div className="min-w-0 leading-tight">
+            <div className="font-serif-display font-bold text-xl text-[#0B1F3A]">
               QTCCI
             </div>
-            <div className="hidden xl:block text-[11px] font-medium text-slate-500 max-w-[230px] leading-snug">
-              Queensland Turkish Chamber of Commerce &amp; Industry
+            <div className="text-[11px] text-slate-500 truncate">
+              QLD Turkish Chamber of Commerce
             </div>
           </div>
         </Link>
 
-        {/* Desktop Links */}
-        <nav className="hidden lg:flex items-center gap-1">
-          {links.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-2 py-2 rounded-lg text-[13px] xl:text-sm font-medium whitespace-nowrap transition ${
-                  active
-                    ? "text-[#C8102E] bg-[#C8102E]/5"
-                    : "text-slate-700 hover:text-[#0B1F3A] hover:bg-slate-100"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Auth Actions */}
-        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {user ? (
-            <>
-              {user.role === "ADMIN" && (
-                <Link
-                  href="/admin"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[#F3E8CE] text-[#0B1F3A] border border-[#C89B3C]/40 hover:bg-[#ebd9ad] transition"
-                >
-                  <ShieldCheck className="w-4 h-4 text-[#C89B3C]" />
-                  {t.nav.admin}
-                </Link>
-              )}
-              <Link
-                href="/portal"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-[#0B1F3A] text-white hover:bg-[#132B4C] transition"
-              >
-                <UserCircle2 className="w-4 h-4 text-[#C89B3C]" />
-                {t.nav.portal}
-              </Link>
-              <button
-                type="button"
-                onClick={logout}
-                className="px-3 py-2 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition cursor-pointer"
-              >
-                {t.nav.signOut}
-              </button>
-            </>
+            <Link
+              href="/portal"
+              className="px-3 py-1.5 rounded-lg bg-[#0B1F3A] text-white text-xs font-semibold"
+            >
+              {t.nav.portal}
+            </Link>
           ) : (
-            <>
-              <Link
-                href="/login"
-                className="px-3.5 py-2 rounded-lg text-sm font-semibold text-[#0B1F3A] hover:bg-slate-100 transition"
-              >
-                {t.nav.signIn}
-              </Link>
-              <Link
-                href="/membership#apply"
-                className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#C8102E] text-white hover:bg-[#9E0B23] shadow-xs transition"
-              >
-                {t.nav.joinUs}
-              </Link>
-            </>
+            <Link
+              href="/membership#apply"
+              className="px-3 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-semibold"
+            >
+              {t.nav.joinUs}
+            </Link>
           )}
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            className="p-2 rounded-lg text-[#0B1F3A] hover:bg-slate-100 border border-slate-200 cursor-pointer"
+            aria-label="Open Navigation Menu"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
         </div>
+      </header>
 
-        {/* Mobile Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((o) => !o)}
-          className="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100"
-          aria-label="Toggle Menu"
-        >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1">
-          {links.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
-                  active
-                    ? "bg-[#C8102E]/10 text-[#C8102E]"
-                    : "text-slate-700 hover:bg-slate-100"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-          <div className="pt-3 border-t border-slate-200 flex flex-col gap-2">
-            {user ? (
-              <>
-                <Link
-                  href="/portal"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#0B1F3A] text-white"
-                >
-                  {t.nav.portal}
-                </Link>
-                {user.role === "ADMIN" && (
-                  <Link
-                    href="/admin"
-                    onClick={() => setMobileOpen(false)}
-                    className="w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#F3E8CE] text-[#0B1F3A]"
-                  >
-                    {t.nav.admin}
-                  </Link>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    logout();
-                    setMobileOpen(false);
-                  }}
-                  className="w-full text-center px-4 py-2 rounded-lg text-sm text-slate-600 border border-slate-200"
-                >
-                  {t.nav.signOut}
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold border border-[#0B1F3A] text-[#0B1F3A]"
-                >
-                  {t.nav.signIn}
-                </Link>
-                <Link
-                  href="/membership#apply"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#C8102E] text-white"
-                >
-                  {t.nav.joinUs}
-                </Link>
-              </>
-            )}
+      {/* Mobile Slide-Over Drawer */}
+      {drawerOpen && (
+        <div className="no-print lg:hidden fixed inset-0 z-50 flex">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            onClick={() => setDrawerOpen(false)}
+          />
+          <div className="relative w-72 max-w-[85vw] h-full shadow-2xl z-10">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(false)}
+              aria-label="Close Menu"
+              className="absolute top-3 right-3 p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 z-20 cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <SidebarContent onNavigate={() => setDrawerOpen(false)} />
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

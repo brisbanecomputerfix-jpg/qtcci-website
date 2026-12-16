@@ -3,7 +3,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { AuthProvider } from "@/components/AuthProvider";
 import { PulseBar } from "@/components/PulseBar";
-import { Navbar } from "@/components/Navbar";
+import { DesktopSidebar, Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { QTCCI_CONTACT } from "@/data/siteContent";
 
@@ -68,10 +68,17 @@ export default function RootLayout({
         />
         <AuthProvider>
           <LanguageProvider>
-            <PulseBar />
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
+            <div className="min-h-screen flex">
+              <DesktopSidebar />
+              <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
+                <div className="sticky top-0 z-30">
+                  <PulseBar />
+                  <Navbar />
+                </div>
+                <main className="flex-1">{children}</main>
+                <Footer />
+              </div>
+            </div>
           </LanguageProvider>
         </AuthProvider>
       </body>
