@@ -7,6 +7,8 @@ export interface BoardMember {
   expertiseTr: string;
   qualificationsEn: string;
   qualificationsTr: string;
+  bioEn?: string;
+  bioTr?: string;
   email: string;
   linkedinUrl?: string;
   imageUrl: string;
@@ -171,17 +173,21 @@ export const BOARD_MEMBERS: BoardMember[] = [
     imageUrl: "/images/board/hasan-basyigit.jpg",
   },
   {
-    id: "erin-aksakal",
-    name: "Erin Betul Aksakal",
-    roleEn: "Secretary – Founding Member",
-    roleTr: "Genel Sekreter – Kurucu Üye",
-    expertiseEn: "ESL Teaching, ELICOS",
-    expertiseTr: "İngilizce Öğretimi (ESL), ELICOS",
-    qualificationsEn: "BA in English Language Teaching",
-    qualificationsTr: "İngilizce Öğretmenliği Lisansı (BA)",
+    id: "nilufer-kurt",
+    name: "Dr Nilufer Kurt",
+    roleEn: "Secretary – Board Member",
+    roleTr: "Genel Sekreter – Yönetim Kurulu Üyesi",
+    expertiseEn: "Mining and Energy",
+    expertiseTr: "Madencilik ve Enerji",
+    qualificationsEn: "BMin, MMinEng, MSustEnergy, PhD",
+    qualificationsTr: "BMin, MMinEng, MSustEnergy, PhD",
+    bioEn:
+      "Principal Project Energy Officer at The University of Queensland with over a decade of international experience across Australia, Canada, Germany, and Türkiye in mineral processing, asset management (including BHP), and clean energy transitions. Holding a PhD in Engineering (RMIT) and a Master of Sustainable Energy (UQ), she bridges technical energy & sustainability leadership with strong community advocacy across Queensland.",
+    bioTr:
+      "Queensland Üniversitesi'nde (UQ) Baş Enerji Proje Uzmanı olarak görev yapan Dr. Nilüfer Kurt; Avustralya, Kanada, Almanya ve Türkiye'de cevher hazırlama, varlık yönetimi (BHP dâhil) ve sürdürülebilir enerji dönüşümü alanlarında on yılı aşkın uluslararası deneyime sahiptir. RMIT Üniversitesi Mühendislik Doktorası ve UQ Sürdürülebilir Enerji Yüksek Lisansı ile teknik uzmanlığını Queensland Türk iş topluluğuna katkı sağlamak için kullanmaktadır.",
     email: "secretary@qtcci.org.au",
-    linkedinUrl: "https://www.linkedin.com/in/erin-b-aksakal-a9a89a92/?originalSubdomain=au",
-    imageUrl: "/images/board/erin-aksakal.jpg",
+    linkedinUrl: "https://www.linkedin.com/in/nilufer-kurt",
+    imageUrl: "/images/board/nilufer-kurt.jpg",
   },
   {
     id: "aykut-kalmaz",

@@ -105,20 +105,20 @@ async function main() {
       avatarUrl: "/images/board/hasan-basyigit.jpg",
     },
     {
-      email: "erin@qtcci.org.au",
-      fullName: "Erin Betul Aksakal",
-      salutation: "Ms",
+      email: "secretary@qtcci.org.au",
+      fullName: "Dr Nilufer Kurt",
+      salutation: "Dr",
       membershipTier: "INDIVIDUAL",
       memberNumber: "QTCCI-2026-0005",
-      companyName: "Queensland ELICOS & Trade Academy",
-      position: "Secretary & Academic Lead",
-      industry: "Education & Training",
-      bio: "Connecting Queensland education providers with Turkish international students and executive English communication programs.",
+      companyName: "The University of Queensland · Energy & Sustainability",
+      position: "Secretary – Board Member & Principal Project Energy Officer",
+      industry: "Mining & Sustainable Energy",
+      bio: "Principal Project Energy Officer at The University of Queensland with over a decade of international experience across Australia, Canada, Germany, and Türkiye in mineral processing, asset management (BHP), ESG reporting, and clean energy transitions. BMin, MMinEng, MSustEnergy, PhD.",
       city: "Brisbane",
       country: "Australia",
-      tradeFocus: "Education Exports · Executive Training",
-      linkedinUrl: "https://www.linkedin.com/in/erin-b-aksakal-a9a89a92/?originalSubdomain=au",
-      avatarUrl: "/images/board/erin-aksakal.jpg",
+      tradeFocus: "Mining · Sustainable Energy · ESG & Decarbonisation",
+      linkedinUrl: "https://www.linkedin.com/in/nilufer-kurt",
+      avatarUrl: "/images/board/nilufer-kurt.jpg",
     },
     {
       email: "fulya@qtcci.org.au",
@@ -182,6 +182,8 @@ async function main() {
       website: "https://qtcci.org.au",
     },
   ];
+
+  await prisma.user.deleteMany({ where: { email: "erin@qtcci.org.au" } });
 
   const createdMembers = [admin, demoMember];
   for (const m of directoryMembers) {

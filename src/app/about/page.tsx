@@ -80,6 +80,12 @@ export default function AboutPage() {
                           </div>
                         </div>
                       </div>
+
+                      {(lang === "tr" ? member.bioTr : member.bioEn) && (
+                        <p className="pt-3 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+                          {lang === "tr" ? member.bioTr : member.bioEn}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
