@@ -203,18 +203,6 @@ export const BOARD_MEMBERS: BoardMember[] = [
     imageUrl: "/images/board/aykut-kalmaz.jpg",
   },
   {
-    id: "fulya-toker",
-    name: "Fulya Calik Toker",
-    roleEn: "Founding Member",
-    roleTr: "Kurucu Üye",
-    expertiseEn: "Strategic Marketing, Business Consulting, Customer Experience",
-    expertiseTr: "Stratejik Pazarlama, İş Danışmanlığı, Müşteri Deneyimi",
-    qualificationsEn: "Master of Business (Advanced Marketing), University of Queensland",
-    qualificationsTr: "İşletme Yüksek Lisansı (İleri Pazarlama), Queensland Üniversitesi",
-    email: "secretary@qtcci.org.au",
-    imageUrl: "/images/board/fulya-toker.jpg",
-  },
-  {
     id: "sam-yilmaz",
     name: "Sam Serdar Yilmaz",
     roleEn: "Founding Member",

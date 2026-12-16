@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { BilateralPulseWidget } from "./BilateralPulseWidget";
-import { MEMBERSHIP_TIERS, PILLARS } from "@/data/siteContent";
+import { BOARD_MEMBERS, MEMBERSHIP_TIERS, PILLARS } from "@/data/siteContent";
 
 interface HomeSeminarPreview {
   id: string;
@@ -151,7 +151,7 @@ export function HomeClient({
 
           <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { value: "8", label: t.mission.stat1Label },
+              { value: String(BOARD_MEMBERS.length), label: t.mission.stat1Label },
               { value: "4", label: t.mission.stat2Label },
               { value: "3", label: t.mission.stat3Label },
               { value: "QLD ⇄ TR", label: t.mission.stat4Label },

@@ -121,21 +121,6 @@ async function main() {
       avatarUrl: "/images/board/nilufer-kurt.jpg",
     },
     {
-      email: "fulya@qtcci.org.au",
-      fullName: "Fulya Calik Toker",
-      salutation: "Ms",
-      membershipTier: "CORPORATE",
-      memberNumber: "QTCCI-2026-0006",
-      companyName: "Meridian Strategic Marketing",
-      position: "Founder & CX Strategist",
-      industry: "Strategic Marketing & Consulting",
-      bio: "Helping Turkish consumer brands enter Australian retail and digital channels with localized positioning and customer experience design.",
-      city: "Brisbane",
-      country: "Australia",
-      tradeFocus: "Market Entry · Brand Strategy · Retail",
-      avatarUrl: "/images/board/fulya-toker.jpg",
-    },
-    {
       email: "sam@qtcci.org.au",
       fullName: "Sam Serdar Yilmaz",
       salutation: "Mr",
@@ -183,9 +168,14 @@ async function main() {
     },
   ];
 
-  await prisma.user.deleteMany({ where: { email: "erin@qtcci.org.au" } });
+  await prisma.user.deleteMany({
+    where: { email: { in: ["erin@qtcci.org.au", "fulya@qtcci.org.au"] } },
+  });
 
-  const createdMembers = [admin, demoMember];
+  const memberByEmail = new Map<string, typeof admin>([
+    [admin.email, admin],
+    [demoMember.email, demoMember],
+  ]);
   for (const m of directoryMembers) {
     const user = await prisma.user.upsert({
       where: { email: m.email },
@@ -214,7 +204,7 @@ async function main() {
         expiresAt: nextYear,
       },
     });
-    createdMembers.push(user);
+    memberByEmail.set(user.email, user);
   }
 
   // 2. Seminars (6 Core Tracks + Networking Evening, set in 2027)
@@ -304,8 +294,8 @@ async function main() {
         "A hands-on masterclass covering market segmentation, distributor pitch decks, and omnichannel B2B demand generation tailored for bilateral trade.",
       descriptionTr:
         "İkili ticaret için pazar segmentasyonu, distribütör sunumları ve çok kanallı B2B talep yaratma üzerine uygulamalı atölye.",
-      speakerName: "Fulya Calik Toker",
-      speakerRole: "QTCCI Founding Member · Strategic Marketing (UQ)",
+      speakerName: "QTCCI Marketing & Trade Advisory Panel",
+      speakerRole: "Bilateral Brand & Market Entry Specialists",
       location: "Brisbane CBD & Livestream",
       isOnline: false,
       startsAt: new Date("2027-05-06T17:30:00+10:00"),
@@ -328,7 +318,7 @@ async function main() {
         "Discover why high-performing trade partners retain long-term contracts in Queensland by aligning communication norms, post-sale support, and customer journey touchpoints.",
       descriptionTr:
         "Queensland'de uzun vadeli ticari ortaklıkların arkasındaki iletişim standartları ve satış sonrası müşteri deneyimi pratikleri.",
-      speakerName: "Fulya Calik Toker & Industry Guests",
+      speakerName: "QTCCI Business Leadership Panel",
       speakerRole: "Customer Experience & Service Leadership",
       location: "Online Interactive Webinar",
       isOnline: true,
@@ -368,7 +358,10 @@ async function main() {
   for (const s of seminarsData) {
     await prisma.seminar.upsert({
       where: { slug: s.slug },
-      update: {},
+      update: {
+        speakerName: s.speakerName,
+        speakerRole: s.speakerRole,
+      },
       create: s,
     });
   }
@@ -379,7 +372,7 @@ async function main() {
     await prisma.tradeOpportunity.createMany({
       data: [
         {
-          authorId: createdMembers[8].id,
+          authorId: memberByEmail.get("info@aegeanstone.example.com")!.id,
           title: "Direct Supply of Denizli Travertine & Afyon Marble Slabs for QLD Developers",
           type: "IMPORT_FROM_TR",
           sector: "Construction & Building Materials",
@@ -405,7 +398,7 @@ async function main() {
           status: "OPEN",
         },
         {
-          authorId: createdMembers[7].id,
+          authorId: memberByEmail.get("sadullah@qtcci.org.au")!.id,
           title: "Joint Venture: Industrial Packaging & CNC Automation Integration in SEQ",
           type: "JOINT_VENTURE",
           sector: "Manufacturing & Robotics",
@@ -431,7 +424,7 @@ async function main() {
           status: "OPEN",
         },
         {
-          authorId: createdMembers[3].id,
+          authorId: memberByEmail.get("hasan@qtcci.org.au")!.id,
           title: "Co-Investment & Trade Finance Advisory for Bilateral Clean Energy Projects",
           type: "INVESTMENT",
           sector: "Finance & Clean Energy",
