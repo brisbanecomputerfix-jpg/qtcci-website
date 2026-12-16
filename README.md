@@ -9,7 +9,7 @@ Modern full-stack Next.js (App Router, TypeScript, Tailwind CSS) + Prisma web pl
 - **Searchable Business Directory (`/directory`)**: Filter verified QTCCI members by industry, location, tier, or keyword.
 - **Seminars & Events Hub (`/seminars`)**: Filterable events, member/guest RSVP, and RFC 5545 `.ics` calendar downloads (`/api/seminars/[id]/ics`).
 - **Trade & Partnership Board (`/trade-board`)**: Bilateral B2B import/export & joint-venture listings.
-- **Online Membership Application (`/membership`)**: Interactive Corporate ($200/yr), Individual ($100/yr), and Student (Free) application form alongside the V2 PDFs.
+- **Online Membership Application (`/membership`)**: Interactive Corporate ($500/yr), Individual ($100/yr), and Student (Free) application form alongside the V2 PDFs.
 - **Board Admin Console (`/admin`)**: Approve/reject membership applications (automatically issuing `QTCCI-YYYY-XXXX` member IDs), manage members, publish seminars, and review inquiries.
 
 ## Local Development (SQLite)

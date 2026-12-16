@@ -92,7 +92,7 @@ export default function RegisterPage() {
               onChange={(e) => setMembershipTier(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
             >
-              <option value="CORPORATE">Corporate ($200/yr)</option>
+              <option value="CORPORATE">Corporate ($500/yr)</option>
               <option value="INDIVIDUAL">Individual ($100/yr)</option>
               <option value="STUDENT">Student (Free)</option>
             </select>

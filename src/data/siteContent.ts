@@ -414,13 +414,13 @@ export const MEMBERSHIP_TIERS: MembershipTierInfo[] = [
     id: "CORPORATE",
     nameEn: "Corporate Membership",
     nameTr: "Kurumsal Üyelik",
-    priceAud: 200,
-    priceLabelEn: "$200 AUD / year",
-    priceLabelTr: "Yıllık 200 AUD",
+    priceAud: 500,
+    priceLabelEn: "$500 AUD / year",
+    priceLabelTr: "Yıllık 500 AUD",
     eligibilityEn:
-      "For firms or corporate bodies currently involved in trade in Queensland/Australia, or intending to trade in and/or with Australia.",
+      "For firms or corporate bodies currently involved in trade in Queensland or other Australian states, or intending to trade in and/or with Australia. QTCCI Board members can only be appointed from Corporate and Individual Members.",
     eligibilityTr:
-      "Queensland veya Avustralya'da aktif ticaret yapan ya da Avustralya ile ticaret yapmayı planlayan firmalar ve tüzel kişiler içindir.",
+      "Queensland veya Avustralya'da aktif ticaret yapan ya da Avustralya ile ticaret yapmayı planlayan firmalar ve tüzel kişiler içindir. QTCCI Yönetim Kurulu üyeleri yalnızca Kurumsal ve Bireysel Üyeler arasından seçilebilir.",
     featuresEn: [
       "Full voting rights at QTCCI General Meetings",
       "Verified Corporate profile in the Public Member Directory",
