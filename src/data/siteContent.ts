@@ -7,8 +7,6 @@ export interface BoardMember {
   expertiseTr: string;
   qualificationsEn: string;
   qualificationsTr: string;
-  bioEn?: string;
-  bioTr?: string;
   email: string;
   linkedinUrl?: string;
   imageUrl: string;
@@ -181,10 +179,6 @@ export const BOARD_MEMBERS: BoardMember[] = [
     expertiseTr: "Madencilik ve Enerji",
     qualificationsEn: "BMin, MMinEng, MSustEnergy, PhD",
     qualificationsTr: "BMin, MMinEng, MSustEnergy, PhD",
-    bioEn:
-      "Principal Project Energy Officer at The University of Queensland with over a decade of international experience across Australia, Canada, Germany, and Türkiye in mineral processing, asset management (including BHP), and clean energy transitions. Holding a PhD in Engineering (RMIT) and a Master of Sustainable Energy (UQ), she bridges technical energy & sustainability leadership with strong community advocacy across Queensland.",
-    bioTr:
-      "Queensland Üniversitesi'nde (UQ) Baş Enerji Proje Uzmanı olarak görev yapan Dr. Nilüfer Kurt; Avustralya, Kanada, Almanya ve Türkiye'de cevher hazırlama, varlık yönetimi (BHP dâhil) ve sürdürülebilir enerji dönüşümü alanlarında on yılı aşkın uluslararası deneyime sahiptir. RMIT Üniversitesi Mühendislik Doktorası ve UQ Sürdürülebilir Enerji Yüksek Lisansı ile teknik uzmanlığını Queensland Türk iş topluluğuna katkı sağlamak için kullanmaktadır.",
     email: "secretary@qtcci.org.au",
     linkedinUrl: "https://www.linkedin.com/in/nilufer-kurt",
     imageUrl: "/images/board/nilufer-kurt.webp",
