@@ -94,6 +94,9 @@ export function Footer() {
             <Link href="/directory" className="hover:text-white transition">
               {t.nav.directory}
             </Link>
+            <Link href="/trade-hub" className="hover:text-white transition">
+              {t.nav.tradeHub}
+            </Link>
             <Link href="/trade-board" className="hover:text-white transition">
               {t.nav.tradeBoard}
             </Link>

@@ -4,12 +4,15 @@ import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   Building2,
   Calendar,
   Check,
+  ClipboardCheck,
   Globe2,
   Handshake,
   Newspaper,
+  Trophy,
   Users,
 } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
@@ -383,6 +386,93 @@ export function HomeClient({
                   </div>
                 </Link>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* QUEENSLAND <-> TURKIYE TRADE & OPPORTUNITY HUB SPOTLIGHT */}
+      <section className="py-16 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-gradient-to-br from-[#0B1F3A] via-[#132B4C] to-[#0B1F3A] text-white p-8 sm:p-10 border border-[#C89B3C]/40 shadow-xl">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#C89B3C]">
+                  {lang === "tr"
+                    ? "Yeni Kaynak Merkezi · Queensland ↔ Türkiye"
+                    : "Bilateral Resource Centre · Queensland ↔ Türkiye"}
+                </p>
+                <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl font-bold">
+                  {lang === "tr"
+                    ? "Queensland ↔ Türkiye Ticaret ve Fırsat Merkezi"
+                    : "Queensland ↔ Türkiye Trade & Opportunity Hub"}
+                </h2>
+                <p className="mt-2 text-sm text-slate-300">
+                  {lang === "tr"
+                    ? "Brisbane 2032 altyapı ihaleleri, uygulamalı gümrük/biyogüvenlik listeleri ve Queensland hibe takipçisi."
+                    : "Navigate Brisbane 2032 Olympic procurement, plain-English import/export compliance checklists, and active QLD & TIQ grants."}
+                </p>
+              </div>
+              <Link
+                href="/trade-hub"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#C8102E] hover:bg-[#9E0B23] text-white font-semibold text-sm shrink-0 self-start lg:self-center transition"
+              >
+                {lang === "tr" ? "Ticaret Merkezini Aç" : "Explore Trade Hub"}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+              <Link
+                href="/trade-hub#brisbane-2032"
+                className="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 p-5 transition"
+              >
+                <Trophy className="w-5 h-5 text-[#C89B3C]" />
+                <h3 className="mt-3 font-serif-display text-xl font-bold">
+                  {lang === "tr"
+                    ? "Brisbane 2032 Altyapı Rehberi"
+                    : "Brisbane 2032 Infrastructure Guide"}
+                </h3>
+                <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                  {lang === "tr"
+                    ? "ICN Gateway, GIICA ve QTenders ile yerel ortaklık adımları."
+                    : "ICN Gateway, GIICA, QTenders & QLD joint-venture pathways."}
+                </p>
+              </Link>
+
+              <Link
+                href="/trade-hub#checklists"
+                className="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 p-5 transition"
+              >
+                <ClipboardCheck className="w-5 h-5 text-[#C89B3C]" />
+                <h3 className="mt-3 font-serif-display text-xl font-bold">
+                  {lang === "tr"
+                    ? "İthalat / İhracat Kontrol Listeleri"
+                    : "Import / Export Checklists"}
+                </h3>
+                <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                  {lang === "tr"
+                    ? "Gıda, tekstil, yapı malzemeleri, tarım, METS ve eğitim rehberleri."
+                    : "DAFF BICON, ABF customs & export steps across 6 sectors."}
+                </p>
+              </Link>
+
+              <Link
+                href="/trade-hub#grants-tracker"
+                className="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 p-5 transition"
+              >
+                <Award className="w-5 h-5 text-[#C89B3C]" />
+                <h3 className="mt-3 font-serif-display text-xl font-bold">
+                  {lang === "tr"
+                    ? "QLD KOBİ Hibe Takipçisi"
+                    : "QLD Small Business Grants Tracker"}
+                </h3>
+                <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                  {lang === "tr"
+                    ? "TIQ, EMDG, Advance QLD ve belediye destek programları."
+                    : "TIQ, EMDG, Business QLD & local council workshops."}
+                </p>
+              </Link>
             </div>
           </div>
         </div>

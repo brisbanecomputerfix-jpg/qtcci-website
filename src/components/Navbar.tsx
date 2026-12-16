@@ -19,6 +19,7 @@ export function Navbar() {
     { href: "/services", label: t.nav.services },
     { href: "/seminars", label: t.nav.seminars },
     { href: "/directory", label: t.nav.directory },
+    { href: "/trade-hub", label: t.nav.tradeHub },
     { href: "/trade-board", label: t.nav.tradeBoard },
     { href: "/news", label: t.nav.news },
     { href: "/membership", label: t.nav.membership },
@@ -56,7 +57,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-2.5 py-2 rounded-lg text-sm font-medium transition ${
+                className={`px-2 py-2 rounded-lg text-[13px] xl:text-sm font-medium whitespace-nowrap transition ${
                   active
                     ? "text-[#C8102E] bg-[#C8102E]/5"
                     : "text-slate-700 hover:text-[#0B1F3A] hover:bg-slate-100"

@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/seminars",
     "/membership",
     "/directory",
+    "/trade-hub",
     "/trade-board",
     "/news",
     "/contact",
