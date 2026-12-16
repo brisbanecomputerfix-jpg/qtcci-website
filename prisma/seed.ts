@@ -118,7 +118,7 @@ async function main() {
       country: "Australia",
       tradeFocus: "Mining · Sustainable Energy · ESG & Decarbonisation",
       linkedinUrl: "https://www.linkedin.com/in/nilufer-kurt",
-      avatarUrl: "/images/board/nilufer-kurt.jpg",
+      avatarUrl: "/images/board/nilufer-kurt.webp",
     },
     {
       email: "sam@qtcci.org.au",
@@ -182,6 +182,7 @@ async function main() {
       where: { email: m.email },
       update: {
         linkedinUrl: m.linkedinUrl,
+        avatarUrl: m.avatarUrl,
       },
       create: {
         email: m.email,

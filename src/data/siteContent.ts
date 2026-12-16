@@ -187,7 +187,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
       "Queensland Üniversitesi'nde (UQ) Baş Enerji Proje Uzmanı olarak görev yapan Dr. Nilüfer Kurt; Avustralya, Kanada, Almanya ve Türkiye'de cevher hazırlama, varlık yönetimi (BHP dâhil) ve sürdürülebilir enerji dönüşümü alanlarında on yılı aşkın uluslararası deneyime sahiptir. RMIT Üniversitesi Mühendislik Doktorası ve UQ Sürdürülebilir Enerji Yüksek Lisansı ile teknik uzmanlığını Queensland Türk iş topluluğuna katkı sağlamak için kullanmaktadır.",
     email: "secretary@qtcci.org.au",
     linkedinUrl: "https://www.linkedin.com/in/nilufer-kurt",
-    imageUrl: "/images/board/nilufer-kurt.jpg",
+    imageUrl: "/images/board/nilufer-kurt.webp",
   },
   {
     id: "aykut-kalmaz",
