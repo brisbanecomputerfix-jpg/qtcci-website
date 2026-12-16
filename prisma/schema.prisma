@@ -1,0 +1,150 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String                  @id @default(cuid())
+  email             String                  @unique
+  passwordHash      String
+  fullName          String
+  salutation        String?
+  role              String                  @default("MEMBER") // MEMBER | ADMIN
+  membershipTier    String                  @default("INDIVIDUAL") // CORPORATE | INDIVIDUAL | STUDENT
+  membershipStatus  String                  @default("PENDING") // PENDING | ACTIVE | EXPIRED | REJECTED
+  memberNumber      String?                 @unique
+  companyName       String?
+  position          String?
+  industry          String?
+  bio               String?
+  city              String?                 @default("Brisbane")
+  country           String?                 @default("Australia")
+  tradeFocus        String?
+  phone             String?
+  website           String?
+  linkedinUrl       String?
+  avatarUrl         String?
+  isDirectoryPublic Boolean                 @default(true)
+  joinedAt          DateTime?
+  expiresAt         DateTime?
+  createdAt         DateTime                @default(now())
+  updatedAt         DateTime                @updatedAt
+
+  rsvps              SeminarRsvp[]
+  tradeOpportunities TradeOpportunity[]
+  applications       MembershipApplication[]
+}
+
+model MembershipApplication {
+  id                     String   @id @default(cuid())
+  tier                   String   // CORPORATE | INDIVIDUAL | STUDENT
+  salutation             String?
+  fullName               String
+  birthDate              String?
+  email                  String
+  mobilePhone            String
+  workPhone              String?
+  address                String
+  companyName            String?
+  position               String?
+  industry               String?
+  educationalInstitution String?
+  educationalProgram     String?
+  activitiesJson         String   @default("[]")
+  otherActivity          String?
+  constitutionConsent    Boolean  @default(true)
+  status                 String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  adminNotes             String?
+  userId                 String?
+  user                   User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model Seminar {
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  titleEn       String
+  titleTr       String
+  category      String
+  summaryEn     String
+  summaryTr     String
+  descriptionEn String
+  descriptionTr String
+  speakerName   String
+  speakerRole   String
+  location      String
+  isOnline      Boolean       @default(false)
+  startsAt      DateTime
+  endsAt        DateTime
+  capacity      Int           @default(60)
+  membersOnly   Boolean       @default(true)
+  priceAud      Int           @default(0)
+  imageUrl      String?
+  createdAt     DateTime      @default(now())
+
+  rsvps         SeminarRsvp[]
+}
+
+model SeminarRsvp {
+  id            String   @id @default(cuid())
+  seminarId     String
+  seminar       Seminar  @relation(fields: [seminarId], references: [id], onDelete: Cascade)
+  userId        String?
+  user          User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  attendeeName  String
+  attendeeEmail String
+  companyName   String?
+  status        String   @default("CONFIRMED") // CONFIRMED | CANCELLED
+  createdAt     DateTime @default(now())
+
+  @@unique([seminarId, attendeeEmail])
+}
+
+model TradeOpportunity {
+  id           String   @id @default(cuid())
+  authorId     String
+  author       User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  title        String
+  type         String   // EXPORT_TO_TR | IMPORT_FROM_TR | JOINT_VENTURE | INVESTMENT | SERVICE_OFFER
+  sector       String
+  corridor     String   @default("QLD ⇄ Türkiye")
+  summary      String
+  details      String
+  contactEmail String
+  status       String   @default("OPEN") // OPEN | CLOSED
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model NewsArticle {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  titleEn     String
+  titleTr     String
+  excerptEn   String
+  excerptTr   String
+  contentEn   String
+  contentTr   String
+  category    String
+  imageUrl    String?
+  publishedAt DateTime @default(now())
+  featured    Boolean  @default(false)
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  source    String   // CONTACT | SEMINAR | SERVICE
+  fullName  String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  status    String   @default("NEW") // NEW | IN_REVIEW | RESOLVED
+  createdAt DateTime @default(now())
+}

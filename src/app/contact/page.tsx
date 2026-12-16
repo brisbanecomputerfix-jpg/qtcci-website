@@ -1,0 +1,112 @@
+"use client";
+
+import React from "react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
+import { InquiryForm } from "@/components/InquiryForm";
+import { useLanguage } from "@/components/LanguageProvider";
+import { QTCCI_CONTACT } from "@/data/siteContent";
+
+export default function ContactPage() {
+  const { t } = useLanguage();
+
+  return (
+    <div>
+      <PageHero
+        eyebrow={t.contact.eyebrow}
+        title={t.contact.title}
+        subtitle={t.contact.heading}
+      />
+
+      <section className="py-16 bg-[#FAF9F6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5 shadow-xs">
+              <h2 className="font-serif-display text-2xl font-bold text-[#0B1F3A]">
+                {t.contact.heading}
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {t.contact.body}
+              </p>
+
+              <div className="pt-4 border-t border-slate-100 space-y-4 text-sm">
+                <div className="flex items-start gap-3">
+                  <Phone className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-semibold uppercase text-slate-400">
+                      Phone
+                    </div>
+                    <a
+                      href={QTCCI_CONTACT.phoneHref}
+                      className="font-mono-data font-bold text-[#0B1F3A] hover:text-[#C8102E]"
+                    >
+                      {QTCCI_CONTACT.phone}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Mail className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-semibold uppercase text-slate-400">
+                      Email
+                    </div>
+                    <a
+                      href={`mailto:${QTCCI_CONTACT.email}`}
+                      className="font-semibold text-[#0B1F3A] hover:text-[#C8102E]"
+                    >
+                      {QTCCI_CONTACT.email}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-semibold uppercase text-slate-400">
+                      Postal Address
+                    </div>
+                    <div className="text-slate-700">
+                      {QTCCI_CONTACT.postalAddress}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-slate-100 flex items-center gap-4">
+                <img
+                  src="/images/brand/footer-qr.png"
+                  alt="QTCCI QR Code"
+                  className="w-20 h-20 rounded-xl border border-slate-200 p-1"
+                />
+                <div className="text-xs text-slate-600 space-y-1">
+                  <p className="font-semibold text-[#0B1F3A]">Connect Online</p>
+                  <a
+                    href={QTCCI_CONTACT.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-[#C8102E] hover:underline"
+                  >
+                    LinkedIn Company Page ↗
+                  </a>
+                  <a
+                    href={QTCCI_CONTACT.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-[#C8102E] hover:underline"
+                  >
+                    Facebook Official Page ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <InquiryForm source="CONTACT" title={t.contact.formTitle} />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

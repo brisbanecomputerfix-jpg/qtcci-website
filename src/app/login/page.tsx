@@ -1,0 +1,162 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { KeyRound, LogIn } from "lucide-react";
+import { useAuth } from "@/components/AuthProvider";
+
+export default function LoginPage() {
+  const router = useRouter();
+  const { refresh } = useAuth();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  async function submitLogin(targetEmail: string, targetPassword: string) {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: targetEmail, password: targetPassword }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Sign in failed.");
+      } else {
+        await refresh();
+        router.push(data.user.role === "ADMIN" ? "/admin" : "/portal");
+      }
+    } catch {
+      setError("Network error during login.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <section className="py-16 sm:py-24 bg-[#FAF9F6] min-h-[75vh] flex items-center">
+      <div className="max-w-md w-full mx-auto px-4">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+          <div className="text-center">
+            <img
+              src="/images/brand/qtcci-logo.png"
+              alt="QTCCI Logo"
+              className="h-14 w-14 mx-auto rounded-full border border-slate-200 p-1"
+            />
+            <h1 className="mt-4 font-serif-display text-3xl font-bold text-[#0B1F3A]">
+              Member Portal Sign In
+            </h1>
+            <p className="mt-1 text-xs text-slate-500">
+              Access your Digital Member Card, directory profile &amp; Trade Board
+            </p>
+          </div>
+
+          {error && (
+            <div className="mt-5 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs text-red-700">
+              {error}
+            </div>
+          )}
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              submitLogin(email, password);
+            }}
+            className="mt-6 space-y-4"
+          >
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
+                Email Address
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="member@qtcci.org.au"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
+                Password
+              </label>
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-[#0B1F3A] hover:bg-[#132B4C] text-white text-sm font-semibold transition cursor-pointer disabled:opacity-60"
+            >
+              <LogIn className="w-4 h-4 text-[#C89B3C]" />
+              {loading ? "Signing in..." : "Sign In"}
+            </button>
+          </form>
+
+          {/* Demo Credentials Helper */}
+          <div className="mt-6 rounded-xl bg-[#FAF9F6] border border-slate-200 p-4 space-y-2.5">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#0B1F3A]">
+              <KeyRound className="w-3.5 h-3.5 text-[#C89B3C]" />
+              Demo Accounts (One-Click Fill)
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail("member@qtcci.org.au");
+                  setPassword("QtcciMember2026!");
+                }}
+                className="px-3 py-2 rounded-lg bg-white border border-slate-300 hover:border-[#0B1F3A] text-xs font-semibold text-[#0B1F3A] cursor-pointer"
+              >
+                Fill Member Demo
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail("admin@qtcci.org.au");
+                  setPassword("QtcciAdmin2026!");
+                }}
+                className="px-3 py-2 rounded-lg bg-[#F3E8CE] border border-[#C89B3C]/40 hover:bg-[#ebd9ad] text-xs font-semibold text-[#0B1F3A] cursor-pointer"
+              >
+                Fill Admin Demo
+              </button>
+            </div>
+            <p className="text-[11px] text-slate-500 font-mono-data">
+              Member: member@qtcci.org.au · Admin: admin@qtcci.org.au
+            </p>
+          </div>
+
+          <p className="mt-6 text-center text-xs text-slate-500">
+            Not a member yet?{" "}
+            <Link
+              href="/membership#apply"
+              className="font-semibold text-[#C8102E] hover:underline"
+            >
+              Apply Online
+            </Link>{" "}
+            or{" "}
+            <Link
+              href="/register"
+              className="font-semibold text-[#0B1F3A] hover:underline"
+            >
+              Create Portal Account
+            </Link>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
