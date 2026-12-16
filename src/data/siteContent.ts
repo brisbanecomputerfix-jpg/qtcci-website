@@ -212,6 +212,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
     qualificationsEn: "Master of Business Administration",
     qualificationsTr: "İşletme Yüksek Lisansı (MBA)",
     email: "sam@qtcci.org.au",
+    linkedinUrl: "https://www.linkedin.com/in/sam-serdar-yilmaz-68448324/",
     imageUrl: "/images/board/sam-yilmaz.jpg",
   },
   {

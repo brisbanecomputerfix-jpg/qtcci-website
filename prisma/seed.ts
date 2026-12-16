@@ -133,6 +133,7 @@ async function main() {
       city: "Brisbane",
       country: "Australia",
       tradeFocus: "Infrastructure · Project Controls · B2B Sales",
+      linkedinUrl: "https://www.linkedin.com/in/sam-serdar-yilmaz-68448324/",
       avatarUrl: "/images/board/sam-yilmaz.jpg",
     },
     {
@@ -179,7 +180,9 @@ async function main() {
   for (const m of directoryMembers) {
     const user = await prisma.user.upsert({
       where: { email: m.email },
-      update: {},
+      update: {
+        linkedinUrl: m.linkedinUrl,
+      },
       create: {
         email: m.email,
         passwordHash: memberHash,
