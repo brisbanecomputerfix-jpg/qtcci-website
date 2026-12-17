@@ -39,6 +39,7 @@ model User {
   tradeOpportunities  TradeOpportunity[]
   applications        MembershipApplication[]
   passwordResetTokens PasswordResetToken[]
+  supportRequests     ChamberSupportRequest[]
 }
 
 model MembershipApplication {
@@ -158,4 +159,91 @@ model PasswordResetToken {
   expiresAt DateTime
   usedAt    DateTime?
   createdAt DateTime  @default(now())
+}
+
+model SectionAccessPolicy {
+  key           String   @id
+  labelEn       String
+  labelTr       String
+  descriptionEn String
+  descriptionTr String
+  routePath     String
+  accessMode    String   @default("PUBLIC")
+  updatedAt     DateTime @updatedAt
+}
+
+model VaultResource {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  titleEn        String
+  titleTr        String
+  category       String
+  seminarTrack   String?
+  speakerName    String?
+  durationLabel  String?
+  summaryEn      String
+  summaryTr      String
+  keyTakeawaysEn String?
+  keyTakeawaysTr String?
+  slidesUrl      String?
+  recordingUrl   String?
+  publishedAt    DateTime @default(now())
+  featured       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+}
+
+model VettedAdvisor {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  fullName        String
+  firmName        String
+  specialty       String
+  languages       String   @default("English, Turkish")
+  city            String   @default("Brisbane")
+  bioEn           String
+  bioTr           String
+  memberBenefitEn String
+  memberBenefitTr String
+  contactEmail    String
+  contactPhone    String?
+  website         String?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+}
+
+model MemberPerk {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  partnerName    String
+  category       String
+  titleEn        String
+  titleTr        String
+  discountBadge  String
+  descriptionEn  String
+  descriptionTr  String
+  redemptionCode String
+  redemptionUrl  String?
+  validUntil     String?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+}
+
+model ChamberSupportRequest {
+  id                  String   @id @default(cuid())
+  userId              String
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  requestType         String
+  subject             String
+  travelerName        String?
+  passportNumberLast4 String?
+  travelDates         String?
+  destinationCity     String?
+  counterpartyOrg     String?
+  details             String
+  urgency             String   @default("STANDARD")
+  status              String   @default("SUBMITTED")
+  adminResponse       String?
+  referenceCode       String   @unique
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
 }

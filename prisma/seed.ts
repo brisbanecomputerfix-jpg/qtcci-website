@@ -633,6 +633,413 @@ async function main() {
     });
   }
 
+  // Section Access Policies (idempotent; update: {} preserves Admin toggles across deploys)
+  const accessPolicySeeds = [
+    {
+      key: "directory",
+      labelEn: "Member Directory",
+      labelTr: "Üye Rehberi",
+      descriptionEn:
+        "Verified Queensland & Turkish business profiles, industries, and links.",
+      descriptionTr:
+        "Doğrulanmış Queensland ve Türk işletme profilleri, sektörler ve bağlantılar.",
+      routePath: "/directory",
+      accessMode: "PUBLIC",
+    },
+    {
+      key: "trade-board",
+      labelEn: "Trade & Partnership Board",
+      labelTr: "Ticaret ve Ortaklık Panosu",
+      descriptionEn:
+        "Bilateral export, import, joint venture, and B2B procurement listings.",
+      descriptionTr:
+        "İkili ihracat, ithalat, ortak girişim ve B2B tedarik ilanları.",
+      routePath: "/trade-board",
+      accessMode: "TEASER",
+    },
+    {
+      key: "trade-hub",
+      labelEn: "QLD ↔ Türkiye Trade Hub",
+      labelTr: "QLD ↔ Türkiye Ticaret Merkezi",
+      descriptionEn:
+        "Brisbane 2032 procurement roadmap, import/export compliance checklists & QLD grants tracker.",
+      descriptionTr:
+        "Brisbane 2032 ihale yol haritası, ithalat/ihracat kontrol listeleri ve QLD hibe takipçisi.",
+      routePath: "/trade-hub",
+      accessMode: "PUBLIC",
+    },
+    {
+      key: "seminars",
+      labelEn: "Seminars & Events",
+      labelTr: "Seminerler ve Etkinlikler",
+      descriptionEn:
+        "Executive trainings, bilingual briefings, seat availability, and online RSVP.",
+      descriptionTr:
+        "Yönetici eğitimleri, çift dilli brifingler, kontenjan durumu ve çevrimiçi kayıt.",
+      routePath: "/seminars",
+      accessMode: "PUBLIC",
+    },
+    {
+      key: "news",
+      labelEn: "News & Trade Dispatch",
+      labelTr: "Haberler ve Ticaret Bülteni",
+      descriptionEn:
+        "Chamber announcements, delegation recaps, and bilateral policy updates.",
+      descriptionTr:
+        "Oda duyuruları, heyet özetleri ve ikili ticaret politikası güncellemeleri.",
+      routePath: "/news",
+      accessMode: "PUBLIC",
+    },
+    {
+      key: "vault",
+      labelEn: "Members-Only Vault",
+      labelTr: "Üyelere Özel Kasa",
+      descriptionEn:
+        "Seminar slides & recordings, vetted advisor panel, M2M perks & Chamber visa/support desk.",
+      descriptionTr:
+        "Seminer sunumları ve kayıtları, onaylı danışman paneli, üye avantajları ve Oda destek masası.",
+      routePath: "/portal?tab=vault",
+      accessMode: "MEMBERS_ONLY",
+    },
+  ];
+
+  for (const policy of accessPolicySeeds) {
+    await prisma.sectionAccessPolicy.upsert({
+      where: { key: policy.key },
+      update: {},
+      create: policy,
+    });
+  }
+
+  // Vault Resources (6 bilingual seminar slides, recordings, briefs & templates)
+  const vaultResourceSeeds = [
+    {
+      slug: "brisbane-2032-giica-tender-briefing-deck",
+      titleEn: "Brisbane 2032 GIICA Infrastructure & Tier-1 Vendor Briefing Deck",
+      titleTr: "Brisbane 2032 GIICA Altyapı ve Tier-1 Tedarikçi Brifing Sunumu",
+      category: "SEMINAR_SLIDES",
+      seminarTrack: "Project Management",
+      speakerName: "QTCCI Infrastructure Working Group",
+      durationLabel: "42 Slides · PDF Brief",
+      summaryEn:
+        "Executive slide deck covering GIICA venue delivery timelines, QTenders registration, ICN Gateway work packages, and Queensland Local Content weighting for Turkish engineering JV partners.",
+      summaryTr:
+        "GIICA tesis teslim takvimleri, QTenders kaydı, ICN Gateway iş paketleri ve Türk mühendislik ortak girişimleri için Queensland Yerli Katkı puanlamasını kapsayan yönetici sunumu.",
+      keyTakeawaysEn:
+        "Register on ICN Gateway with QLD Capability Statement before Tier-1 EOI windows close.\nJoint ventures with QBCC-licensed local contractors earn up to 25% local benefits weighting.\nPrioritise precast steel, acoustic engineering, modular hospitality fit-outs, and MEP packages.",
+      keyTakeawaysTr:
+        "Tier-1 ön yeterlilik pencereleri kapanmadan önce QLD Yeterlilik Beyanı ile ICN Gateway'e kaydolun.\nQBCC lisanslı yerel yüklenicilerle kurulan ortak girişimler %25'e kadar yerel katkı puanı avantajı sağlar.\nPrefabrik çelik, akustik mühendislik, modüler konaklama donanımı ve MEP paketlerine odaklanın.",
+      featured: true,
+    },
+    {
+      slug: "daff-bicon-turkish-food-import-recording",
+      titleEn: "DAFF BICON Walkthrough: Importing Turkish Food & Agri Products to QLD",
+      titleTr: "DAFF BICON Uygulamalı Rehber: Türkiye'den QLD'ye Gıda ve Tarım İthalatı",
+      category: "VIDEO_RECORDING",
+      seminarTrack: "Exports / Imports",
+      speakerName: "Alev Demir & Brisbane Customs Desk",
+      durationLabel: "48 min · HD Recording",
+      summaryEn:
+        "Step-by-step live walkthrough of Australia's BICON biosecurity permit lookup, FSANZ nutrition panel formatting, phytosanitary certificates from Türkiye, and Port of Brisbane clearance timelines.",
+      summaryTr:
+        "Avustralya BICON biyogüvenlik izin sorgulaması, FSANZ besin etiketi düzenlemesi, Türkiye bitki sağlığı sertifikaları ve Brisbane Limanı gümrükleme süreçlerinin adım adım video kaydı.",
+      keyTakeawaysEn:
+        "Verify HS tariff code and BICON import permit requirement 6 weeks prior to container stuffing in Mersin or Izmir.\nEnsure importer details, country of origin bar, and allergen bolding meet FSANZ Standard 1.2.1 before printing labels.\nBook FCL fumigation or heat-treatment certificates through DAFF-recognised Turkish providers.",
+      keyTakeawaysTr:
+        "Mersin veya İzmir'de konteyner yüklemesinden 6 hafta önce GTİP kodunu ve BICON ithalat izni şartını doğrulayın.\nEtiket baskısı öncesi ithalatçı bilgisi, menşe şeridi ve kalın alerjen uyarısının FSANZ Standart 1.2.1'e uyduğundan emin olun.\nDAFF onaylı Türk firmalarından FCL fümigasyon veya ısıl işlem sertifikalarını önceden alın.",
+      featured: true,
+    },
+    {
+      slug: "australia-turkiye-dta-pty-ltd-structuring-deck",
+      titleEn: "Australia–Türkiye Double Taxation Agreement & Pty Ltd Structuring",
+      titleTr: "Avustralya–Türkiye Çifte Vergilendirmeyi Önleme Anlaşması ve Pty Ltd Kurulumu",
+      category: "SEMINAR_SLIDES",
+      seminarTrack: "Taxation / Legislation",
+      speakerName: "Cem Ercan & Bilateral Tax Panel",
+      durationLabel: "36 Slides · Legal & Tax Deck",
+      summaryEn:
+        "Practical comparative deck on Australian Pty Ltd subsidiary setup vs. local distributor agreements, withholding tax ceilings under the Australia–Türkiye DTA, and Director ID / ASIC compliance.",
+      summaryTr:
+        "Avustralya'da Pty Ltd iştirak kurulumu ile yerel distribütörlük sözleşmelerinin karşılaştırması, Avustralya–Türkiye ÇVÖA stopaj tavanları ve Director ID / ASIC uyumu üzerine pratik sunum.",
+      keyTakeawaysEn:
+        "At least one director of an Australian Pty Ltd must ordinarily reside in Australia; all directors require a Director ID before appointment.\nDouble Taxation Agreement caps dividend, interest, and royalty withholding rates when residency certificates are lodged.\nDistinguish GST-registered importer obligations from cross-border service billing.",
+      keyTakeawaysTr:
+        "Avustralya Pty Ltd şirketinin en az bir direktörü Avustralya'da yerleşik olmalıdır; atama öncesi tüm direktörler Director ID almalıdır.\nMukimlik belgesi sunulduğunda ÇVÖA temettü, faiz ve gayri maddi hak bedeli stopaj oranlarını sınırlar.\nGST kayıtlı ithalatçı yükümlülüklerini sınır ötesi hizmet faturalamasından net biçimde ayırın.",
+      featured: false,
+    },
+    {
+      slug: "qld-tiq-export-grants-playbook-2026-2027",
+      titleEn: "2026–2027 Queensland & TIQ Export Grants Application Playbook",
+      titleTr: "2026–2027 Queensland ve TIQ İhracat Hibeleri Başvuru Rehberi",
+      category: "MARKET_BRIEF",
+      seminarTrack: "Start-ups",
+      speakerName: "QTCCI Trade & Grants Desk",
+      durationLabel: "22 Pages · Action Playbook",
+      summaryEn:
+        "Consolidated briefing comparing TIQ Go Global Export Program, Federal EMDG Tier 1–3 rounds, Business Basics QLD, and Brisbane City Council growth vouchers with winning budget templates.",
+      summaryTr:
+        "TIQ Go Global İhracat Programı, Federal EMDG Kademe 1–3 turları, Business Basics QLD ve Brisbane Belediyesi büyüme çeklerini örnek bütçe şablonlarıyla karşılaştıran brifing.",
+      keyTakeawaysEn:
+        "Prepare clean ABN activity statements and matched-funding bank evidence ahead of TIQ round openings.\nKeep written quotes from two independent suppliers on file before submitting QLD SME grant milestones.\nPair EMDG marketing milestones with QTCCI delegation missions to Türkiye to maximise reimbursable outreach.",
+      keyTakeawaysTr:
+        "TIQ başvuru pencereleri açılmadan önce güncel ABN faaliyet belgelerini ve eş finansman banka kanıtlarını hazırlayın.\nQLD KOBİ hibe başvurusu öncesi iki bağımsız tedarikçiden yazılı teklif alın.\nGeri ödemeli pazarlama giderlerini artırmak için EMDG adımlarını QTCCI Türkiye ticaret heyetleriyle eşleştirin.",
+      featured: true,
+    },
+    {
+      slug: "iso27001-enterprise-cyber-readiness-recording",
+      titleEn: "Winning Australian Tier-1 Contracts: ISO27001 & Essential Eight Briefing",
+      titleTr: "Avustralya Kurumsal İhalelerini Kazanma: ISO27001 ve Essential Eight Kaydı",
+      category: "VIDEO_RECORDING",
+      seminarTrack: "Strategic Marketing",
+      speakerName: "Aykut Kalmaz · Anatolia Cloud & Cyber Advisory",
+      durationLabel: "39 min · Technical Briefing",
+      summaryEn:
+        "How Turkish SaaS, fintech, and engineering vendors pass Queensland Government and Tier-1 contractor vendor security questionnaires using ASD Essential Eight and ISO27001 controls.",
+      summaryTr:
+        "Türk SaaS, fintek ve mühendislik firmalarının ASD Essential Eight ve ISO27001 kontrolleri ile Queensland Hükümeti ve Tier-1 yüklenici güvenlik denetimlerini nasıl geçeceğini anlatan brifing.",
+      keyTakeawaysEn:
+        "Map Turkish data privacy (KVKK) controls cleanly to Australian Privacy Principles (APPs) for client onboarding.\nImplementing Essential Eight Maturity Level 2 removes 80% of Tier-1 IT procurement friction.\nHost telemetry and primary Australian backups in Sydney or Melbourne cloud regions when bidding QLD projects.",
+      keyTakeawaysTr:
+        "Müşteri kabul süreçlerinde KVKK kontrollerini Avustralya Gizlilik İlkeleri (APPs) ile eşleştirin.\nEssential Eight Olgunluk Düzeyi 2 uygulaması Tier-1 BT tedarik engellerinin %80'ini ortadan kaldırır.\nQLD projelerine teklif verirken birincil Avustralya yedeklerini Sydney veya Melbourne bölgelerinde barındırın.",
+      featured: false,
+    },
+    {
+      slug: "qld-turkiye-jv-term-sheet-checklist",
+      titleEn: "QLD ↔ Türkiye Joint Venture & Distribution Term Sheet Checklist",
+      titleTr: "QLD ↔ Türkiye Ortak Girişim ve Distribütörlük Ön Protokol Kontrol Listesi",
+      category: "TEMPLATE",
+      seminarTrack: "Customer Experience",
+      speakerName: "QTCCI Commercial Panel",
+      durationLabel: "Template & Clause Guide",
+      summaryEn:
+        "Pre-lawyer commercial checklist covering exclusivity territories, AUD/TRY FX adjustment bands, Incoterms 2020 risk transfer, product liability insurance, and dispute jurisdiction.",
+      summaryTr:
+        "Münhasırlık bölgeleri, AUD/TRY kur uyarlama bantları, Incoterms 2020 risk devri, ürün sorumluluk sigortası ve uyuşmazlık yetki alanını kapsayan sözleşme öncesi kontrol listesi.",
+      keyTakeawaysEn:
+        "Specify Incoterms 2020 (CIF Brisbane vs. FOB Izmir/Mersin) and marine cargo insurance responsibility explicitly.\nInclude AUD settlement mechanics and semi-annual price review triggers for long-lead supply agreements.\nConfirm Queensland governing law or neutral institutional arbitration before signing multi-year exclusivity.",
+      keyTakeawaysTr:
+        "Incoterms 2020 teslim şeklini (CIF Brisbane / FOB İzmir-Mersin) ve deniz nakliyat sigortası sorumluluğunu açıkça yazın.\nUzun vadeli tedarik sözleşmelerinde AUD ödeme esasını ve altı aylık fiyat gözden geçirme mekanizmasını belirleyin.\nÇok yıllık münhasırlık imzalamadan önce Queensland hukuku veya tarafsız kurumsal tahkimi netleştirin.",
+      featured: false,
+    },
+  ];
+
+  for (const resource of vaultResourceSeeds) {
+    await prisma.vaultResource.upsert({
+      where: { slug: resource.slug },
+      update: {},
+      create: resource,
+    });
+  }
+
+  // Vetted Advisor Panel (5 bilingual specialists across QLD ↔ Türkiye corridor)
+  const advisorSeeds = [
+    {
+      slug: "cem-ercan-commercial-legal",
+      fullName: "Cem Ercan",
+      firmName: "Ercan Legal & Vocational Partners",
+      specialty: "LEGAL_MIGRATION",
+      languages: "English, Turkish",
+      city: "Brisbane QLD",
+      bioEn:
+        "Principal Solicitor advising bilateral enterprises on Pty Ltd incorporation, commercial distribution agreements, Brisbane 2032 JV structuring, and skilled/business visa pathways.",
+      bioTr:
+        "Pty Ltd şirket kurulumu, ticari distribütörlük sözleşmeleri, Brisbane 2032 ortak girişim yapılanmaları ve iş/nitelikli vize yolları konularında danışmanlık veren kıdemli hukukçu.",
+      memberBenefitEn:
+        "Complimentary 30-minute initial bilateral scoping call + 15% preferential member fee on standard Pty Ltd incorporation.",
+      memberBenefitTr:
+        "Ücretsiz 30 dakikalık ilk kapsam görüşmesi + standart Pty Ltd kuruluşunda üyelere özel %15 indirim.",
+      contactEmail: "advisory-legal@qtcci.org.au",
+      contactPhone: "+61 7 3100 8810",
+      website: "https://qtcci.org.au",
+    },
+    {
+      slug: "selin-aksoy-tax-dta",
+      fullName: "Selin Aksoy CPA",
+      firmName: "Bosphorus Tax & Cross-Border Accounting",
+      specialty: "TAX_ACCOUNTING",
+      languages: "English, Turkish",
+      city: "Brisbane & Gold Coast",
+      bioEn:
+        "Registered Tax Agent & CPA specialising in Australia–Türkiye Double Taxation Agreement advisory, GST importer registration, R&D Tax Incentive claims, and subsidiary bookkeeping.",
+      bioTr:
+        "Avustralya–Türkiye ÇVÖA danışmanlığı, GST ithalatçı kaydı, Ar-Ge Vergi Teşviki başvuruları ve iştirak muhasebesinde uzman CPA ve kayıtlı vergi müşaviri.",
+      memberBenefitEn:
+        "Priority ABN / GST setup audit and fixed-fee quarterly BAS onboarding for QTCCI Active Members.",
+      memberBenefitTr:
+        "QTCCI Aktif Üyeleri için öncelikli ABN / GST kurulum kontrolü ve sabit ücretli üç aylık BAS başlangıç paketi.",
+      contactEmail: "advisory-tax@qtcci.org.au",
+      contactPhone: "+61 7 3100 8820",
+      website: "https://qtcci.org.au",
+    },
+    {
+      slug: "hakan-yilmaz-customs-freight",
+      fullName: "Hakan Yilmaz",
+      firmName: "Coral Sea Customs & Corridor Logistics",
+      specialty: "CUSTOMS_FREIGHT",
+      languages: "English, Turkish",
+      city: "Port of Brisbane",
+      bioEn:
+        "Licensed Australian Customs Broker managing Izmir/Mersin–Brisbane sea & air freight lanes, DAFF BICON food clearances, BMSB seasonal compliance, and bonded warehousing.",
+      bioTr:
+        "İzmir/Mersin–Brisbane deniz ve hava kargo hatları, DAFF BICON gıda gümrüklemeleri, BMSB mevsimsel uyumu ve antrepo yönetimi konusunda lisanslı gümrük müşaviri.",
+      memberBenefitEn:
+        "Free tariff classification pre-check (up to 5 HS codes) + 10% brokerage discount on first trial container.",
+      memberBenefitTr:
+        "İlk 5 GTİP kodu için ücretsiz tarife ön kontrolü + ilk deneme konteynerinde %10 gümrük müşavirliği indirimi.",
+      contactEmail: "advisory-customs@qtcci.org.au",
+      contactPhone: "+61 7 3100 8830",
+      website: "https://qtcci.org.au",
+    },
+    {
+      slug: "aykut-kalmaz-cyber-iso",
+      fullName: "Aykut Kalmaz",
+      firmName: "Anatolia Cloud & Cyber Advisory",
+      specialty: "TECH_CYBER",
+      languages: "English, Turkish",
+      city: "Brisbane QLD",
+      bioEn:
+        "Cloud architecture & security lead helping Queensland SMEs and Turkish tech firms meet ISO27001, ASD Essential Eight, and enterprise procurement security gates.",
+      bioTr:
+        "Queensland KOBİ'leri ve Türk teknoloji firmalarının ISO27001, ASD Essential Eight ve kurumsal ihale güvenlik denetimlerini geçmesine rehberlik eden bulut ve siber güvenlik lideri.",
+      memberBenefitEn:
+        "Complimentary 45-minute Essential Eight readiness diagnostic + preferential member day-rate.",
+      memberBenefitTr:
+        "Ücretsiz 45 dakikalık Essential Eight hazırlık değerlendirmesi + üyelere özel indirimli danışmanlık tarifesi.",
+      contactEmail: "advisory-cyber@qtcci.org.au",
+      contactPhone: "+61 400 123 456",
+      website: "https://qtcci.org.au",
+    },
+    {
+      slug: "claire-henderson-grants-tiq",
+      fullName: "Claire Henderson",
+      firmName: "Sunshine Export & Grants Strategy",
+      specialty: "GRANT_ADVISORY",
+      languages: "English",
+      city: "Brisbane CBD",
+      bioEn:
+        "Former trade facilitation advisor assisting Queensland exporters and Turkish JV investors with TIQ Go Global grants, EMDG applications, and ICN Gateway capability statements.",
+      bioTr:
+        "Queensland ihracatçılarına ve Türk ortak girişim yatırımcılarına TIQ Go Global hibeleri, EMDG başvuruları ve ICN Gateway yeterlilik dosyaları konusunda destek veren kıdemli hibe danışmanı.",
+      memberBenefitEn:
+        "Free 1-page Grant & EMDG Eligibility Matrix review for Active Corporate & Individual Members.",
+      memberBenefitTr:
+        "Aktif Kurumsal ve Bireysel Üyeler için ücretsiz 1 sayfalık Hibe ve EMDG Uygunluk Matrisi incelemesi.",
+      contactEmail: "advisory-grants@qtcci.org.au",
+      contactPhone: "+61 7 3100 8850",
+      website: "https://qtcci.org.au",
+    },
+  ];
+
+  for (const advisor of advisorSeeds) {
+    await prisma.vettedAdvisor.upsert({
+      where: { slug: advisor.slug },
+      update: {},
+      create: advisor,
+    });
+  }
+
+  // Member-to-Member Perks (6 redeemable offers with codes)
+  const perkSeeds = [
+    {
+      slug: "ercan-legal-incorporation-perk",
+      partnerName: "Ercan Legal & Vocational Partners",
+      category: "LEGAL_TAX",
+      titleEn: "15% Off Australian Pty Ltd Setup & Commercial Contract Review",
+      titleTr: "Avustralya Pty Ltd Kurulumu ve Ticari Sözleşme İncelemesinde %15 İndirim",
+      discountBadge: "15% OFF",
+      descriptionEn:
+        "Applies to initial company incorporation advisory, shareholder agreements, or supplier contract localization under Queensland law.",
+      descriptionTr:
+        "İlk şirket kuruluş danışmanlığı, ortaklık sözleşmeleri veya Queensland hukukuna göre tedarikçi sözleşmesi uyarlamalarında geçerlidir.",
+      redemptionCode: "QTCCI-LEGAL15",
+      redemptionUrl: "https://qtcci.org.au/contact",
+      validUntil: "31 Dec 2027",
+    },
+    {
+      slug: "anatolia-cyber-iso-audit",
+      partnerName: "Anatolia Cloud & Cyber Advisory",
+      category: "TECH_CLOUD",
+      titleEn: "Complimentary Essential Eight & Vendor Security Gap Assessment",
+      titleTr: "Ücretsiz Essential Eight ve Kurumsal Tedarikçi Güvenlik Açığı Analizi",
+      discountBadge: "FREE AUDIT ($950 VALUE)",
+      descriptionEn:
+        "Receive a scored 1-hour technical review of your Microsoft 365 / cloud security posture before bidding on Brisbane 2032 or government tenders.",
+      descriptionTr:
+        "Brisbane 2032 veya kamu ihalelerine teklif vermeden önce Microsoft 365 ve bulut güvenlik duruşunuz için 1 saatlik puanlı teknik inceleme alın.",
+      redemptionCode: "QTCCI-CYBER26",
+      redemptionUrl: "https://qtcci.org.au/contact",
+      validUntil: "31 Dec 2027",
+    },
+    {
+      slug: "coral-sea-customs-clearance",
+      partnerName: "Coral Sea Customs & Corridor Logistics",
+      category: "TRAVEL_LOGISTICS",
+      titleEn: "Free HS Tariff Pre-Check + 10% First Shipment Brokerage Discount",
+      titleTr: "Ücretsiz GTİP Tarife Ön Kontrolü + İlk Sevkiyatta %10 Müşavirlik İndirimi",
+      discountBadge: "10% OFF + FREE HS CHECK",
+      descriptionEn:
+        "Valid for commercial shipments moving between Turkish ports (Izmir, Mersin, Ambarli) and Brisbane Airport or Port of Brisbane.",
+      descriptionTr:
+        "Türkiye limanları (İzmir, Mersin, Ambarlı) ile Brisbane Limanı veya Havalimanı arasındaki ticari sevkiyatlarda geçerlidir.",
+      redemptionCode: "QTCCI-FREIGHT10",
+      redemptionUrl: "https://qtcci.org.au/trade-hub",
+      validUntil: "31 Dec 2027",
+    },
+    {
+      slug: "brisbane-cbd-executive-boardroom",
+      partnerName: "QTCCI Secretariat & Partner Hub",
+      category: "EVENTS_WORKSPACE",
+      titleEn: "20% Member Rate on Brisbane CBD Meeting & Delegation Boardrooms",
+      titleTr: "Brisbane CBD Toplantı ve Heyet Salonlarında %20 Üye İndirimi",
+      discountBadge: "20% MEMBER RATE",
+      descriptionEn:
+        "Book bilingual-ready executive boardrooms in Brisbane CBD for visiting Turkish delegations, supplier tastings, or investor pitch sessions.",
+      descriptionTr:
+        "Ziyaretçi Türk heyetleri, tedarikçi tadım etkinlikleri veya yatırımcı sunumları için Brisbane CBD'de toplantı odaları ayırtın.",
+      redemptionCode: "QTCCI-CBD20",
+      redemptionUrl: "https://qtcci.org.au/contact",
+      validUntil: "31 Dec 2027",
+    },
+    {
+      slug: "naati-turkish-english-translation",
+      partnerName: "Anatolia Certified Translations QLD",
+      category: "TRANSLATION",
+      titleEn: "15% Off NAATI-Certified Turkish ↔ English Corporate Documents",
+      titleTr: "NAATI Onaylı Türkçe ↔ İngilizce Kurumsal Çevirilerde %15 İndirim",
+      discountBadge: "15% OFF NAATI",
+      descriptionEn:
+        "Priority turnaround on trade registry extracts, powers of attorney, HACCP certificates, and tender dossiers.",
+      descriptionTr:
+        "Ticaret sicil gazetesi, vekaletname, HACCP sertifikası ve ihale dosyalarının NAATI onaylı çevirilerinde öncelikli teslim ve indirim.",
+      redemptionCode: "QTCCI-NAATI15",
+      redemptionUrl: "https://qtcci.org.au/contact",
+      validUntil: "31 Dec 2027",
+    },
+    {
+      slug: "qtcci-delegation-priority-pass",
+      partnerName: "QTCCI Bilateral Trade Desk",
+      category: "DELEGATIONS",
+      titleEn: "Priority Seat Allocation on 2027 Queensland–Türkiye Trade Missions",
+      titleTr: "2027 Queensland–Türkiye Ticaret Heyetlerinde Öncelikli Kontenjan",
+      discountBadge: "VIP ALLOCATION",
+      descriptionEn:
+        "Guaranteed early-access registration and B2B matchmaking priority for DEİK / Istanbul / Ankara / Izmir chamber delegation visits.",
+      descriptionTr:
+        "DEİK, İstanbul, Ankara ve İzmir oda ziyaretlerinde garantili erken kayıt ve birebir B2B eşleştirme önceliği.",
+      redemptionCode: "QTCCI-DELEGATE",
+      redemptionUrl: "https://qtcci.org.au/portal?tab=vault",
+      validUntil: "31 Dec 2027",
+    },
+  ];
+
+  for (const perk of perkSeeds) {
+    await prisma.memberPerk.upsert({
+      where: { slug: perk.slug },
+      update: {},
+      create: perk,
+    });
+  }
+
   console.log("Seed complete!");
 }
 

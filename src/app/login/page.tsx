@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { KeyRound, LogIn } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -10,8 +10,16 @@ import { useLanguage } from "@/components/LanguageProvider";
 const SHOW_DEMO_ACCOUNTS =
   process.env.NEXT_PUBLIC_ENABLE_DEMO_LOGIN === "true";
 
-export default function LoginPage() {
+function safeNextPath(rawNext: string | null): string | null {
+  if (!rawNext) return null;
+  if (!rawNext.startsWith("/") || rawNext.startsWith("//")) return null;
+  return rawNext;
+}
+
+function LoginFormContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextPath = safeNextPath(searchParams.get("next"));
   const { refresh } = useAuth();
   const { lang } = useLanguage();
   const isTr = lang === "tr";
@@ -34,7 +42,11 @@ export default function LoginPage() {
         setError(data.error || "Sign in failed.");
       } else {
         await refresh();
-        router.push(data.user.role === "ADMIN" ? "/admin" : "/portal");
+        if (nextPath) {
+          router.push(nextPath);
+        } else {
+          router.push(data.user.role === "ADMIN" ? "/admin" : "/portal");
+        }
       }
     } catch {
       setError("Network error during login.");
@@ -68,8 +80,8 @@ export default function LoginPage() {
             </h1>
             <p className="mt-1 text-xs text-slate-500">
               {isTr
-                ? "Dijital Üye Kartınıza, rehber profilinize ve Ticaret Panosuna erişin"
-                : "Access your Digital Member Card, directory profile & Trade Board"}
+                ? "Dijital Üye Kartınıza, Özel Kasanıza ve Ticaret Panosuna erişin"
+                : "Access your Digital Member Card, Vault & Trade Board"}
             </p>
           </div>
 
@@ -188,5 +200,13 @@ export default function LoginPage() {
         </div>
       </div>
     </section>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="py-24 text-center text-slate-500">Loading...</div>}>
+      <LoginFormContent />
+    </Suspense>
   );
 }

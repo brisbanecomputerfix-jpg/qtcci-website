@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { getSectionAccessMode, isActiveMember } from "@/lib/accessControl";
 import { prisma } from "@/lib/prisma";
 
 const createTradeSchema = z.object({
@@ -20,9 +21,22 @@ const createTradeSchema = z.object({
 });
 
 export async function GET(req: NextRequest) {
-  const user = await getCurrentUser();
-  const isActiveMember =
-    Boolean(user) && (user!.membershipStatus === "ACTIVE" || user!.role === "ADMIN");
+  const [user, accessMode] = await Promise.all([
+    getCurrentUser(),
+    getSectionAccessMode("trade-board"),
+  ]);
+  const activeMember = isActiveMember(user);
+
+  if (accessMode === "MEMBERS_ONLY" && !activeMember) {
+    return NextResponse.json(
+      {
+        error: "Active QTCCI membership is required to access the Trade Board.",
+        locked: true,
+        accessMode,
+      },
+      { status: 403 }
+    );
+  }
 
   const { searchParams } = new URL(req.url);
   const type = searchParams.get("type")?.trim() || "";
@@ -61,10 +75,10 @@ export async function GET(req: NextRequest) {
 
   const opportunities = filtered.map((item) => ({
     ...item,
-    contactEmail: isActiveMember ? item.contactEmail : null,
+    contactEmail: activeMember ? item.contactEmail : null,
   }));
 
-  return NextResponse.json({ opportunities, canViewContact: isActiveMember });
+  return NextResponse.json({ opportunities, canViewContact: activeMember });
 }
 
 export async function POST(req: NextRequest) {
@@ -72,7 +86,7 @@ export async function POST(req: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: "Please sign in first." }, { status: 401 });
   }
-  if (user.membershipStatus !== "ACTIVE" && user.role !== "ADMIN") {
+  if (!isActiveMember(user)) {
     return NextResponse.json(
       { error: "Only Active QTCCI members can post trade opportunities." },
       { status: 403 }

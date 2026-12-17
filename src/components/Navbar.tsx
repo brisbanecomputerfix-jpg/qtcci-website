@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -12,11 +12,13 @@ import {
   Handshake,
   Home,
   Info,
+  Lock,
   LogOut,
   Mail,
   Menu,
   Newspaper,
   ShieldCheck,
+  Sparkles,
   UserCircle2,
   X,
 } from "lucide-react";
@@ -28,6 +30,7 @@ interface NavGroup {
   headingTr: string;
   items: Array<{
     href: string;
+    sectionKey?: string;
     labelKey:
       | "home"
       | "about"
@@ -52,8 +55,8 @@ const NAV_GROUPS: NavGroup[] = [
       { href: "/", labelKey: "home", icon: Home },
       { href: "/about", labelKey: "about", icon: Info },
       { href: "/services", labelKey: "services", icon: Briefcase },
-      { href: "/seminars", labelKey: "seminars", icon: Calendar },
-      { href: "/news", labelKey: "news", icon: Newspaper },
+      { href: "/seminars", sectionKey: "seminars", labelKey: "seminars", icon: Calendar },
+      { href: "/news", sectionKey: "news", labelKey: "news", icon: Newspaper },
       { href: "/contact", labelKey: "contact", icon: Mail },
     ],
   },
@@ -61,15 +64,21 @@ const NAV_GROUPS: NavGroup[] = [
     headingEn: "Trade & Network",
     headingTr: "Ticaret ve Ağ",
     items: [
-      { href: "/trade-hub", labelKey: "tradeHub", icon: Compass, badge: "2032" },
-      { href: "/directory", labelKey: "directory", icon: Building2 },
-      { href: "/trade-board", labelKey: "tradeBoard", icon: Handshake },
+      { href: "/trade-hub", sectionKey: "trade-hub", labelKey: "tradeHub", icon: Compass, badge: "2032" },
+      { href: "/directory", sectionKey: "directory", labelKey: "directory", icon: Building2 },
+      { href: "/trade-board", sectionKey: "trade-board", labelKey: "tradeBoard", icon: Handshake },
       { href: "/membership", labelKey: "membership", icon: Award },
     ],
   },
 ];
 
-function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+function SidebarContent({
+  onNavigate,
+  lockedSections,
+}: {
+  onNavigate?: () => void;
+  lockedSections: Record<string, boolean>;
+}) {
   const pathname = usePathname();
   const { lang, t } = useLanguage();
   const { user, logout } = useAuth();
@@ -111,6 +120,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                   item.href === "/"
                     ? pathname === "/"
                     : pathname.startsWith(item.href);
+                const isLocked = Boolean(
+                  item.sectionKey && lockedSections[item.sectionKey]
+                );
                 return (
                   <Link
                     key={item.href}
@@ -130,17 +142,27 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                       />
                       <span className="truncate">{t.nav[item.labelKey]}</span>
                     </span>
-                    {item.badge && (
-                      <span
-                        className={`text-[10px] font-mono-data font-bold px-1.5 py-0.5 rounded ${
-                          active
-                            ? "bg-white/20 text-white"
-                            : "bg-[#F3E8CE]/15 text-[#F3E8CE]"
-                        }`}
-                      >
-                        {item.badge}
-                      </span>
-                    )}
+                    <span className="flex items-center gap-1.5 shrink-0">
+                      {isLocked && (
+                        <Lock
+                          className={`w-3 h-3 ${
+                            active ? "text-white/90" : "text-[#C89B3C]"
+                          }`}
+                          aria-label="Members-Only"
+                        />
+                      )}
+                      {item.badge && (
+                        <span
+                          className={`text-[10px] font-mono-data font-bold px-1.5 py-0.5 rounded ${
+                            active
+                              ? "bg-white/20 text-white"
+                              : "bg-[#F3E8CE]/15 text-[#F3E8CE]"
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                    </span>
                   </Link>
                 );
               })}
@@ -160,6 +182,14 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             >
               <UserCircle2 className="w-4 h-4 text-[#C89B3C]" />
               {t.nav.portal}
+            </Link>
+            <Link
+              href="/portal?tab=vault"
+              onClick={onNavigate}
+              className="flex items-center justify-center gap-2 w-full px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#C89B3C]/20 border border-[#C89B3C]/50 text-[#F3E8CE] hover:bg-[#C89B3C]/30 transition"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#C89B3C]" />
+              {lang === "tr" ? "Üyelere Özel Kasa" : "Members Vault"}
             </Link>
             {user.role === "ADMIN" && (
               <Link
@@ -206,10 +236,37 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+function useLockedSections(): Record<string, boolean> {
+  const [lockedSections, setLockedSections] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/access-policies", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!active || !d?.policies) return;
+        const next: Record<string, boolean> = {};
+        for (const p of d.policies) {
+          if (p.accessMode === "MEMBERS_ONLY") {
+            next[p.key] = true;
+          }
+        }
+        setLockedSections(next);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return lockedSections;
+}
+
 export function DesktopSidebar() {
+  const lockedSections = useLockedSections();
   return (
     <aside className="no-print hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 z-40 border-r border-[#C89B3C]/25 shadow-xl">
-      <SidebarContent />
+      <SidebarContent lockedSections={lockedSections} />
     </aside>
   );
 }
@@ -218,6 +275,7 @@ export function Navbar() {
   const { t } = useLanguage();
   const { user } = useAuth();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const lockedSections = useLockedSections();
 
   return (
     <>
@@ -283,7 +341,10 @@ export function Navbar() {
             >
               <X className="w-5 h-5" />
             </button>
-            <SidebarContent onNavigate={() => setDrawerOpen(false)} />
+            <SidebarContent
+              onNavigate={() => setDrawerOpen(false)}
+              lockedSections={lockedSections}
+            />
           </div>
         </div>
       )}

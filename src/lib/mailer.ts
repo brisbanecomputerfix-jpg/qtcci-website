@@ -301,3 +301,86 @@ export async function sendPasswordResetEmail(params: {
     text: `Dear ${params.fullName},\n\nReset your QTCCI Member Portal password using this link (expires in 1 hour):\n${params.resetUrl}\n\nIf you did not request this, please ignore this email.`,
   });
 }
+
+export async function sendSupportRequestEmails(params: {
+  referenceCode: string;
+  requestType: string;
+  subject: string;
+  urgency: string;
+  details: string;
+  memberName: string;
+  memberEmail: string;
+  companyName?: string | null;
+  travelerName?: string | null;
+  travelDates?: string | null;
+  destinationCity?: string | null;
+  counterpartyOrg?: string | null;
+}): Promise<void> {
+  const siteUrl = getSiteUrl();
+  const adminEmail = getAdminNotifyEmail();
+
+  await Promise.allSettled([
+    sendEmail({
+      to: adminEmail,
+      replyTo: params.memberEmail,
+      subject: `[QTCCI Support Desk · ${params.urgency}] ${params.referenceCode} — ${params.subject}`,
+      html: wrapEmailLayout(
+        "New Chamber Support / Visa Request",
+        `<p>An active QTCCI member has submitted a Chamber Support Desk request:</p>
+         <table style="width:100%;border-collapse:collapse;margin:16px 0;">
+           <tr><td style="padding:6px 0;color:#64748B;width:150px;"><strong>Reference:</strong></td><td>${escapeHtml(params.referenceCode)}</td></tr>
+           <tr><td style="padding:6px 0;color:#64748B;"><strong>Type:</strong></td><td>${escapeHtml(params.requestType)} (${escapeHtml(params.urgency)})</td></tr>
+           <tr><td style="padding:6px 0;color:#64748B;"><strong>Member:</strong></td><td>${escapeHtml(params.memberName)} (${escapeHtml(params.memberEmail)})${params.companyName ? ` · ${escapeHtml(params.companyName)}` : ""}</td></tr>
+           <tr><td style="padding:6px 0;color:#64748B;"><strong>Subject:</strong></td><td>${escapeHtml(params.subject)}</td></tr>
+           ${params.travelerName ? `<tr><td style="padding:6px 0;color:#64748B;"><strong>Traveler:</strong></td><td>${escapeHtml(params.travelerName)}</td></tr>` : ""}
+           ${params.travelDates ? `<tr><td style="padding:6px 0;color:#64748B;"><strong>Travel Dates:</strong></td><td>${escapeHtml(params.travelDates)}</td></tr>` : ""}
+           ${params.destinationCity ? `<tr><td style="padding:6px 0;color:#64748B;"><strong>Destination:</strong></td><td>${escapeHtml(params.destinationCity)}</td></tr>` : ""}
+           ${params.counterpartyOrg ? `<tr><td style="padding:6px 0;color:#64748B;"><strong>Counterparty / Firm:</strong></td><td>${escapeHtml(params.counterpartyOrg)}</td></tr>` : ""}
+         </table>
+         <div style="background:#FAF9F6;border:1px solid #E2E8F0;border-radius:10px;padding:14px;white-space:pre-wrap;">${escapeHtml(params.details)}</div>
+         <p style="margin-top:20px;">
+           <a href="${siteUrl}/admin" style="display:inline-block;padding:10px 18px;background:#C8102E;color:#FFFFFF;border-radius:8px;text-decoration:none;font-weight:bold;">Process in Admin Console</a>
+         </p>`
+      ),
+      text: `New QTCCI Support Request (${params.referenceCode} / ${params.urgency})\nType: ${params.requestType}\nMember: ${params.memberName} (${params.memberEmail})\nSubject: ${params.subject}\n\n${params.details}\n\nAdmin Console: ${siteUrl}/admin`,
+    }),
+    sendEmail({
+      to: params.memberEmail,
+      subject: `QTCCI Support Request Logged — ${params.referenceCode}`,
+      html: wrapEmailLayout(
+        "Chamber Support Request Received",
+        `<p>Dear ${escapeHtml(params.memberName)},</p>
+         <p>Your <strong>${escapeHtml(params.requestType)}</strong> request regarding <strong>${escapeHtml(params.subject)}</strong> has been received by the QTCCI Secretariat.</p>
+         <p style="background:#FAF9F6;border:1px solid #C89B3C;border-radius:10px;padding:12px 16px;"><strong>Reference Code:</strong> ${escapeHtml(params.referenceCode)}</p>
+         <p>You can track live updates directly inside the Members-Only Vault Support Desk:</p>
+         <p><a href="${siteUrl}/portal?tab=vault" style="display:inline-block;padding:10px 18px;background:#0B1F3A;color:#FFFFFF;border-radius:8px;text-decoration:none;font-weight:bold;">Open Members Vault</a></p>`
+      ),
+      text: `Dear ${params.memberName},\n\nYour QTCCI Support Desk request (${params.referenceCode}) regarding "${params.subject}" has been logged.\nTrack updates in your portal: ${siteUrl}/portal?tab=vault`,
+    }),
+  ]);
+}
+
+export async function sendSupportRequestDecisionEmail(params: {
+  memberEmail: string;
+  memberName: string;
+  referenceCode: string;
+  subject: string;
+  status: string;
+  adminResponse?: string | null;
+}): Promise<void> {
+  const siteUrl = getSiteUrl();
+  const isIssued = params.status === "ISSUED";
+
+  await sendEmail({
+    to: params.memberEmail,
+    subject: `QTCCI Support Desk Update (${params.referenceCode}) — ${params.status}`,
+    html: wrapEmailLayout(
+      isIssued ? "Your Chamber Support Request Is Issued" : "Chamber Support Request Update",
+      `<p>Dear ${escapeHtml(params.memberName)},</p>
+       <p>The QTCCI Secretariat has updated your support request <strong>${escapeHtml(params.referenceCode)}</strong> (<em>${escapeHtml(params.subject)}</em>) to <strong>${escapeHtml(params.status)}</strong>.</p>
+       ${params.adminResponse ? `<div style="background:#FAF9F6;border:1px solid #E2E8F0;border-radius:10px;padding:14px;white-space:pre-wrap;margin:16px 0;"><strong>Secretariat Response:</strong>\n${escapeHtml(params.adminResponse)}</div>` : ""}
+       <p><a href="${siteUrl}/portal?tab=vault" style="display:inline-block;padding:10px 18px;background:#0B1F3A;color:#FFFFFF;border-radius:8px;text-decoration:none;font-weight:bold;">View in Members Vault</a></p>`
+    ),
+    text: `Dear ${params.memberName},\n\nYour QTCCI support request ${params.referenceCode} ("${params.subject}") has been updated to: ${params.status}.${params.adminResponse ? `\n\nSecretariat Response:\n${params.adminResponse}` : ""}\n\nView details: ${siteUrl}/portal?tab=vault`,
+  });
+}

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
+import { getSectionAccessMode, isActiveMember } from "@/lib/accessControl";
 import { prisma } from "@/lib/prisma";
 
 const createSeminarSchema = z.object({
@@ -23,7 +24,23 @@ const createSeminarSchema = z.object({
 });
 
 export async function GET() {
-  const user = await getCurrentUser();
+  const [user, accessMode] = await Promise.all([
+    getCurrentUser(),
+    getSectionAccessMode("seminars"),
+  ]);
+  const activeMember = isActiveMember(user);
+
+  if (accessMode === "MEMBERS_ONLY" && !activeMember) {
+    return NextResponse.json(
+      {
+        error: "Active QTCCI membership is required to view Seminars & Events.",
+        locked: true,
+        accessMode,
+      },
+      { status: 403 }
+    );
+  }
+
   const seminars = await prisma.seminar.findMany({
     orderBy: { startsAt: "asc" },
     include: {

@@ -4,8 +4,10 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Calendar } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
+import { TeaserUpgradeBanner } from "./MemberGateLockView";
 
 interface ArticleDetail {
+  slug?: string;
   titleEn: string;
   titleTr: string;
   contentEn: string;
@@ -15,17 +17,23 @@ interface ArticleDetail {
   publishedAt: string;
 }
 
-export function NewsDetailClient({ article }: { article: ArticleDetail }) {
+export function NewsDetailClient({
+  article,
+  isTeaserLocked = false,
+}: {
+  article: ArticleDetail;
+  isTeaserLocked?: boolean;
+}) {
   const { lang, t } = useLanguage();
   const title = lang === "tr" ? article.titleTr : article.titleEn;
   const content = lang === "tr" ? article.contentTr : article.contentEn;
 
   return (
     <article className="py-12 sm:py-16 bg-[#FAF9F6]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <Link
           href="/news"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1F3A] hover:text-[#C8102E] mb-6"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1F3A] hover:text-[#C8102E]"
         >
           <ArrowLeft className="w-4 h-4" />
           {t.news.backToNews}
@@ -64,6 +72,18 @@ export function NewsDetailClient({ article }: { article: ArticleDetail }) {
                 <p key={i}>{para}</p>
               ))}
             </div>
+
+            {isTeaserLocked && (
+              <div className="mt-8 pt-6 border-t border-slate-200">
+                <TeaserUpgradeBanner
+                  routePath={article.slug ? `/news/${article.slug}` : "/news"}
+                  titleEn="Read the Full Trade Dispatch as a QTCCI Member"
+                  titleTr="Tam Bülten İçeriğini Okumak İçin QTCCI Üye Girişi Yapın"
+                  descriptionEn="You are reading the public opening summary. Sign in with an active QTCCI membership to read full briefings, delegation notes, and chamber analysis."
+                  descriptionTr="Kamuya açık giriş özetini görüntülüyorsunuz. Tam brifingleri, heyet notlarını ve oda analizlerini okumak için aktif üyeliğinizle giriş yapın."
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>

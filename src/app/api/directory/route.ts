@@ -1,7 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import { getSectionAccessMode, isActiveMember } from "@/lib/accessControl";
 import { prisma } from "@/lib/prisma";
 
 export async function GET(req: NextRequest) {
+  const [user, accessMode] = await Promise.all([
+    getCurrentUser(),
+    getSectionAccessMode("directory"),
+  ]);
+  const activeMember = isActiveMember(user);
+
+  if (accessMode === "MEMBERS_ONLY" && !activeMember) {
+    return NextResponse.json(
+      {
+        error: "Active QTCCI membership is required to view the Member Directory.",
+        locked: true,
+        accessMode,
+      },
+      { status: 403 }
+    );
+  }
+
   const { searchParams } = new URL(req.url);
   const q = searchParams.get("q")?.trim().toLowerCase() || "";
   const industry = searchParams.get("industry")?.trim() || "";
@@ -54,5 +73,17 @@ export async function GET(req: NextRequest) {
       )
     : members;
 
-  return NextResponse.json({ members: filtered });
+  if (accessMode === "TEASER" && !activeMember) {
+    return NextResponse.json({
+      members: filtered.slice(0, 3).map((m) => ({
+        ...m,
+        website: null,
+        linkedinUrl: null,
+      })),
+      teaser: true,
+      totalCount: filtered.length,
+    });
+  }
+
+  return NextResponse.json({ members: filtered, teaser: false, totalCount: filtered.length });
 }

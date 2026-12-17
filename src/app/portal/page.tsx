@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   BadgeCheck,
   Calendar,
@@ -9,9 +10,11 @@ import {
   Handshake,
   Printer,
   Save,
+  Sparkles,
   UserCheck,
 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
+import { MembersVaultTab } from "@/components/MembersVaultTab";
 
 interface PortalRsvp {
   id: string;
@@ -34,9 +37,22 @@ interface PortalTrade {
   createdAt: string;
 }
 
-export default function MemberPortalPage() {
+type PortalTab = "card" | "vault" | "profile" | "seminars" | "trades";
+
+function PortalContent() {
   const { user, loading: authLoading, refresh } = useAuth();
-  const [tab, setTab] = useState<"card" | "profile" | "seminars" | "trades">("card");
+  const searchParams = useSearchParams();
+  const initialTab = searchParams.get("tab");
+
+  const [tab, setTab] = useState<PortalTab>(
+    initialTab === "vault" ||
+      initialTab === "profile" ||
+      initialTab === "seminars" ||
+      initialTab === "trades" ||
+      initialTab === "card"
+      ? initialTab
+      : "card"
+  );
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [verifyUrl, setVerifyUrl] = useState<string>("");
   const [rsvps, setRsvps] = useState<PortalRsvp[]>([]);
@@ -56,6 +72,18 @@ export default function MemberPortalPage() {
   const [isDirectoryPublic, setIsDirectoryPublic] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saveMsg, setSaveMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (
+      initialTab === "vault" ||
+      initialTab === "profile" ||
+      initialTab === "seminars" ||
+      initialTab === "trades" ||
+      initialTab === "card"
+    ) {
+      setTab(initialTab);
+    }
+  }, [initialTab]);
 
   const loadPortalData = useCallback(async () => {
     const [profRes, qrRes] = await Promise.all([
@@ -151,10 +179,10 @@ export default function MemberPortalPage() {
             Member Portal
           </h1>
           <p className="mt-2 text-sm text-slate-600">
-            Please sign in to access your Digital Member Card, directory profile, and seminar RSVPs.
+            Please sign in to access your Digital Member Card, Members-Only Vault, directory profile, and seminar RSVPs.
           </p>
           <Link
-            href="/login"
+            href="/login?next=/portal"
             className="mt-6 inline-block px-6 py-3 rounded-xl bg-[#0B1F3A] text-white text-sm font-semibold"
           >
             Sign In to Portal →
@@ -163,6 +191,8 @@ export default function MemberPortalPage() {
       </section>
     );
   }
+
+  const isActive = user.role === "ADMIN" || user.membershipStatus === "ACTIVE";
 
   return (
     <div className="py-10 sm:py-14 bg-[#FAF9F6] min-h-[80vh]">
@@ -198,19 +228,28 @@ export default function MemberPortalPage() {
         <div className="no-print flex flex-wrap gap-2 border-b border-slate-200 pb-3">
           {[
             { id: "card", label: "Digital Member Card", icon: CreditCard },
+            {
+              id: "vault",
+              label: "Members-Only Vault",
+              icon: Sparkles,
+              highlight: true,
+            },
             { id: "profile", label: "Directory Profile", icon: UserCheck },
             { id: "seminars", label: `My Seminars (${rsvps.length})`, icon: Calendar },
             { id: "trades", label: `My Trade Posts (${tradePosts.length})`, icon: Handshake },
           ].map((item) => {
             const Icon = item.icon;
+            const active = tab === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setTab(item.id as typeof tab)}
+                onClick={() => setTab(item.id as PortalTab)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
-                  tab === item.id
+                  active
                     ? "bg-[#0B1F3A] text-white"
+                    : item.highlight
+                    ? "bg-[#F3E8CE] border border-[#C89B3C] text-[#0B1F3A] hover:bg-[#ebd9ad]"
                     : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
                 }`}
               >
@@ -325,19 +364,37 @@ export default function MemberPortalPage() {
                   {verifyUrl}
                 </div>
               )}
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0B1F3A] text-white text-sm font-semibold hover:bg-[#132B4C] cursor-pointer"
-              >
-                <Printer className="w-4 h-4 text-[#C89B3C]" />
-                Print / Save as PDF
-              </button>
+              <div className="flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0B1F3A] text-white text-sm font-semibold hover:bg-[#132B4C] cursor-pointer"
+                >
+                  <Printer className="w-4 h-4 text-[#C89B3C]" />
+                  Print / Save as PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTab("vault")}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F3E8CE] border border-[#C89B3C] text-[#0B1F3A] text-sm font-bold hover:bg-[#ebd9ad] cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4 text-[#C8102E]" />
+                  Open Members Vault
+                </button>
+              </div>
             </div>
           </div>
         )}
 
-        {/* Tab 2: Directory Profile */}
+        {/* Tab 2: Members-Only Vault */}
+        {tab === "vault" && (
+          <MembersVaultTab
+            isActive={isActive}
+            membershipStatus={user.membershipStatus}
+          />
+        )}
+
+        {/* Tab 3: Directory Profile */}
         {tab === "profile" && (
           <form
             onSubmit={saveProfile}
@@ -491,7 +548,7 @@ export default function MemberPortalPage() {
           </form>
         )}
 
-        {/* Tab 3: My Seminars */}
+        {/* Tab 4: My Seminars */}
         {tab === "seminars" && (
           <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
             <div className="flex items-center justify-between">
@@ -554,7 +611,7 @@ export default function MemberPortalPage() {
           </div>
         )}
 
-        {/* Tab 4: My Trade Posts */}
+        {/* Tab 5: My Trade Posts */}
         {tab === "trades" && (
           <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
             <div className="flex items-center justify-between">
@@ -604,5 +661,13 @@ export default function MemberPortalPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function MemberPortalPage() {
+  return (
+    <Suspense fallback={<div className="py-24 text-center text-slate-500">Loading portal...</div>}>
+      <PortalContent />
+    </Suspense>
   );
 }
