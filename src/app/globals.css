@@ -48,6 +48,25 @@ body {
   font-family: var(--font-mono);
 }
 
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-kenburns {
+  animation: heroKenBurns 8s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-kenburns {
+    animation: none;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;

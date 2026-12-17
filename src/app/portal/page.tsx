@@ -228,12 +228,14 @@ export default function MemberPortalPage() {
               <div className="rounded-3xl bg-gradient-to-br from-[#0B1F3A] via-[#132B4C] to-[#0B1F3A] text-white p-7 sm:p-9 shadow-2xl border border-[#C89B3C]/50 relative overflow-hidden">
                 <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#C89B3C]/10 pointer-events-none" />
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src="/images/brand/qtcci-logo.png"
-                      alt="QTCCI Crest"
-                      className="h-14 w-14 rounded-full bg-white p-1 object-contain"
-                    />
+                  <div className="flex items-center gap-3.5">
+                    <div className="h-20 w-20 rounded-full bg-white overflow-hidden ring-2 ring-[#C89B3C] shadow-md shrink-0">
+                      <img
+                        src="/images/brand/qtcci-logo.png"
+                        alt="QTCCI Crest"
+                        className="h-full w-full rounded-full object-contain scale-[1.12]"
+                      />
+                    </div>
                     <div>
                       <div className="text-[11px] uppercase tracking-widest text-[#C89B3C] font-bold">
                         Official Chamber Credential

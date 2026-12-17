@@ -34,6 +34,10 @@ export default function ServicesPage() {
         eyebrow={t.services.eyebrow}
         title={t.services.title}
         subtitle={t.services.body}
+        backgroundImages={[
+          "/images/hero/slider-3.jpg",
+          "/images/pillars/guide.jpg",
+        ]}
       />
 
       {/* 6 Structured Service Cards */}
@@ -43,13 +47,13 @@ export default function ServicesPage() {
             {SERVICES_LIST.map((svc) => (
               <div
                 key={svc.id}
-                className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col"
+                className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col"
               >
-                <div className="h-44 overflow-hidden bg-slate-100 relative">
+                <div className="h-52 overflow-hidden bg-slate-100 relative">
                   <img
                     src={svc.imageUrl}
                     alt={lang === "tr" ? svc.titleTr : svc.titleEn}
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/60 via-transparent to-transparent" />
                 </div>
@@ -80,15 +84,23 @@ export default function ServicesPage() {
           </div>
 
           {/* Call Banner */}
-          <div className="mt-12 rounded-2xl bg-[#0B1F3A] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="text-center sm:text-left">
-              <p className="text-sm sm:text-base text-slate-200">
+          <div className="mt-12 relative overflow-hidden rounded-2xl bg-[#0B1F3A] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 border border-[#C89B3C]/40 shadow-lg">
+            <img
+              src="/images/hero/istanbul-skyline.jpg"
+              alt="Istanbul skyline"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+            />
+            <div className="absolute inset-0 bg-[#0B1F3A]/80 pointer-events-none" />
+            <div className="relative z-10 text-center sm:text-left">
+              <p className="text-sm sm:text-base text-slate-100 font-medium">
                 {t.services.ctaCall}
               </p>
             </div>
             <a
               href={QTCCI_CONTACT.phoneHref}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#C8102E] hover:bg-[#9E0B23] text-white font-mono-data font-bold text-base shrink-0 transition"
+              className="relative z-10 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#C8102E] hover:bg-[#9E0B23] text-white font-mono-data font-bold text-base shrink-0 transition shadow-md"
             >
               <Phone className="w-4 h-4" />
               {QTCCI_CONTACT.phone}

@@ -92,6 +92,10 @@ function DirectoryContent() {
         eyebrow={t.directory.eyebrow}
         title={t.directory.title}
         subtitle={t.directory.subtitle}
+        backgroundImages={[
+          "/images/hero/istanbul-skyline.jpg",
+          "/images/hero/slider-5.jpg",
+        ]}
       />
 
       <section className="py-12 sm:py-16 bg-[#FAF9F6]">

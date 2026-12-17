@@ -16,12 +16,39 @@ export default function ContactPage() {
         eyebrow={t.contact.eyebrow}
         title={t.contact.title}
         subtitle={t.contact.heading}
+        backgroundImages={[
+          "/images/hero/slider-5.jpg",
+          "/images/hero/brisbane-skyline.webp",
+        ]}
       />
 
       <section className="py-16 bg-[#FAF9F6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5 shadow-xs">
+            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+              <div className="relative h-36 grid grid-cols-2 overflow-hidden">
+                <img
+                  src="/images/hero/brisbane-skyline.webp"
+                  alt="Brisbane Queensland"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+                <img
+                  src="/images/hero/istanbul-skyline.jpg"
+                  alt="Istanbul Türkiye"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/80 via-[#0B1F3A]/25 to-transparent" />
+                <div className="absolute bottom-2.5 left-4 right-4 flex items-center justify-between text-[11px] font-semibold uppercase tracking-widest text-[#F3E8CE]">
+                  <span>Brisbane · QLD</span>
+                  <span>Istanbul · Türkiye</span>
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-8 space-y-5">
               <h2 className="font-serif-display text-2xl font-bold text-[#0B1F3A]">
                 {t.contact.heading}
               </h2>
@@ -98,6 +125,7 @@ export default function ContactPage() {
                     Facebook Official Page ↗
                   </a>
                 </div>
+              </div>
               </div>
             </div>
           </div>

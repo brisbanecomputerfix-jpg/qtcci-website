@@ -14,12 +14,14 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         {/* Brand Column */}
         <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <img
-              src="/images/brand/qtcci-logo.png"
-              alt="QTCCI Logo"
-              className="h-16 w-16 rounded-full bg-white p-1.5 object-contain ring-2 ring-[#C89B3C]/60"
-            />
+          <div className="flex items-center gap-4">
+            <div className="h-28 w-28 rounded-full bg-white p-0 overflow-hidden ring-2 ring-[#C89B3C] shadow-lg shrink-0">
+              <img
+                src="/images/brand/qtcci-logo.png"
+                alt="QTCCI Logo"
+                className="h-full w-full rounded-full object-contain scale-[1.12]"
+              />
+            </div>
             <div>
               <p className="font-serif-display text-xl font-bold text-white">
                 QTCCI

@@ -19,6 +19,7 @@ export default async function HomePage() {
         location: true,
         startsAt: true,
         membersOnly: true,
+        imageUrl: true,
       },
     }),
     prisma.tradeOpportunity.findMany({

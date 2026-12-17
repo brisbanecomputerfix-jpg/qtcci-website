@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -8,6 +8,8 @@ import {
   Building2,
   Calendar,
   Check,
+  ChevronLeft,
+  ChevronRight,
   ClipboardCheck,
   Globe2,
   Handshake,
@@ -17,7 +19,14 @@ import {
 } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { BilateralPulseWidget } from "./BilateralPulseWidget";
-import { BOARD_MEMBERS, MEMBERSHIP_TIERS, PILLARS } from "@/data/siteContent";
+import { HeroBackgroundSlider } from "./HeroBackgroundSlider";
+import {
+  BOARD_MEMBERS,
+  HERO_SLIDES,
+  MEMBERSHIP_TIERS,
+  PILLARS,
+  SERVICES_LIST,
+} from "@/data/siteContent";
 
 interface HomeSeminarPreview {
   id: string;
@@ -29,6 +38,7 @@ interface HomeSeminarPreview {
   location: string;
   startsAt: string;
   membersOnly: boolean;
+  imageUrl: string | null;
 }
 
 interface HomeTradePreview {
@@ -52,6 +62,29 @@ interface HomeNewsPreview {
   publishedAt: string;
 }
 
+const TRADE_SECTOR_THUMBNAILS = [
+  "/images/services/service-5.jpg",
+  "/images/services/service-3.jpg",
+  "/images/services/service-2.jpg",
+  "/images/pillars/connect.jpg",
+  "/images/pillars/enhance.jpg",
+];
+
+const MEMBERSHIP_CTA_SLIDES = [
+  {
+    src: "/images/hero/istanbul-skyline.jpg",
+    alt: "Istanbul skyline overlooking the Sea of Marmara",
+  },
+  {
+    src: "/images/hero/slider-5.jpg",
+    alt: "Istanbul Suleymaniye Mosque and ferries at dusk",
+  },
+  {
+    src: "/images/hero/slider-3.jpg",
+    alt: "Golden Horn and Galata Bridge at sunset in Istanbul",
+  },
+];
+
 export function HomeClient({
   seminars,
   trades,
@@ -62,39 +95,50 @@ export function HomeClient({
   news: HomeNewsPreview[];
 }) {
   const { lang, t } = useLanguage();
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+
+  const activeSlide = HERO_SLIDES[heroIndex] ?? HERO_SLIDES[0];
+
+  function prevHeroSlide() {
+    setHeroIndex((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  }
+
+  function nextHeroSlide() {
+    setHeroIndex((i) => (i + 1) % HERO_SLIDES.length);
+  }
 
   return (
     <div>
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#0B1F3A] text-white">
-        <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-2 opacity-25 pointer-events-none">
-          <img
-            src="/images/hero/brisbane-skyline.webp"
-            alt="Brisbane Skyline"
-            className="w-full h-full object-cover"
-          />
-          <img
-            src="/images/hero/istanbul-skyline.jpg"
-            alt="Istanbul Skyline"
-            className="hidden md:block w-full h-full object-cover"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F3A] via-[#0B1F3A]/90 to-[#0B1F3A]/75" />
+      {/* HERO SECTION WITH OFFICIAL QTCCI.ORG.AU 6-SLIDE BACKGROUND SLIDER */}
+      <section
+        className="relative overflow-hidden bg-[#0B1F3A] text-white min-h-[600px] lg:min-h-[660px] flex flex-col justify-between"
+        onMouseEnter={() => setHeroPaused(true)}
+        onMouseLeave={() => setHeroPaused(false)}
+      >
+        <HeroBackgroundSlider
+          slides={HERO_SLIDES}
+          activeIndex={heroIndex}
+          onIndexChange={setHeroIndex}
+          paused={heroPaused}
+          intervalMs={5500}
+          overlayClassName="bg-gradient-to-r from-[#0B1F3A]/82 via-[#0B1F3A]/55 to-[#0B1F3A]/35"
+        />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10 lg:pt-24 lg:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center flex-1">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#C89B3C]/40 text-xs font-semibold uppercase tracking-widest text-[#F3E8CE]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B1F3A]/65 backdrop-blur-md border border-[#C89B3C]/50 text-xs font-semibold uppercase tracking-widest text-[#F3E8CE]">
               <span className="h-2 w-2 rounded-full bg-[#C8102E]" />
               {t.hero.eyebrow}
             </div>
 
-            <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white">
+            <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white drop-shadow-sm">
               {t.hero.title}
             </h1>
 
             <div className="w-24 h-1 bg-gradient-to-r from-[#C8102E] via-[#C89B3C] to-transparent rounded-full" />
 
-            <p className="text-lg text-slate-200 max-w-2xl leading-relaxed">
+            <p className="text-lg text-slate-100 max-w-2xl leading-relaxed drop-shadow-xs">
               {t.hero.subtitle}
             </p>
 
@@ -108,7 +152,7 @@ export function HomeClient({
               </Link>
               <Link
                 href="/directory"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0B1F3A]/70 hover:bg-[#0B1F3A]/90 backdrop-blur-md border border-white/30 text-white font-semibold text-sm transition"
               >
                 <Users className="w-4 h-4 text-[#C89B3C]" />
                 {t.hero.ctaDirectory}
@@ -126,9 +170,69 @@ export function HomeClient({
             <BilateralPulseWidget />
           </div>
         </div>
+
+        {/* Interactive Slider Controls Bar */}
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#0B1F3A]/65 backdrop-blur-md border border-white/15 px-4 py-2.5">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="font-mono-data text-xs font-bold text-[#C89B3C] shrink-0">
+                {String(heroIndex + 1).padStart(2, "0")} /{" "}
+                {String(HERO_SLIDES.length).padStart(2, "0")}
+              </span>
+              <span className="h-3.5 w-px bg-white/20 shrink-0" />
+              <span className="text-xs font-semibold text-white truncate">
+                {lang === "tr" ? activeSlide.labelTr : activeSlide.labelEn}
+              </span>
+              <span className="hidden md:inline text-xs text-slate-300 truncate">
+                · {lang === "tr" ? activeSlide.captionTr : activeSlide.captionEn}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Hero slides">
+                {HERO_SLIDES.map((slide, idx) => {
+                  const active = idx === heroIndex;
+                  return (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      onClick={() => setHeroIndex(idx)}
+                      aria-label={`Go to slide ${idx + 1}: ${slide.labelEn}`}
+                      aria-selected={active}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${
+                        active
+                          ? "w-7 bg-[#C89B3C]"
+                          : "w-2 bg-white/40 hover:bg-white/75"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={prevHeroSlide}
+                  aria-label="Previous slide"
+                  className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextHeroSlide}
+                  aria-label="Next slide"
+                  className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* MISSION + METRICS */}
+      {/* MISSION + METRICS + 6-SLIDE CORRIDOR GALLERY STRIP */}
       <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-4">
@@ -172,6 +276,35 @@ export function HomeClient({
               </div>
             ))}
           </div>
+
+          {/* 6-Slide Bilateral Visual Showcase Strip */}
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {HERO_SLIDES.map((slide, idx) => (
+              <button
+                key={slide.src}
+                type="button"
+                onClick={() => {
+                  setHeroIndex(idx);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="group relative aspect-[16/10] rounded-xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-md transition text-left cursor-pointer"
+              >
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-[#0B1F3A]/20 to-transparent" />
+                <div className="absolute bottom-2 left-2.5 right-2.5">
+                  <div className="text-[11px] font-semibold text-white leading-tight truncate">
+                    {lang === "tr" ? slide.labelTr : slide.labelEn}
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -183,19 +316,19 @@ export function HomeClient({
             return (
               <div
                 key={pillar.id}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-0 rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm"
+                className="group grid grid-cols-1 lg:grid-cols-12 gap-0 rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition"
               >
                 <div
-                  className={`lg:col-span-6 relative min-h-[260px] ${
+                  className={`lg:col-span-6 relative min-h-[300px] lg:min-h-[340px] overflow-hidden ${
                     reverse ? "lg:order-2" : ""
                   }`}
                 >
                   <img
                     src={pillar.imageUrl}
                     alt={lang === "tr" ? pillar.titleTr : pillar.titleEn}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/50 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/40 to-transparent" />
                 </div>
                 <div
                   className={`lg:col-span-6 p-8 sm:p-12 flex flex-col justify-center ${
@@ -218,8 +351,66 @@ export function HomeClient({
         </div>
       </section>
 
+      {/* CHAMBER SERVICES VISUAL PREVIEW */}
+      <section className="py-20 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#C8102E]">
+                {t.services.eyebrow}
+              </p>
+              <h2 className="mt-1 font-serif-display text-3xl sm:text-4xl font-bold text-[#0B1F3A]">
+                {t.services.title}
+              </h2>
+            </div>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1F3A] hover:text-[#C8102E]"
+            >
+              {lang === "tr" ? "Tüm Hizmetler" : "Explore All Services"}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SERVICES_LIST.map((svc) => (
+              <Link
+                key={svc.id}
+                href="/services"
+                className="group rounded-2xl border border-slate-200 bg-[#FAF9F6] overflow-hidden shadow-xs hover:shadow-md transition flex flex-col"
+              >
+                <div className="relative h-44 overflow-hidden bg-slate-100">
+                  <img
+                    src={svc.imageUrl}
+                    alt={lang === "tr" ? svc.titleTr : svc.titleEn}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/55 via-transparent to-transparent" />
+                </div>
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-serif-display text-2xl font-bold text-[#0B1F3A] group-hover:text-[#C8102E] transition">
+                      {lang === "tr" ? svc.titleTr : svc.titleEn}
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-2">
+                      {lang === "tr" ? svc.summaryTr : svc.summaryEn}
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-slate-200 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B1F3A]">
+                    {lang === "tr" ? "Detaylı Bilgi" : "Learn More"}
+                    <ArrowRight className="w-3.5 h-3.5 text-[#C8102E]" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* UPCOMING SEMINARS PREVIEW */}
-      <section className="py-20 bg-white border-y border-slate-200">
+      <section className="py-20 bg-[#FAF9F6] border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div>
@@ -240,58 +431,77 @@ export function HomeClient({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {seminars.map((sem) => (
-              <div
-                key={sem.id}
-                className="rounded-2xl border border-slate-200 bg-[#FAF9F6] p-6 flex flex-col justify-between hover:shadow-md transition"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0B1F3A] text-white">
-                      {sem.category}
-                    </span>
-                    <span
-                      className={`text-[11px] font-semibold px-2.5 py-1 rounded-full ${
-                        sem.membersOnly
-                          ? "bg-[#F3E8CE] text-[#0B1F3A]"
-                          : "bg-emerald-100 text-emerald-800"
-                      }`}
-                    >
-                      {sem.membersOnly ? t.seminars.membersOnlyTag : t.seminars.openTag}
-                    </span>
-                  </div>
-                  <h3 className="font-serif-display text-xl font-bold text-[#0B1F3A] leading-snug">
-                    {lang === "tr" ? sem.titleTr : sem.titleEn}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 line-clamp-3">
-                    {lang === "tr" ? sem.summaryTr : sem.summaryEn}
-                  </p>
-                </div>
+            {seminars.map((sem, idx) => {
+              const coverImage =
+                sem.imageUrl || `/images/seminars/seminar-${(idx % 6) + 1}.jpg`;
+              return (
+                <div
+                  key={sem.id}
+                  className="group rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between hover:shadow-md transition"
+                >
+                  <div>
+                    <div className="relative h-48 overflow-hidden bg-slate-100">
+                      <img
+                        src={coverImage}
+                        alt={lang === "tr" ? sem.titleTr : sem.titleEn}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/65 via-transparent to-[#0B1F3A]/20" />
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0B1F3A]/90 text-white backdrop-blur-xs">
+                          {sem.category}
+                        </span>
+                        <span
+                          className={`text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs ${
+                            sem.membersOnly
+                              ? "bg-[#F3E8CE] text-[#0B1F3A]"
+                              : "bg-emerald-100 text-emerald-800"
+                          }`}
+                        >
+                          {sem.membersOnly
+                            ? t.seminars.membersOnlyTag
+                            : t.seminars.openTag}
+                        </span>
+                      </div>
+                    </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                    <Calendar className="w-3.5 h-3.5 text-[#C8102E]" />
-                    {new Date(sem.startsAt).toLocaleDateString("en-AU", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                    })}
-                  </span>
-                  <Link
-                    href="/seminars"
-                    className="font-semibold text-[#C8102E] hover:underline"
-                  >
-                    {lang === "tr" ? "Detay & Kayıt →" : "Details & RSVP →"}
-                  </Link>
+                    <div className="p-6">
+                      <h3 className="font-serif-display text-xl font-bold text-[#0B1F3A] leading-snug">
+                        {lang === "tr" ? sem.titleTr : sem.titleEn}
+                      </h3>
+                      <p className="mt-2 text-sm text-slate-600 line-clamp-3">
+                        {lang === "tr" ? sem.summaryTr : sem.summaryEn}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mx-6 mb-6 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+                      <Calendar className="w-3.5 h-3.5 text-[#C8102E]" />
+                      {new Date(sem.startsAt).toLocaleDateString("en-AU", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </span>
+                    <Link
+                      href="/seminars"
+                      className="font-semibold text-[#C8102E] hover:underline"
+                    >
+                      {lang === "tr" ? "Detay & Kayıt →" : "Details & RSVP →"}
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* TRADE BOARD + NEWSROOM BENTO */}
-      <section className="py-20 bg-[#FAF9F6]">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Trade Board Column */}
           <div className="lg:col-span-6 space-y-5">
@@ -313,27 +523,42 @@ export function HomeClient({
             </div>
 
             <div className="space-y-4">
-              {trades.map((trd) => (
+              {trades.map((trd, idx) => (
                 <Link
                   key={trd.id}
                   href="/trade-board"
-                  className="block rounded-2xl bg-white border border-slate-200 p-5 hover:border-[#C89B3C] transition shadow-xs"
+                  className="group flex gap-4 rounded-2xl bg-[#FAF9F6] border border-slate-200 p-4 hover:border-[#C89B3C] transition shadow-xs"
                 >
-                  <div className="flex items-center justify-between gap-2 text-xs mb-1.5">
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#0B1F3A]">
-                      <Handshake className="w-3.5 h-3.5 text-[#C89B3C]" />
-                      {trd.sector}
-                    </span>
-                    <span className="font-mono-data text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-700">
-                      {trd.corridor}
-                    </span>
+                  <div className="w-24 h-24 rounded-xl overflow-hidden shrink-0 bg-slate-100">
+                    <img
+                      src={
+                        TRADE_SECTOR_THUMBNAILS[
+                          idx % TRADE_SECTOR_THUMBNAILS.length
+                        ]
+                      }
+                      alt={trd.sector}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    />
                   </div>
-                  <h3 className="font-semibold text-[#0B1F3A] text-base">
-                    {trd.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-slate-600 line-clamp-2">
-                    {trd.summary}
-                  </p>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2 text-xs mb-1.5">
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#0B1F3A] truncate">
+                        <Handshake className="w-3.5 h-3.5 text-[#C89B3C] shrink-0" />
+                        <span className="truncate">{trd.sector}</span>
+                      </span>
+                      <span className="font-mono-data text-[11px] px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700 shrink-0">
+                        {trd.corridor}
+                      </span>
+                    </div>
+                    <h3 className="font-semibold text-[#0B1F3A] text-base leading-snug">
+                      {trd.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-600 line-clamp-2">
+                      {trd.summary}
+                    </p>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -363,15 +588,17 @@ export function HomeClient({
                 <Link
                   key={art.id}
                   href={`/news/${art.slug}`}
-                  className="flex gap-4 rounded-2xl bg-white border border-slate-200 p-4 hover:border-[#0B1F3A] transition shadow-xs"
+                  className="group flex gap-4 rounded-2xl bg-[#FAF9F6] border border-slate-200 p-4 hover:border-[#0B1F3A] transition shadow-xs"
                 >
-                  {art.imageUrl && (
+                  <div className="w-28 h-28 sm:w-32 sm:h-28 rounded-xl overflow-hidden shrink-0 bg-slate-100">
                     <img
-                      src={art.imageUrl}
+                      src={art.imageUrl || "/images/hero/brisbane-skyline.webp"}
                       alt={lang === "tr" ? art.titleTr : art.titleEn}
-                      className="w-24 h-24 rounded-xl object-cover shrink-0"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     />
-                  )}
+                  </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 text-[11px] font-semibold text-[#C8102E]">
                       <Newspaper className="w-3.5 h-3.5" />
@@ -392,10 +619,19 @@ export function HomeClient({
       </section>
 
       {/* QUEENSLAND <-> TURKIYE TRADE & OPPORTUNITY HUB SPOTLIGHT */}
-      <section className="py-16 bg-white border-b border-slate-200">
+      <section className="py-16 bg-[#FAF9F6] border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-br from-[#0B1F3A] via-[#132B4C] to-[#0B1F3A] text-white p-8 sm:p-10 border border-[#C89B3C]/40 shadow-xl">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
+          <div className="relative overflow-hidden rounded-3xl bg-[#0B1F3A] text-white p-8 sm:p-10 border border-[#C89B3C]/40 shadow-xl">
+            <img
+              src="/images/hero/slider-6.jpg"
+              alt="Brisbane night skyline along the river"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#0B1F3A]/85 via-[#132B4C]/80 to-[#0B1F3A]/85 pointer-events-none" />
+
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/15">
               <div className="max-w-2xl">
                 <p className="text-xs font-bold uppercase tracking-widest text-[#C89B3C]">
                   {lang === "tr"
@@ -407,7 +643,7 @@ export function HomeClient({
                     ? "Queensland ↔ Türkiye Ticaret ve Fırsat Merkezi"
                     : "Queensland ↔ Türkiye Trade & Opportunity Hub"}
                 </h2>
-                <p className="mt-2 text-sm text-slate-300">
+                <p className="mt-2 text-sm text-slate-200">
                   {lang === "tr"
                     ? "Brisbane 2032 altyapı ihaleleri, uygulamalı gümrük/biyogüvenlik listeleri ve Queensland hibe takipçisi."
                     : "Navigate Brisbane 2032 Olympic procurement, plain-English import/export compliance checklists, and active QLD & TIQ grants."}
@@ -415,72 +651,113 @@ export function HomeClient({
               </div>
               <Link
                 href="/trade-hub"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#C8102E] hover:bg-[#9E0B23] text-white font-semibold text-sm shrink-0 self-start lg:self-center transition"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#C8102E] hover:bg-[#9E0B23] text-white font-semibold text-sm shrink-0 self-start lg:self-center transition shadow-lg"
               >
                 {lang === "tr" ? "Ticaret Merkezini Aç" : "Explore Trade Hub"}
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="relative z-10 mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
               <Link
                 href="/trade-hub#brisbane-2032"
-                className="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 p-5 transition"
+                className="group rounded-2xl bg-[#0B1F3A]/75 hover:bg-[#0B1F3A]/90 backdrop-blur-md border border-white/20 overflow-hidden transition"
               >
-                <Trophy className="w-5 h-5 text-[#C89B3C]" />
-                <h3 className="mt-3 font-serif-display text-xl font-bold">
-                  {lang === "tr"
-                    ? "Brisbane 2032 Altyapı Rehberi"
-                    : "Brisbane 2032 Infrastructure Guide"}
-                </h3>
-                <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
-                  {lang === "tr"
-                    ? "ICN Gateway, GIICA ve QTenders ile yerel ortaklık adımları."
-                    : "ICN Gateway, GIICA, QTenders & QLD joint-venture pathways."}
-                </p>
+                <div className="h-28 overflow-hidden relative">
+                  <img
+                    src="/images/hero/brisbane-skyline.webp"
+                    alt="Brisbane 2032 Infrastructure"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-transparent to-transparent" />
+                </div>
+                <div className="p-5">
+                  <Trophy className="w-5 h-5 text-[#C89B3C]" />
+                  <h3 className="mt-2.5 font-serif-display text-xl font-bold">
+                    {lang === "tr"
+                      ? "Brisbane 2032 Altyapı Rehberi"
+                      : "Brisbane 2032 Infrastructure Guide"}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                    {lang === "tr"
+                      ? "ICN Gateway, GIICA ve QTenders ile yerel ortaklık adımları."
+                      : "ICN Gateway, GIICA, QTenders & QLD joint-venture pathways."}
+                  </p>
+                </div>
               </Link>
 
               <Link
                 href="/trade-hub#checklists"
-                className="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 p-5 transition"
+                className="group rounded-2xl bg-[#0B1F3A]/75 hover:bg-[#0B1F3A]/90 backdrop-blur-md border border-white/20 overflow-hidden transition"
               >
-                <ClipboardCheck className="w-5 h-5 text-[#C89B3C]" />
-                <h3 className="mt-3 font-serif-display text-xl font-bold">
-                  {lang === "tr"
-                    ? "İthalat / İhracat Kontrol Listeleri"
-                    : "Import / Export Checklists"}
-                </h3>
-                <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
-                  {lang === "tr"
-                    ? "Gıda, tekstil, yapı malzemeleri, tarım, METS ve eğitim rehberleri."
-                    : "DAFF BICON, ABF customs & export steps across 6 sectors."}
-                </p>
+                <div className="h-28 overflow-hidden relative">
+                  <img
+                    src="/images/services/service-5.jpg"
+                    alt="Import and Export Compliance"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-transparent to-transparent" />
+                </div>
+                <div className="p-5">
+                  <ClipboardCheck className="w-5 h-5 text-[#C89B3C]" />
+                  <h3 className="mt-2.5 font-serif-display text-xl font-bold">
+                    {lang === "tr"
+                      ? "İthalat / İhracat Kontrol Listeleri"
+                      : "Import / Export Checklists"}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                    {lang === "tr"
+                      ? "Gıda, tekstil, yapı malzemeleri, tarım, METS ve eğitim rehberleri."
+                      : "DAFF BICON, ABF customs & export steps across 6 sectors."}
+                  </p>
+                </div>
               </Link>
 
               <Link
                 href="/trade-hub#grants-tracker"
-                className="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 p-5 transition"
+                className="group rounded-2xl bg-[#0B1F3A]/75 hover:bg-[#0B1F3A]/90 backdrop-blur-md border border-white/20 overflow-hidden transition"
               >
-                <Award className="w-5 h-5 text-[#C89B3C]" />
-                <h3 className="mt-3 font-serif-display text-xl font-bold">
-                  {lang === "tr"
-                    ? "QLD KOBİ Hibe Takipçisi"
-                    : "QLD Small Business Grants Tracker"}
-                </h3>
-                <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
-                  {lang === "tr"
-                    ? "TIQ, EMDG, Advance QLD ve belediye destek programları."
-                    : "TIQ, EMDG, Business QLD & local council workshops."}
-                </p>
+                <div className="h-28 overflow-hidden relative">
+                  <img
+                    src="/images/pillars/enhance.jpg"
+                    alt="Queensland Small Business Grants"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-transparent to-transparent" />
+                </div>
+                <div className="p-5">
+                  <Award className="w-5 h-5 text-[#C89B3C]" />
+                  <h3 className="mt-2.5 font-serif-display text-xl font-bold">
+                    {lang === "tr"
+                      ? "QLD KOBİ Hibe Takipçisi"
+                      : "QLD Small Business Grants Tracker"}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                    {lang === "tr"
+                      ? "TIQ, EMDG, Advance QLD ve belediye destek programları."
+                      : "TIQ, EMDG, Business QLD & local council workshops."}
+                  </p>
+                </div>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* MEMBERSHIP CTA BAND */}
-      <section className="py-20 bg-[#0B1F3A] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* MEMBERSHIP CTA BAND WITH BACKGROUND SLIDER */}
+      <section className="relative overflow-hidden py-20 bg-[#0B1F3A] text-white">
+        <HeroBackgroundSlider
+          slides={MEMBERSHIP_CTA_SLIDES}
+          intervalMs={6500}
+          overlayClassName="bg-gradient-to-b from-[#0B1F3A]/82 via-[#0B1F3A]/75 to-[#0B1F3A]/86"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-xs font-bold uppercase tracking-widest text-[#C89B3C]">
               {t.membership.eyebrow}
@@ -488,7 +765,7 @@ export function HomeClient({
             <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl font-bold">
               {t.membership.title}
             </h2>
-            <p className="mt-3 text-slate-300 text-sm sm:text-base">
+            <p className="mt-3 text-slate-200 text-sm sm:text-base">
               {t.membership.subtitle}
             </p>
           </div>
@@ -497,10 +774,10 @@ export function HomeClient({
             {MEMBERSHIP_TIERS.map((tier) => (
               <div
                 key={tier.id}
-                className={`rounded-2xl p-7 flex flex-col justify-between border ${
+                className={`rounded-2xl p-7 flex flex-col justify-between border backdrop-blur-md ${
                   tier.featured
-                    ? "bg-[#132B4C] border-[#C89B3C] shadow-xl"
-                    : "bg-white/5 border-white/15"
+                    ? "bg-[#132B4C]/85 border-[#C89B3C] shadow-xl"
+                    : "bg-[#0B1F3A]/75 border-white/20"
                 }`}
               >
                 <div>

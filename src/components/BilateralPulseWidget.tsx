@@ -54,7 +54,7 @@ export function BilateralPulseWidget() {
   });
 
   return (
-    <div className="rounded-2xl bg-[#0B1F3A]/90 backdrop-blur-xl border border-[#C89B3C]/40 p-6 shadow-2xl text-white">
+    <div className="rounded-2xl bg-[#0B1F3A]/78 backdrop-blur-md border border-[#C89B3C]/40 p-6 shadow-2xl text-white">
       <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-[#C89B3C] flex items-center gap-1.5">

@@ -1,3 +1,12 @@
+export interface HeroSlide {
+  src: string;
+  alt: string;
+  labelEn: string;
+  labelTr: string;
+  captionEn: string;
+  captionTr: string;
+}
+
 export interface BoardMember {
   id: string;
   name: string;
@@ -65,6 +74,57 @@ export interface MembershipTierInfo {
   pdfUrl: string;
   featured?: boolean;
 }
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    src: "/images/hero/brisbane-skyline.webp",
+    alt: "Brisbane CBD skyline along the Brisbane River in Queensland",
+    labelEn: "Brisbane · Queensland",
+    labelTr: "Brisbane · Queensland",
+    captionEn: "Brisbane CBD & River Commercial Precinct",
+    captionTr: "Brisbane İş Merkezi ve Nehir Ticaret Bölgesi",
+  },
+  {
+    src: "/images/hero/istanbul-skyline.jpg",
+    alt: "Istanbul historic peninsula skyline overlooking the Sea of Marmara",
+    labelEn: "Istanbul · Türkiye",
+    labelTr: "İstanbul · Türkiye",
+    captionEn: "Istanbul Trade Hub & Maritime Corridor",
+    captionTr: "İstanbul Ticaret Merkezi ve Deniz Koridoru",
+  },
+  {
+    src: "/images/hero/slider-3.jpg",
+    alt: "Golden sunset over the Golden Horn and Galata Bridge in Istanbul",
+    labelEn: "Golden Horn · Istanbul",
+    labelTr: "Haliç · İstanbul",
+    captionEn: "Connecting Anatolian Enterprise with Queensland",
+    captionTr: "Anadolu Girişimciliğini Queensland ile Buluşturuyoruz",
+  },
+  {
+    src: "/images/hero/slider-4.jpg",
+    alt: "Brisbane River twilight skyline with Riverside Expressway and Kurilpa Bridge",
+    labelEn: "Brisbane Twilight",
+    labelTr: "Brisbane Alacakaranlık",
+    captionEn: "Brisbane 2032 Infrastructure & Growth Gateway",
+    captionTr: "Brisbane 2032 Altyapı ve Büyüme Kapısı",
+  },
+  {
+    src: "/images/hero/slider-5.jpg",
+    alt: "Istanbul Suleymaniye Mosque and ferries at dusk under a crescent moon",
+    labelEn: "Bosphorus Dusk · Türkiye",
+    labelTr: "İstanbul Akşamı · Türkiye",
+    captionEn: "Bilateral Diplomacy, Culture & Executive Networks",
+    captionTr: "İkili Diplomasi, Kültür ve Yönetici Ağları",
+  },
+  {
+    src: "/images/hero/slider-6.jpg",
+    alt: "Brisbane city skyline illuminated at night reflecting on the Brisbane River",
+    labelEn: "Brisbane Night Skyline",
+    labelTr: "Brisbane Gece Silüeti",
+    captionEn: "24/7 Queensland–Türkiye Commercial Bridge",
+    captionTr: "7/24 Queensland–Türkiye Ticaret Köprüsü",
+  },
+];
 
 export const QTCCI_CONTACT = {
   organizationName: "Queensland Turkish Chamber of Commerce & Industry Association Incorporated",

@@ -27,6 +27,10 @@ export function NewsListClient({ articles }: { articles: ArticleCard[] }) {
         eyebrow={t.news.eyebrow}
         title={t.news.title}
         subtitle={t.news.subtitle}
+        backgroundImages={[
+          "/images/hero/brisbane-skyline.webp",
+          "/images/hero/slider-3.jpg",
+        ]}
       />
 
       <section className="py-16 bg-[#FAF9F6]">

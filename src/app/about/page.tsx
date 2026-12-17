@@ -15,6 +15,11 @@ export default function AboutPage() {
         eyebrow={t.about.eyebrow}
         title={t.about.title}
         subtitle={t.about.body}
+        backgroundImages={[
+          "/images/hero/slider-6.jpg",
+          "/images/hero/brisbane-skyline.webp",
+          "/images/hero/istanbul-skyline.jpg",
+        ]}
       />
 
       {/* Board Members Grid */}

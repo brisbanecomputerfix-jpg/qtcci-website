@@ -41,6 +41,14 @@ const TYPE_LABELS: Record<string, string> = {
   SERVICE_OFFER: "B2B Service",
 };
 
+const TYPE_IMAGES: Record<string, string> = {
+  EXPORT_TO_TR: "/images/services/service-2.jpg",
+  IMPORT_FROM_TR: "/images/services/service-5.jpg",
+  JOINT_VENTURE: "/images/services/service-3.jpg",
+  INVESTMENT: "/images/pillars/enhance.jpg",
+  SERVICE_OFFER: "/images/pillars/guide.jpg",
+};
+
 export default function TradeBoardPage() {
   const { t } = useLanguage();
   const { user } = useAuth();
@@ -119,6 +127,10 @@ export default function TradeBoardPage() {
         eyebrow={t.tradeBoard.eyebrow}
         title={t.tradeBoard.title}
         subtitle={t.tradeBoard.subtitle}
+        backgroundImages={[
+          "/images/hero/slider-4.jpg",
+          "/images/hero/slider-6.jpg",
+        ]}
       />
 
       <section className="py-12 sm:py-16 bg-[#FAF9F6]">
@@ -199,34 +211,49 @@ export default function TradeBoardPage() {
               {items.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex flex-col justify-between"
+                  className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B1F3A] text-white text-xs font-semibold">
-                        <Handshake className="w-3.5 h-3.5 text-[#C89B3C]" />
-                        {TYPE_LABELS[item.type] || item.type}
-                      </span>
-                      <span className="font-mono-data text-xs px-2.5 py-1 rounded-full bg-[#FAF9F6] border border-slate-200 text-slate-700">
-                        {item.corridor}
-                      </span>
+                    <div className="relative h-32 overflow-hidden bg-slate-100">
+                      <img
+                        src={
+                          TYPE_IMAGES[item.type] ||
+                          "/images/services/service-1.jpg"
+                        }
+                        alt={item.sector}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/75 via-[#0B1F3A]/20 to-transparent" />
+                      <div className="absolute bottom-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B1F3A]/90 text-white text-xs font-semibold backdrop-blur-xs">
+                          <Handshake className="w-3.5 h-3.5 text-[#C89B3C]" />
+                          {TYPE_LABELS[item.type] || item.type}
+                        </span>
+                        <span className="font-mono-data text-xs px-2.5 py-1 rounded-full bg-white/95 text-[#0B1F3A] font-semibold">
+                          {item.corridor}
+                        </span>
+                      </div>
                     </div>
 
-                    <h2 className="font-serif-display text-2xl font-bold text-[#0B1F3A]">
-                      {item.title}
-                    </h2>
-                    <p className="mt-1 text-xs font-semibold text-[#C8102E]">
-                      {item.sector}
-                    </p>
-                    <p className="mt-3 text-sm text-slate-700 font-medium">
-                      {item.summary}
-                    </p>
-                    <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-                      {item.details}
-                    </p>
+                    <div className="p-6 pb-0">
+                      <h2 className="font-serif-display text-2xl font-bold text-[#0B1F3A]">
+                        {item.title}
+                      </h2>
+                      <p className="mt-1 text-xs font-semibold text-[#C8102E]">
+                        {item.sector}
+                      </p>
+                      <p className="mt-3 text-sm text-slate-700 font-medium">
+                        {item.summary}
+                      </p>
+                      <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                        {item.details}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="mx-6 mb-6 mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div>
                       <div className="font-semibold text-[#0B1F3A]">
                         {item.author.companyName || item.author.fullName}

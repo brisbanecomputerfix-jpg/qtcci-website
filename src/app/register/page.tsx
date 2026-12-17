@@ -45,9 +45,24 @@ export default function RegisterPage() {
   }
 
   return (
-    <section className="py-16 bg-[#FAF9F6] min-h-[75vh] flex items-center">
-      <div className="max-w-md w-full mx-auto px-4">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+    <section className="relative overflow-hidden py-16 bg-[#0B1F3A] min-h-[75vh] flex items-center">
+      <div className="absolute inset-0 pointer-events-none">
+        <img
+          src="/images/hero/istanbul-skyline.jpg"
+          alt="Istanbul Skyline"
+          className="w-full h-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF9F6]/90 via-[#FAF9F6]/85 to-[#FAF9F6]/95" />
+      </div>
+      <div className="relative max-w-md w-full mx-auto px-4">
+        <div className="bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-lg p-8">
+          <div className="h-24 w-24 mx-auto mb-4 rounded-full bg-white overflow-hidden ring-2 ring-[#C89B3C] shadow-md">
+            <img
+              src="/images/brand/qtcci-logo.png"
+              alt="QTCCI Logo"
+              className="h-full w-full rounded-full object-contain scale-[1.12]"
+            />
+          </div>
           <h1 className="font-serif-display text-3xl font-bold text-[#0B1F3A] text-center">
             Create Member Account
           </h1>

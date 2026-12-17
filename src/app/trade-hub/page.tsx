@@ -116,6 +116,11 @@ export default function TradeHubPage() {
             ? "Türk mühendislik ve tedarik firmaları için Brisbane 2032 ihale yol haritası, Avustralya–Türkiye gümrük/biyogüvenlik kontrol listeleri ve güncel Queensland KOBİ destekleri tek merkezde."
             : "Your authoritative corridor guide for Brisbane 2032 procurement, plain-English Australian–Turkish import/export compliance checklists, and active Queensland & TIQ small business grants."
         }
+        backgroundImages={[
+          "/images/hero/brisbane-skyline.webp",
+          "/images/hero/istanbul-skyline.jpg",
+          "/images/hero/slider-3.jpg",
+        ]}
       />
 
       {/* Sticky Quick-Jump Bar */}
@@ -195,33 +200,54 @@ export default function TradeHubPage() {
 
           {/* 3 Official Procurement Portals */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {BRISBANE_2032_PORTALS.map((portal) => (
-              <div
-                key={portal.name}
-                className="rounded-2xl bg-[#0B1F3A] text-white p-6 border border-[#C89B3C]/40 flex flex-col justify-between shadow-sm"
-              >
-                <div>
-                  <div className="text-[11px] font-mono-data uppercase tracking-wider text-[#C89B3C]">
-                    {portal.operator}
-                  </div>
-                  <h3 className="mt-2 font-serif-display text-2xl font-bold text-white">
-                    {portal.name}
-                  </h3>
-                  <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    {isTr ? portal.roleTr : portal.roleEn}
-                  </p>
-                </div>
-                <a
-                  href={portal.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#9E0B23] text-white text-xs font-semibold transition"
+            {BRISBANE_2032_PORTALS.map((portal, idx) => {
+              const portalImages = [
+                "/images/hero/brisbane-skyline.webp",
+                "/images/hero/slider-4.jpg",
+                "/images/hero/slider-6.jpg",
+              ];
+              return (
+                <div
+                  key={portal.name}
+                  className="group rounded-2xl bg-[#0B1F3A] text-white border border-[#C89B3C]/40 overflow-hidden flex flex-col justify-between shadow-sm"
                 >
-                  {isTr ? portal.ctaTr : portal.ctaEn}
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            ))}
+                  <div>
+                    <div className="relative h-28 overflow-hidden">
+                      <img
+                        src={portalImages[idx % portalImages.length]}
+                        alt={portal.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A] via-[#0B1F3A]/45 to-transparent" />
+                      <div className="absolute bottom-2.5 left-6 right-6 text-[11px] font-mono-data uppercase tracking-wider text-[#C89B3C]">
+                        {portal.operator}
+                      </div>
+                    </div>
+                    <div className="px-6 pt-3">
+                      <h3 className="font-serif-display text-2xl font-bold text-white">
+                        {portal.name}
+                      </h3>
+                      <p className="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        {isTr ? portal.roleTr : portal.roleEn}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="p-6 pt-5">
+                    <a
+                      href={portal.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#9E0B23] text-white text-xs font-semibold transition"
+                    >
+                      {isTr ? portal.ctaTr : portal.ctaEn}
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           {/* 4-Step Entry Roadmap */}

@@ -80,13 +80,13 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <Link
         href="/"
         onClick={onNavigate}
-        className="px-5 py-6 border-b border-white/10 flex flex-col items-center text-center group"
+        className="px-4 py-5 border-b border-white/10 flex flex-col items-center text-center group"
       >
-        <div className="h-24 w-24 rounded-full bg-white p-1.5 shadow-lg ring-2 ring-[#C89B3C]/70 group-hover:scale-105 transition">
+        <div className="h-40 w-40 rounded-full bg-white p-0 overflow-hidden shadow-[0_8px_28px_rgba(200,155,60,0.35)] ring-[3px] ring-[#C89B3C] group-hover:scale-105 transition">
           <img
             src="/images/brand/qtcci-logo.png"
             alt="Queensland Turkish Chamber of Commerce & Industry Logo"
-            className="h-full w-full rounded-full object-contain"
+            className="h-full w-full rounded-full object-contain scale-[1.12]"
           />
         </div>
         <div className="mt-3 font-serif-display font-bold text-2xl tracking-tight text-white">
@@ -98,7 +98,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </Link>
 
       {/* Grouped Vertical Nav */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-4">
         {NAV_GROUPS.map((group) => (
           <div key={group.headingEn}>
             <div className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-[#C89B3C]">
@@ -116,7 +116,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                     key={item.href}
                     href={item.href}
                     onClick={onNavigate}
-                    className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
+                    className={`flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition ${
                       active
                         ? "bg-[#C8102E] text-white shadow-sm"
                         : "text-slate-200 hover:bg-white/10 hover:text-white"
@@ -221,13 +221,13 @@ export function Navbar() {
 
   return (
     <>
-      <header className="no-print lg:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 h-16 flex items-center justify-between gap-3">
+      <header className="no-print lg:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 h-20 flex items-center justify-between gap-3">
         <Link href="/" className="flex items-center gap-3 min-w-0">
-          <div className="h-12 w-12 rounded-full bg-white p-0.5 border border-[#C89B3C]/60 shadow-xs shrink-0">
+          <div className="h-16 w-16 rounded-full bg-white p-0 overflow-hidden ring-2 ring-[#C89B3C]/85 shadow-sm shrink-0">
             <img
               src="/images/brand/qtcci-logo.png"
               alt="QTCCI Crest"
-              className="h-full w-full rounded-full object-contain"
+              className="h-full w-full rounded-full object-contain scale-[1.12]"
             />
           </div>
           <div className="min-w-0 leading-tight">

@@ -166,6 +166,10 @@ export default function SeminarsPage() {
         eyebrow={t.seminars.eyebrow}
         title={t.seminars.title}
         subtitle={t.seminars.body}
+        backgroundImages={[
+          "/images/hero/slider-4.jpg",
+          "/images/pillars/inform.jpg",
+        ]}
       />
 
       {/* Upcoming Seminars & Events Hub */}
@@ -230,72 +234,86 @@ export default function SeminarsPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {visibleSeminars.map((sem) => {
+              {visibleSeminars.map((sem, idx) => {
                 const seatsLeft = Math.max(0, sem.capacity - sem.confirmedCount);
+                const coverImage =
+                  sem.imageUrl || `/images/seminars/seminar-${(idx % 6) + 1}.jpg`;
                 return (
                   <div
                     key={sem.id}
-                    className="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex flex-col justify-between"
+                    className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between"
                   >
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span className="px-2.5 py-1 rounded-full bg-[#0B1F3A] text-white text-xs font-semibold">
-                          {sem.category}
-                        </span>
-                        <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${
-                            sem.membersOnly
-                              ? "bg-[#F3E8CE] text-[#0B1F3A]"
-                              : "bg-emerald-100 text-emerald-800"
-                          }`}
-                        >
-                          {sem.membersOnly && <Lock className="w-3 h-3" />}
-                          {sem.membersOnly
-                            ? t.seminars.membersOnlyTag
-                            : t.seminars.openTag}
-                        </span>
+                      <div className="relative h-52 overflow-hidden bg-slate-100">
+                        <img
+                          src={coverImage}
+                          alt={lang === "tr" ? sem.titleTr : sem.titleEn}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/65 via-transparent to-[#0B1F3A]/20" />
+                        <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+                          <span className="px-2.5 py-1 rounded-full bg-[#0B1F3A]/90 text-white text-xs font-semibold backdrop-blur-xs">
+                            {sem.category}
+                          </span>
+                          <span
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold shadow-xs ${
+                              sem.membersOnly
+                                ? "bg-[#F3E8CE] text-[#0B1F3A]"
+                                : "bg-emerald-100 text-emerald-800"
+                            }`}
+                          >
+                            {sem.membersOnly && <Lock className="w-3 h-3" />}
+                            {sem.membersOnly
+                              ? t.seminars.membersOnlyTag
+                              : t.seminars.openTag}
+                          </span>
+                        </div>
                       </div>
 
-                      <h3 className="font-serif-display text-2xl font-bold text-[#0B1F3A]">
-                        {lang === "tr" ? sem.titleTr : sem.titleEn}
-                      </h3>
-                      <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                        {lang === "tr" ? sem.descriptionTr : sem.descriptionEn}
-                      </p>
+                      <div className="p-6">
+                        <h3 className="font-serif-display text-2xl font-bold text-[#0B1F3A]">
+                          {lang === "tr" ? sem.titleTr : sem.titleEn}
+                        </h3>
+                        <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                          {lang === "tr" ? sem.descriptionTr : sem.descriptionEn}
+                        </p>
 
-                      <div className="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-600">
-                        <div className="flex items-center gap-2">
-                          <Calendar className="w-4 h-4 text-[#C8102E] shrink-0" />
-                          <span>
-                            {new Date(sem.startsAt).toLocaleString("en-AU", {
-                              dateStyle: "medium",
-                              timeStyle: "short",
-                              timeZone: "Australia/Brisbane",
-                            })}{" "}
-                            AEST
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          {sem.isOnline ? (
-                            <Video className="w-4 h-4 text-[#C89B3C] shrink-0" />
-                          ) : (
-                            <MapPin className="w-4 h-4 text-[#C89B3C] shrink-0" />
-                          )}
-                          <span>{sem.location}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Users className="w-4 h-4 text-[#0B1F3A] shrink-0" />
-                          <span>
-                            {seatsLeft} {t.seminars.seatsLeft} ({sem.capacity})
-                          </span>
-                        </div>
-                        <div className="font-semibold text-[#0B1F3A]">
-                          {sem.speakerName}
+                        <div className="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-600">
+                          <div className="flex items-center gap-2">
+                            <Calendar className="w-4 h-4 text-[#C8102E] shrink-0" />
+                            <span>
+                              {new Date(sem.startsAt).toLocaleString("en-AU", {
+                                dateStyle: "medium",
+                                timeStyle: "short",
+                                timeZone: "Australia/Brisbane",
+                              })}{" "}
+                              AEST
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            {sem.isOnline ? (
+                              <Video className="w-4 h-4 text-[#C89B3C] shrink-0" />
+                            ) : (
+                              <MapPin className="w-4 h-4 text-[#C89B3C] shrink-0" />
+                            )}
+                            <span>{sem.location}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Users className="w-4 h-4 text-[#0B1F3A] shrink-0" />
+                            <span>
+                              {seatsLeft} {t.seminars.seatsLeft} ({sem.capacity})
+                            </span>
+                          </div>
+                          <div className="font-semibold text-[#0B1F3A]">
+                            {sem.speakerName}
+                          </div>
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div className="mx-6 mb-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                       <button
                         type="button"
                         disabled={busyId === sem.id}
@@ -338,22 +356,27 @@ export default function SeminarsPage() {
           <h2 className="font-serif-display text-3xl font-bold text-[#0B1F3A] mb-8">
             {t.seminars.tracksTitle}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {SEMINAR_TRACKS.map((track) => (
               <div
                 key={track.id}
-                className="rounded-2xl border border-slate-200 bg-[#FAF9F6] overflow-hidden flex items-center gap-4 p-4"
+                className="group rounded-2xl border border-slate-200 bg-[#FAF9F6] overflow-hidden shadow-xs hover:shadow-md transition flex flex-col"
               >
-                <img
-                  src={track.imageUrl}
-                  alt={lang === "tr" ? track.titleTr : track.titleEn}
-                  className="w-20 h-20 rounded-xl object-cover shrink-0 border border-slate-200"
-                />
-                <div>
+                <div className="relative h-44 overflow-hidden bg-slate-100">
+                  <img
+                    src={track.imageUrl}
+                    alt={lang === "tr" ? track.titleTr : track.titleEn}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/55 via-transparent to-transparent" />
+                </div>
+                <div className="p-5">
                   <h3 className="font-serif-display text-xl font-bold text-[#0B1F3A]">
                     {lang === "tr" ? track.titleTr : track.titleEn}
                   </h3>
-                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                  <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
                     {lang === "tr" ? track.descTr : track.descEn}
                   </p>
                 </div>
