@@ -15,7 +15,7 @@ async function main() {
   // 1. Admin & Demo Member + 7 Public Verified Members
   const admin = await prisma.user.upsert({
     where: { email: "admin@qtcci.org.au" },
-    update: { avatarUrl: "/images/board/tugrul-durali.jpg" },
+    update: { avatarUrl: "/images/board/tugrul-durali-v2.jpg" },
     create: {
       email: "admin@qtcci.org.au",
       passwordHash: adminHash,
@@ -35,7 +35,7 @@ async function main() {
       phone: "1300 284 268",
       website: "https://qtcci.org.au",
       linkedinUrl: "https://www.linkedin.com/in/tugrul-durali-b70b741b/",
-      avatarUrl: "/images/board/tugrul-durali.jpg",
+      avatarUrl: "/images/board/tugrul-durali-v2.jpg",
       isDirectoryPublic: true,
       joinedAt: now,
       expiresAt: nextYear,

@@ -202,7 +202,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
     qualificationsTr: "Veteriner Hekimliği Doktorası (DVM)",
     email: "president@qtcci.org.au",
     linkedinUrl: "https://www.linkedin.com/in/tugrul-durali-b70b741b/",
-    imageUrl: "/images/board/tugrul-durali.jpg",
+    imageUrl: "/images/board/tugrul-durali-v2.jpg",
   },
   {
     id: "cem-ercan",
