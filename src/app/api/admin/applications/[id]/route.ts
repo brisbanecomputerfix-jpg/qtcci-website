@@ -1,11 +1,14 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import {
+  createPasswordResetToken,
   generateNextMemberNumber,
   getCurrentUser,
   hashPassword,
 } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { sendMembershipDecisionEmail } from "@/lib/mailer";
 
 const actionSchema = z.object({
   status: z.enum(["APPROVED", "REJECTED"]),
@@ -34,6 +37,8 @@ export async function PATCH(
   }
 
   let linkedUserId = app.userId;
+  let issuedMemberNumber: string | null = null;
+  let resetUrl: string | null = null;
 
   if (parsed.data.status === "APPROVED") {
     const existingUser = linkedUserId
@@ -47,6 +52,7 @@ export async function PATCH(
     if (existingUser) {
       const memberNumber =
         existingUser.memberNumber || (await generateNextMemberNumber());
+      issuedMemberNumber = memberNumber;
       const updatedUser = await prisma.user.update({
         where: { id: existingUser.id },
         data: {
@@ -65,7 +71,8 @@ export async function PATCH(
       linkedUserId = updatedUser.id;
     } else {
       const memberNumber = await generateNextMemberNumber();
-      const tempHash = await hashPassword("QtcciWelcome2026!");
+      issuedMemberNumber = memberNumber;
+      const tempHash = await hashPassword(crypto.randomBytes(24).toString("hex"));
       const createdUser = await prisma.user.create({
         data: {
           email: app.email,
@@ -86,6 +93,11 @@ export async function PATCH(
         },
       });
       linkedUserId = createdUser.id;
+      const rawToken = await createPasswordResetToken(createdUser.id, 72);
+      const siteUrl = (
+        process.env.NEXT_PUBLIC_SITE_URL || "https://qtcci.org.au"
+      ).replace(/\/+$/, "");
+      resetUrl = `${siteUrl}/reset-password?token=${rawToken}`;
     }
   } else if (linkedUserId) {
     await prisma.user.update({
@@ -102,6 +114,16 @@ export async function PATCH(
       userId: linkedUserId,
     },
   });
+
+  try {
+    await sendMembershipDecisionEmail({
+      app: updatedApp,
+      memberNumber: issuedMemberNumber,
+      resetUrl,
+    });
+  } catch (mailErr) {
+    console.error("[QTCCI Admin] Decision email error:", mailErr);
+  }
 
   return NextResponse.json({ application: updatedApp });
 }

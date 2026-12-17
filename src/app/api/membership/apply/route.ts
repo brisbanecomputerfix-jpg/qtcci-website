@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { hashPassword, setSessionCookie } from "@/lib/auth";
+import { sendMembershipApplicationEmails } from "@/lib/mailer";
 
 const applySchema = z.object({
   tier: z.enum(["CORPORATE", "INDIVIDUAL", "STUDENT"]),
@@ -89,6 +90,12 @@ export async function POST(req: NextRequest) {
         userId: linkedUser?.id ?? null,
       },
     });
+
+    try {
+      await sendMembershipApplicationEmails(application);
+    } catch (mailErr) {
+      console.error("[QTCCI Membership] Notification email error:", mailErr);
+    }
 
     return NextResponse.json(
       { application, accountCreated: Boolean(linkedUser && d.portalPassword) },

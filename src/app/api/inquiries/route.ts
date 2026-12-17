@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { sendInquiryNotificationEmails } from "@/lib/mailer";
 
 const inquirySchema = z.object({
   source: z.enum(["CONTACT", "SEMINAR", "SERVICE"]).default("CONTACT"),
@@ -33,6 +34,12 @@ export async function POST(req: NextRequest) {
         status: "NEW",
       },
     });
+
+    try {
+      await sendInquiryNotificationEmails(inquiry);
+    } catch (mailErr) {
+      console.error("[QTCCI Inquiries] Notification email error:", mailErr);
+    }
 
     return NextResponse.json({ inquiry }, { status: 201 });
   } catch {

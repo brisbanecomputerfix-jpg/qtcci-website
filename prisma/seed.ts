@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
@@ -6,14 +7,20 @@ const prisma = new PrismaClient();
 async function main() {
   console.log("Seeding QTCCI database...");
 
-  const adminHash = await bcrypt.hash("QtcciAdmin2026!", 10);
-  const memberHash = await bcrypt.hash("QtcciMember2026!", 10);
+  const isProd = process.env.NODE_ENV === "production";
+  const adminPassword = process.env.ADMIN_PASSWORD || "QtcciAdmin2026!";
+  const memberPassword =
+    process.env.MEMBER_DEFAULT_PASSWORD ||
+    (isProd ? crypto.randomBytes(24).toString("hex") : "QtcciMember2026!");
+
+  const adminHash = await bcrypt.hash(adminPassword, 10);
+  const memberHash = await bcrypt.hash(memberPassword, 10);
 
   const now = new Date("2026-12-16T00:00:00Z");
   const nextYear = new Date("2027-12-31T23:59:59Z");
 
   // 1. Admin & Demo Member + 7 Public Verified Members
-  const admin = await prisma.user.upsert({
+  let admin = await prisma.user.upsert({
     where: { email: "admin@qtcci.org.au" },
     update: { avatarUrl: "/images/board/tugrul-durali-v2.jpg" },
     create: {
@@ -42,7 +49,18 @@ async function main() {
     },
   });
 
-  const demoMember = await prisma.user.upsert({
+  if (
+    process.env.ADMIN_PASSWORD &&
+    !(await bcrypt.compare(adminPassword, admin.passwordHash))
+  ) {
+    admin = await prisma.user.update({
+      where: { id: admin.id },
+      data: { passwordHash: adminHash },
+    });
+    console.log("Rotated admin@qtcci.org.au password from ADMIN_PASSWORD.");
+  }
+
+  let demoMember = await prisma.user.upsert({
     where: { email: "member@qtcci.org.au" },
     update: { avatarUrl: "/images/board/aykut-kalmaz-v3.jpg" },
     create: {
@@ -70,6 +88,21 @@ async function main() {
       expiresAt: nextYear,
     },
   });
+
+  if (
+    isProd &&
+    (await bcrypt.compare("QtcciMember2026!", demoMember.passwordHash))
+  ) {
+    const rotatedMemberHash = await bcrypt.hash(
+      crypto.randomBytes(24).toString("hex"),
+      10
+    );
+    demoMember = await prisma.user.update({
+      where: { id: demoMember.id },
+      data: { passwordHash: rotatedMemberHash },
+    });
+    console.log("Rotated legacy demo password on member@qtcci.org.au.");
+  }
 
   const directoryMembers = [
     {
@@ -524,9 +557,12 @@ async function main() {
     });
   }
 
-  // 5. Sample Pending Applications & Inquiries for Admin Console
+  // 5. Sample Pending Applications & Inquiries for Admin Console (non-production or explicit SEED_DEMO_DATA=true)
+  const shouldSeedDemoForms =
+    process.env.SEED_DEMO_DATA === "true" || !isProd;
+
   const existingApps = await prisma.membershipApplication.count();
-  if (existingApps === 0) {
+  if (shouldSeedDemoForms && existingApps === 0) {
     await prisma.membershipApplication.createMany({
       data: [
         {
@@ -571,7 +607,7 @@ async function main() {
   }
 
   const existingInquiries = await prisma.inquiry.count();
-  if (existingInquiries === 0) {
+  if (shouldSeedDemoForms && existingInquiries === 0) {
     await prisma.inquiry.createMany({
       data: [
         {
