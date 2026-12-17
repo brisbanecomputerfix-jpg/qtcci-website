@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 
@@ -28,6 +28,12 @@ export function InquiryForm({
   const [subject, setSubject] = useState(
     defaultSubject || (subjectOptions?.[0] ?? "")
   );
+
+  useEffect(() => {
+    if (defaultSubject) {
+      setSubject(defaultSubject);
+    }
+  }, [defaultSubject]);
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);

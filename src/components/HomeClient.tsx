@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { HeroBackgroundSlider } from "./HeroBackgroundSlider";
+import { StakeholdersPartnersStrip } from "./StakeholdersPartnersStrip";
 import {
   BOARD_MEMBERS,
   HERO_SLIDES,
@@ -307,6 +308,9 @@ export function HomeClient({
           </div>
         </div>
       </section>
+
+      {/* STRATEGIC STAKEHOLDERS, CONSULATES & CORPORATE SPONSORS STRIP */}
+      <StakeholdersPartnersStrip />
 
       {/* 4 EDITORIAL PILLARS: INFORM, GUIDE, CONNECT, ENHANCE */}
       <section className="py-14 sm:py-16 lg:py-20 bg-[#FAF9F6]">

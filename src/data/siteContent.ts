@@ -7,6 +7,29 @@ export interface HeroSlide {
   captionTr: string;
 }
 
+export interface StakeholderLink {
+  id: string;
+  code: string;
+  region: "QLD" | "AU" | "TR";
+  categoryEn: string;
+  categoryTr: string;
+  nameEn: string;
+  nameTr: string;
+  descEn: string;
+  descTr: string;
+  url: string;
+}
+
+export interface SponsorshipTier {
+  id: string;
+  nameEn: string;
+  nameTr: string;
+  badgeEn: string;
+  badgeTr: string;
+  summaryEn: string;
+  summaryTr: string;
+}
+
 export interface BoardMember {
   id: string;
   name: string;
@@ -564,5 +587,156 @@ export const QTCCI_ACTIVITIES = [
     id: "Social & community activities",
     en: "Social & community activities",
     tr: "Sosyal ve topluluk etkinlikleri",
+  },
+];
+
+export const BILATERAL_STAKEHOLDERS: StakeholderLink[] = [
+  {
+    id: "tiq",
+    code: "TIQ",
+    region: "QLD",
+    categoryEn: "QLD Trade & Investment",
+    categoryTr: "QLD Ticaret ve Yatırım",
+    nameEn: "Trade and Investment Queensland",
+    nameTr: "Trade and Investment Queensland (TIQ)",
+    descEn:
+      "Queensland Government's global business agency supporting exporters, international investors, and bilateral trade missions.",
+    descTr:
+      "Queensland Hükümeti'nin ihracatçıları, uluslararası yatırımcıları ve ikili ticaret heyetlerini destekleyen resmi ekonomi kurumu.",
+    url: "https://www.tiq.qld.gov.au",
+  },
+  {
+    id: "bcq",
+    code: "BCQ",
+    region: "QLD",
+    categoryEn: "State Peak Chamber",
+    categoryTr: "Eyalet Ticaret Odası",
+    nameEn: "Business Chamber Queensland",
+    nameTr: "Business Chamber Queensland",
+    descEn:
+      "Peak business organisation advocating for Queensland employers, industry policy, workplace compliance, and export growth.",
+    descTr:
+      "Queensland iş dünyasını, sanayi politikalarını, mevzuat uyumunu ve ihracat büyümesini temsil eden eyalet çatı kuruluşu.",
+    url: "https://businesschamberqld.com.au",
+  },
+  {
+    id: "tr-embassy",
+    code: "TR EMB",
+    region: "TR",
+    categoryEn: "Diplomatic Mission",
+    categoryTr: "Büyükelçilik",
+    nameEn: "Embassy of Türkiye in Canberra",
+    nameTr: "T.C. Kanberra Büyükelçiliği",
+    descEn:
+      "Official diplomatic representation of the Republic of Türkiye in Australia supporting bilateral commerce and institutional ties.",
+    descTr:
+      "Türkiye Cumhuriyeti'nin Avustralya'daki resmi diplomatik temsilciliği ve ikili kurumsal ilişkiler merkezi.",
+    url: "https://canberra-emb.mfa.gov.tr",
+  },
+  {
+    id: "tr-consulate",
+    code: "TR CG",
+    region: "TR",
+    categoryEn: "Consulate-General (NSW & QLD)",
+    categoryTr: "Başkonsolosluk (NSW & QLD)",
+    nameEn: "Consulate-General of Türkiye in Sydney",
+    nameTr: "T.C. Sidney Başkonsolosluğu",
+    descEn:
+      "Consular, commercial attestation, and community services covering Queensland and New South Wales.",
+    descTr:
+      "Queensland ve Yeni Güney Galler bölgelerine hizmet veren konsolosluk, ticari tasdik ve vatandaşlık işlemleri mercii.",
+    url: "https://sydney-cg.mfa.gov.tr",
+  },
+  {
+    id: "tr-trade",
+    code: "TRADE",
+    region: "TR",
+    categoryEn: "Commercial Counsellor",
+    categoryTr: "Ticaret Bakanlığı",
+    nameEn: "Ministry of Trade of Türkiye",
+    nameTr: "T.C. Ticaret Bakanlığı",
+    descEn:
+      "Official Turkish export incentives, bilateral trade agreements, and Commercial Counsellor market intelligence.",
+    descTr:
+      "Türkiye'nin resmi ihracat teşvikleri, dış ticaret mevzuatı ve Ticaret Müşavirliği pazar istihbaratı portalı.",
+    url: "https://www.trade.gov.tr",
+  },
+  {
+    id: "deik",
+    code: "DEİK",
+    region: "TR",
+    categoryEn: "Bilateral Business Council",
+    categoryTr: "İkili İş Konseyi",
+    nameEn: "DEİK · Foreign Economic Relations Board",
+    nameTr: "DEİK · Türkiye–Avustralya İş Konseyi",
+    descEn:
+      "Türkiye's Foreign Economic Relations Board leading the Türkiye–Australia Business Council and private-sector delegations.",
+    descTr:
+      "Türkiye–Avustralya İş Konseyi aracılığıyla özel sektör heyetlerini ve ikili yatırım ortaklıklarını koordine eden kurum.",
+    url: "https://www.deik.org.tr",
+  },
+  {
+    id: "austrade",
+    code: "AUSTRADE",
+    region: "AU",
+    categoryEn: "Federal Trade Commission",
+    categoryTr: "Federal Ticaret Komisyonu",
+    nameEn: "Austrade",
+    nameTr: "Austrade · Avustralya Ticaret Komisyonu",
+    descEn:
+      "Australian Government trade, investment, and EMDG export grant agency with regional representation covering Türkiye.",
+    descTr:
+      "Avustralya Federal Hükümeti'nin ihracat, yatırım ve EMDG hibe programlarını yürüten resmi ticaret ajansı.",
+    url: "https://www.austrade.gov.au",
+  },
+  {
+    id: "icn",
+    code: "ICN",
+    region: "QLD",
+    categoryEn: "Brisbane 2032 Supply Chain",
+    categoryTr: "Brisbane 2032 Tedarik Ağı",
+    nameEn: "Industry Capability Network (ICN)",
+    nameTr: "Industry Capability Network (ICN)",
+    descEn:
+      "Gateway connecting domestic and international joint-venture suppliers with Brisbane 2032 and major QLD infrastructure tenders.",
+    descTr:
+      "Yerli ve uluslararası ortak girişim tedarikçilerini Brisbane 2032 ve büyük Queensland altyapı ihaleleriyle buluşturan platform.",
+    url: "https://gateway.icn.org.au/brisbane2032games",
+  },
+];
+
+export const SPONSORSHIP_TIERS: SponsorshipTier[] = [
+  {
+    id: "platinum",
+    nameEn: "Platinum Partner",
+    nameTr: "Platin Partner",
+    badgeEn: "Annual Headline",
+    badgeTr: "Yıllık Ana Partner",
+    summaryEn:
+      "Headline branding across all QTCCI events, homepage & directory placement, delegation co-hosting, and executive roundtable speaking.",
+    summaryTr:
+      "Tüm QTCCI etkinliklerinde ana marka görünürlüğü, ana sayfa ve rehberde öne çıkarma, heyet ev sahipliği ve yönetici panellerinde konuşma hakkı.",
+  },
+  {
+    id: "gold",
+    nameEn: "Gold Corporate Sponsor",
+    nameTr: "Altın Kurumsal Sponsor",
+    badgeEn: "Year-Round",
+    badgeTr: "Yıl Boyu Görünürlük",
+    summaryEn:
+      "Featured placement in the QTCCI Member Directory, co-branded bilateral briefing spotlight, and priority B2B introductions.",
+    summaryTr:
+      "QTCCI Üye Rehberinde öncelikli konumlandırma, ortak markalı sektörel bülten görünürlüğü ve öncelikli B2B tanıştırma desteği.",
+  },
+  {
+    id: "event",
+    nameEn: "Seminar & Event Sponsor",
+    nameTr: "Seminer ve Etkinlik Sponsoru",
+    badgeEn: "Single Briefing",
+    badgeTr: "Etkinlik Bazlı",
+    summaryEn:
+      "Exclusive sponsor of a Brisbane executive mixer or online bilateral seminar with keynote welcome and direct attendee outreach.",
+    summaryTr:
+      "Brisbane'deki yönetici buluşmaları veya çevrimiçi ikili seminerlerde özel açılış konuşması ve katılımcı ağına doğrudan erişim imkânı.",
   },
 ];

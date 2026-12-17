@@ -3,6 +3,7 @@
 import React from "react";
 import { Award, Briefcase, Linkedin, Mail } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { StakeholdersPartnersStrip } from "@/components/StakeholdersPartnersStrip";
 import { useLanguage } from "@/components/LanguageProvider";
 import { BOARD_MEMBERS } from "@/data/siteContent";
 
@@ -116,6 +117,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <StakeholdersPartnersStrip showSponsors={false} />
     </div>
   );
 }
