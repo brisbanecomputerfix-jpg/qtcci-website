@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { safeHttpUrl } from "@/lib/validation";
 
 const resourceSchema = z.object({
   kind: z.literal("resource"),
@@ -15,8 +16,8 @@ const resourceSchema = z.object({
   summaryTr: z.string().min(10).max(2000),
   keyTakeawaysEn: z.string().max(2500).optional().nullable(),
   keyTakeawaysTr: z.string().max(2500).optional().nullable(),
-  slidesUrl: z.string().max(400).optional().nullable(),
-  recordingUrl: z.string().max(400).optional().nullable(),
+  slidesUrl: safeHttpUrl(400).optional(),
+  recordingUrl: safeHttpUrl(400).optional(),
   featured: z.boolean().optional(),
 });
 
@@ -39,7 +40,7 @@ const advisorSchema = z.object({
   memberBenefitTr: z.string().min(5).max(500),
   contactEmail: z.string().email(),
   contactPhone: z.string().max(40).optional().nullable(),
-  website: z.string().max(240).optional().nullable(),
+  website: safeHttpUrl(400).optional(),
 });
 
 const perkSchema = z.object({
@@ -59,7 +60,7 @@ const perkSchema = z.object({
   descriptionEn: z.string().min(10).max(1500),
   descriptionTr: z.string().min(10).max(1500),
   redemptionCode: z.string().min(3).max(60),
-  redemptionUrl: z.string().max(300).optional().nullable(),
+  redemptionUrl: safeHttpUrl(400).optional(),
   validUntil: z.string().max(60).optional().nullable(),
 });
 

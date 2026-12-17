@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { safeHttpUrl } from "@/lib/validation";
 
 const profileSchema = z.object({
   fullName: z.string().min(2).max(120).optional(),
@@ -13,8 +14,8 @@ const profileSchema = z.object({
   country: z.string().max(80).nullable().optional(),
   tradeFocus: z.string().max(200).nullable().optional(),
   phone: z.string().max(40).nullable().optional(),
-  website: z.string().max(240).nullable().optional(),
-  linkedinUrl: z.string().max(240).nullable().optional(),
+  website: safeHttpUrl(240).optional(),
+  linkedinUrl: safeHttpUrl(240).optional(),
   isDirectoryPublic: z.boolean().optional(),
 });
 

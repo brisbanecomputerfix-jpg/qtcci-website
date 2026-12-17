@@ -100,10 +100,20 @@ export async function PATCH(
       resetUrl = `${siteUrl}/reset-password?token=${rawToken}`;
     }
   } else if (linkedUserId) {
-    await prisma.user.update({
+    const targetUser = await prisma.user.findUnique({
       where: { id: linkedUserId },
-      data: { membershipStatus: "REJECTED" },
+      select: { id: true, role: true, membershipStatus: true },
     });
+    if (
+      targetUser &&
+      targetUser.role !== "ADMIN" &&
+      targetUser.membershipStatus === "PENDING"
+    ) {
+      await prisma.user.update({
+        where: { id: linkedUserId },
+        data: { membershipStatus: "REJECTED" },
+      });
+    }
   }
 
   const updatedApp = await prisma.membershipApplication.update({

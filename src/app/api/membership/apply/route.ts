@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { hashPassword, setSessionCookie } from "@/lib/auth";
+import { getCurrentUser, hashPassword, setSessionCookie } from "@/lib/auth";
 import { sendMembershipApplicationEmails } from "@/lib/mailer";
+import {
+  checkRateLimit,
+  getClientIp,
+  rateLimitResponse,
+} from "@/lib/rateLimit";
 
 const applySchema = z.object({
   tier: z.enum(["CORPORATE", "INDIVIDUAL", "STUDENT"]),
@@ -18,13 +23,21 @@ const applySchema = z.object({
   industry: z.string().max(120).optional(),
   educationalInstitution: z.string().max(160).optional(),
   educationalProgram: z.string().max(160).optional(),
-  activities: z.array(z.string()).default([]),
+  activities: z.array(z.string().max(120)).max(20).default([]),
   otherActivity: z.string().max(240).optional(),
   constitutionConsent: z.literal(true),
   portalPassword: z.string().min(8).max(100).optional().or(z.literal("")),
 });
 
+const ONE_HOUR_MS = 60 * 60 * 1000;
+
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const ipLimit = checkRateLimit(`apply:ip:${ip}`, 5, ONE_HOUR_MS);
+  if (!ipLimit.allowed) {
+    return rateLimitResponse(ipLimit.retryAfterSec);
+  }
+
   try {
     const body = await req.json();
     const parsed = applySchema.safeParse(body);
@@ -40,11 +53,15 @@ export async function POST(req: NextRequest) {
 
     const d = parsed.data;
     const email = d.email.trim().toLowerCase();
+    const currentUser = await getCurrentUser();
 
-    let linkedUser = await prisma.user.findUnique({ where: { email } });
-    if (!linkedUser && d.portalPassword && d.portalPassword.length >= 8) {
+    const existingUser = await prisma.user.findUnique({ where: { email } });
+    let linkedUserId: string | null = null;
+    let accountCreated = false;
+
+    if (!existingUser && d.portalPassword && d.portalPassword.length >= 8) {
       const passwordHash = await hashPassword(d.portalPassword);
-      linkedUser = await prisma.user.create({
+      const createdUser = await prisma.user.create({
         data: {
           email,
           passwordHash,
@@ -61,11 +78,20 @@ export async function POST(req: NextRequest) {
         },
       });
 
+      linkedUserId = createdUser.id;
+      accountCreated = true;
+
       await setSessionCookie({
-        userId: linkedUser.id,
-        email: linkedUser.email,
-        role: linkedUser.role,
+        userId: createdUser.id,
+        email: createdUser.email,
+        role: createdUser.role,
       });
+    } else if (
+      existingUser &&
+      currentUser &&
+      currentUser.email.toLowerCase() === email
+    ) {
+      linkedUserId = existingUser.id;
     }
 
     const application = await prisma.membershipApplication.create({
@@ -87,7 +113,7 @@ export async function POST(req: NextRequest) {
         otherActivity: d.otherActivity?.trim() || null,
         constitutionConsent: true,
         status: "PENDING",
-        userId: linkedUser?.id ?? null,
+        userId: linkedUserId,
       },
     });
 
@@ -98,7 +124,7 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json(
-      { application, accountCreated: Boolean(linkedUser && d.portalPassword) },
+      { application, accountCreated },
       { status: 201 }
     );
   } catch {

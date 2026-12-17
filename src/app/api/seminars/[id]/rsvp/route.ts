@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { getSectionAccessMode, isActiveMember } from "@/lib/accessControl";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import {
+  checkRateLimit,
+  getClientIp,
+  rateLimitResponse,
+} from "@/lib/rateLimit";
 
 const guestRsvpSchema = z.object({
   attendeeName: z.string().min(2).max(120),
@@ -9,12 +15,24 @@ const guestRsvpSchema = z.object({
   companyName: z.string().max(160).optional(),
 });
 
+const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
+
 export async function POST(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
   const { id } = await context.params;
-  const user = await getCurrentUser();
+  const [user, sectionMode] = await Promise.all([
+    getCurrentUser(),
+    getSectionAccessMode("seminars"),
+  ]);
+
+  if (sectionMode === "MEMBERS_ONLY" && !isActiveMember(user)) {
+    return NextResponse.json(
+      { error: "Active QTCCI membership is required to access Seminars & Events." },
+      { status: 403 }
+    );
+  }
 
   const seminar = await prisma.seminar.findUnique({
     where: { id },
@@ -32,7 +50,7 @@ export async function POST(
         { status: 401 }
       );
     }
-    if (user.membershipStatus !== "ACTIVE" && user.role !== "ADMIN") {
+    if (!isActiveMember(user)) {
       return NextResponse.json(
         { error: "Your membership is currently pending Board approval." },
         { status: 403 }
@@ -52,6 +70,12 @@ export async function POST(
   let companyName = user?.companyName ?? null;
 
   if (!user) {
+    const ip = getClientIp(req);
+    const ipLimit = checkRateLimit(`rsvp:ip:${ip}`, 15, FIFTEEN_MINUTES_MS);
+    if (!ipLimit.allowed) {
+      return rateLimitResponse(ipLimit.retryAfterSec);
+    }
+
     const body = await req.json().catch(() => ({}));
     const parsed = guestRsvpSchema.safeParse(body);
     if (!parsed.success) {
@@ -63,6 +87,22 @@ export async function POST(
     attendeeName = parsed.data.attendeeName.trim();
     attendeeEmail = parsed.data.attendeeEmail.trim().toLowerCase();
     companyName = parsed.data.companyName?.trim() || null;
+
+    const existingOwnedRsvp = await prisma.seminarRsvp.findUnique({
+      where: {
+        seminarId_attendeeEmail: {
+          seminarId: seminar.id,
+          attendeeEmail,
+        },
+      },
+      select: { userId: true },
+    });
+    if (existingOwnedRsvp?.userId) {
+      return NextResponse.json(
+        { error: "Please sign in to manage this member RSVP." },
+        { status: 409 }
+      );
+    }
   }
 
   const rsvp = await prisma.seminarRsvp.upsert({

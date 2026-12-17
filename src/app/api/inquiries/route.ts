@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { sendInquiryNotificationEmails } from "@/lib/mailer";
+import {
+  checkRateLimit,
+  getClientIp,
+  rateLimitResponse,
+} from "@/lib/rateLimit";
 
 const inquirySchema = z.object({
   source: z.enum(["CONTACT", "SEMINAR", "SERVICE"]).default("CONTACT"),
@@ -12,7 +17,15 @@ const inquirySchema = z.object({
   message: z.string().min(4).max(3000),
 });
 
+const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
+
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const ipLimit = checkRateLimit(`inquiry:ip:${ip}`, 6, FIFTEEN_MINUTES_MS);
+  if (!ipLimit.allowed) {
+    return rateLimitResponse(ipLimit.retryAfterSec);
+  }
+
   try {
     const body = await req.json();
     const parsed = inquirySchema.safeParse(body);

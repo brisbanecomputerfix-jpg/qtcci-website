@@ -25,6 +25,13 @@ export async function PATCH(
     return NextResponse.json({ error: "Invalid member update." }, { status: 400 });
   }
 
+  if (id === admin.id && parsed.data.role === "MEMBER") {
+    return NextResponse.json(
+      { error: "You cannot remove your own admin role." },
+      { status: 400 }
+    );
+  }
+
   const existing = await prisma.user.findUnique({ where: { id } });
   if (!existing) {
     return NextResponse.json({ error: "Member not found." }, { status: 404 });
@@ -48,6 +55,22 @@ export async function PATCH(
       memberNumber,
       joinedAt,
       expiresAt,
+    },
+    select: {
+      id: true,
+      email: true,
+      fullName: true,
+      role: true,
+      membershipTier: true,
+      membershipStatus: true,
+      memberNumber: true,
+      companyName: true,
+      industry: true,
+      city: true,
+      country: true,
+      joinedAt: true,
+      expiresAt: true,
+      updatedAt: true,
     },
   });
 

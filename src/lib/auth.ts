@@ -6,15 +6,28 @@ import { prisma } from "./prisma";
 
 export const SESSION_COOKIE_NAME = "qtcci_session";
 
+// Valid 60-character bcrypt hash used to equalize response timing when an account does not exist
+export const DUMMY_PASSWORD_HASH =
+  "$2b$12$C6UzMDM.H6dfI/f/IKxGhu3p1xS9vF1pM1L0H9mR8n2zE0gZ0H8eO";
+
 function getJwtSecret(): Uint8Array {
-  const secret =
-    process.env.JWT_SECRET ||
-    "qtcci-dev-secret-change-in-production-min-32-chars";
-  return new TextEncoder().encode(secret);
+  const secret = process.env.JWT_SECRET;
+  if (process.env.NODE_ENV === "production") {
+    if (!secret || secret.length < 32) {
+      throw new Error(
+        "JWT_SECRET must be set to at least 32 characters in production."
+      );
+    }
+    return new TextEncoder().encode(secret);
+  }
+
+  return new TextEncoder().encode(
+    secret || "qtcci-dev-secret-change-in-production-min-32-chars"
+  );
 }
 
 export async function hashPassword(password: string): Promise<string> {
-  return bcrypt.hash(password, 10);
+  return bcrypt.hash(password, 12);
 }
 
 export async function verifyPassword(

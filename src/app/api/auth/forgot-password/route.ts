@@ -3,12 +3,25 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { createPasswordResetToken } from "@/lib/auth";
 import { sendPasswordResetEmail } from "@/lib/mailer";
+import {
+  checkRateLimit,
+  getClientIp,
+  rateLimitResponse,
+} from "@/lib/rateLimit";
 
 const forgotSchema = z.object({
   email: z.string().email(),
 });
 
+const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
+
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const ipLimit = checkRateLimit(`forgot:ip:${ip}`, 15, FIFTEEN_MINUTES_MS);
+  if (!ipLimit.allowed) {
+    return rateLimitResponse(ipLimit.retryAfterSec);
+  }
+
   try {
     const body = await req.json();
     const parsed = forgotSchema.safeParse(body);
@@ -20,6 +33,15 @@ export async function POST(req: NextRequest) {
     }
 
     const email = parsed.data.email.trim().toLowerCase();
+    const pairLimit = checkRateLimit(
+      `forgot:pair:${ip}:${email}`,
+      5,
+      FIFTEEN_MINUTES_MS
+    );
+    if (!pairLimit.allowed) {
+      return rateLimitResponse(pairLimit.retryAfterSec);
+    }
+
     const user = await prisma.user.findUnique({
       where: { email },
       select: { id: true, email: true, fullName: true },

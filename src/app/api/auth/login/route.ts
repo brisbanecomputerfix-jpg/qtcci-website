@@ -1,14 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { setSessionCookie, verifyPassword } from "@/lib/auth";
+import {
+  DUMMY_PASSWORD_HASH,
+  setSessionCookie,
+  verifyPassword,
+} from "@/lib/auth";
+import {
+  checkRateLimit,
+  getClientIp,
+  rateLimitResponse,
+} from "@/lib/rateLimit";
 
 const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(6),
 });
 
+const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
+
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const ipLimit = checkRateLimit(`login:ip:${ip}`, 30, FIFTEEN_MINUTES_MS);
+  if (!ipLimit.allowed) {
+    return rateLimitResponse(ipLimit.retryAfterSec);
+  }
+
   try {
     const body = await req.json();
     const parsed = loginSchema.safeParse(body);
@@ -20,8 +37,18 @@ export async function POST(req: NextRequest) {
     }
 
     const email = parsed.data.email.trim().toLowerCase();
+    const pairLimit = checkRateLimit(
+      `login:pair:${ip}:${email}`,
+      10,
+      FIFTEEN_MINUTES_MS
+    );
+    if (!pairLimit.allowed) {
+      return rateLimitResponse(pairLimit.retryAfterSec);
+    }
+
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user) {
+      await verifyPassword(parsed.data.password, DUMMY_PASSWORD_HASH);
       return NextResponse.json(
         { error: "Invalid email or password." },
         { status: 401 }

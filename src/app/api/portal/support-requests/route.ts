@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { isActiveMember } from "@/lib/accessControl";
 import { sendSupportRequestEmails } from "@/lib/mailer";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit, rateLimitResponse } from "@/lib/rateLimit";
 
 const supportRequestSchema = z.object({
   requestType: z.enum([
@@ -24,6 +25,8 @@ const supportRequestSchema = z.object({
   urgency: z.enum(["STANDARD", "URGENT"]).default("STANDARD"),
 });
 
+const ONE_HOUR_MS = 60 * 60 * 1000;
+
 export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
   if (!user) {
@@ -34,6 +37,11 @@ export async function POST(req: NextRequest) {
       { error: "Only Active QTCCI members can submit Chamber Support requests." },
       { status: 403 }
     );
+  }
+
+  const userLimit = checkRateLimit(`support:user:${user.id}`, 10, ONE_HOUR_MS);
+  if (!userLimit.allowed) {
+    return rateLimitResponse(userLimit.retryAfterSec);
   }
 
   try {

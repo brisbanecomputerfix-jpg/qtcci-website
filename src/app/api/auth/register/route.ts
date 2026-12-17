@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { hashPassword, setSessionCookie } from "@/lib/auth";
+import {
+  checkRateLimit,
+  getClientIp,
+  rateLimitResponse,
+} from "@/lib/rateLimit";
 
 const registerSchema = z.object({
   fullName: z.string().min(2).max(120),
@@ -15,7 +20,15 @@ const registerSchema = z.object({
   country: z.string().max(80).optional(),
 });
 
+const ONE_HOUR_MS = 60 * 60 * 1000;
+
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const ipLimit = checkRateLimit(`register:ip:${ip}`, 5, ONE_HOUR_MS);
+  if (!ipLimit.allowed) {
+    return rateLimitResponse(ipLimit.retryAfterSec);
+  }
+
   try {
     const body = await req.json();
     const parsed = registerSchema.safeParse(body);
