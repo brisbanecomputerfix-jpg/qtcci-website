@@ -272,7 +272,7 @@ export default function SeminarsPage() {
                         </div>
                       </div>
 
-                      <div className="p-6">
+                      <div className="p-6 pb-0">
                         <h3 className="font-serif-display text-2xl font-bold text-[#0B1F3A]">
                           {lang === "tr" ? sem.titleTr : sem.titleEn}
                         </h3>
@@ -313,7 +313,7 @@ export default function SeminarsPage() {
                       </div>
                     </div>
 
-                    <div className="mx-6 mb-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div className="mx-6 mb-6 mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                       <button
                         type="button"
                         disabled={busyId === sem.id}
@@ -356,7 +356,7 @@ export default function SeminarsPage() {
           <h2 className="font-serif-display text-3xl font-bold text-[#0B1F3A] mb-8">
             {t.seminars.tracksTitle}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
             {SEMINAR_TRACKS.map((track) => (
               <div
                 key={track.id}

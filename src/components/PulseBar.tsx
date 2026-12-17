@@ -81,20 +81,23 @@ export function PulseBar() {
 
   return (
     <div className="no-print relative z-50 bg-[#0B1F3A] text-slate-200 border-b border-white/10 text-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
         {/* Dual Clocks */}
-        <div className="flex flex-wrap items-center gap-3 sm:gap-5">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-4">
           <div className="flex items-center gap-1.5">
             <span
               className={`h-2 w-2 rounded-full ${
                 brisbane.isOpen ? "bg-emerald-400" : "bg-amber-400/70"
               }`}
             />
-            <span className="text-slate-400">{t.pulse.brisbane} (AEST)</span>
+            <span className="text-slate-400">
+              {t.pulse.brisbane}
+              <span className="hidden sm:inline"> (AEST)</span>
+            </span>
             <span className="font-mono-data font-medium text-white">
               {brisbane.timeStr}
             </span>
-            <span className="hidden md:inline text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">
+            <span className="hidden xl:inline text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">
               {brisbane.isOpen ? t.pulse.open : t.pulse.closed}
             </span>
           </div>
@@ -107,17 +110,20 @@ export function PulseBar() {
                 istanbul.isOpen ? "bg-emerald-400" : "bg-amber-400/70"
               }`}
             />
-            <span className="text-slate-400">{t.pulse.istanbul} (TRT)</span>
+            <span className="text-slate-400">
+              {t.pulse.istanbul}
+              <span className="hidden sm:inline"> (TRT)</span>
+            </span>
             <span className="font-mono-data font-medium text-white">
               {istanbul.timeStr}
             </span>
-            <span className="hidden md:inline text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">
+            <span className="hidden xl:inline text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">
               {istanbul.isOpen ? t.pulse.open : t.pulse.closed}
             </span>
           </div>
 
           <span
-            className={`hidden lg:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border ${
+            className={`hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border ${
               overlapActive
                 ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/30"
                 : "bg-white/5 text-slate-300 border-white/10"

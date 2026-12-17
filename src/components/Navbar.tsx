@@ -80,16 +80,16 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <Link
         href="/"
         onClick={onNavigate}
-        className="px-4 py-5 border-b border-white/10 flex flex-col items-center text-center group"
+        className="px-4 pt-4 pb-3.5 border-b border-white/10 flex flex-col items-center text-center group"
       >
-        <div className="h-40 w-40 rounded-full bg-white p-0 overflow-hidden shadow-[0_8px_28px_rgba(200,155,60,0.35)] ring-[3px] ring-[#C89B3C] group-hover:scale-105 transition">
+        <div className="h-36 w-36 xl:h-40 xl:w-40 rounded-full bg-white p-0 overflow-hidden shadow-[0_8px_28px_rgba(200,155,60,0.35)] ring-[3px] ring-[#C89B3C] group-hover:scale-105 transition">
           <img
             src="/images/brand/qtcci-logo.png"
             alt="Queensland Turkish Chamber of Commerce & Industry Logo"
             className="h-full w-full rounded-full object-contain scale-[1.12]"
           />
         </div>
-        <div className="mt-3 font-serif-display font-bold text-2xl tracking-tight text-white">
+        <div className="mt-2.5 font-serif-display font-bold text-xl xl:text-2xl tracking-tight text-white">
           QTCCI
         </div>
         <p className="mt-0.5 text-[11px] leading-snug text-slate-300 max-w-[200px]">
@@ -98,13 +98,13 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </Link>
 
       {/* Grouped Vertical Nav */}
-      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-4">
+      <nav className="flex-1 overflow-y-auto px-3 py-2.5 space-y-3">
         {NAV_GROUPS.map((group) => (
           <div key={group.headingEn}>
-            <div className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-[#C89B3C]">
+            <div className="px-3 mb-1 text-[10px] font-bold uppercase tracking-widest text-[#C89B3C]">
               {lang === "tr" ? group.headingTr : group.headingEn}
             </div>
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {group.items.map((item) => {
                 const Icon = item.icon;
                 const active =
@@ -116,7 +116,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                     key={item.href}
                     href={item.href}
                     onClick={onNavigate}
-                    className={`flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition ${
+                    className={`flex items-center justify-between gap-2.5 px-3 py-1.5 rounded-xl text-sm font-medium transition ${
                       active
                         ? "bg-[#C8102E] text-white shadow-sm"
                         : "text-slate-200 hover:bg-white/10 hover:text-white"
@@ -150,7 +150,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       {/* Account Footer */}
-      <div className="p-3.5 border-t border-white/10 bg-[#08172C] space-y-2">
+      <div className="p-3 border-t border-white/10 bg-[#08172C] space-y-1.5">
         {user ? (
           <>
             <Link
@@ -221,9 +221,9 @@ export function Navbar() {
 
   return (
     <>
-      <header className="no-print lg:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 h-20 flex items-center justify-between gap-3">
-        <Link href="/" className="flex items-center gap-3 min-w-0">
-          <div className="h-16 w-16 rounded-full bg-white p-0 overflow-hidden ring-2 ring-[#C89B3C]/85 shadow-sm shrink-0">
+      <header className="no-print lg:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 h-20 flex items-center justify-between gap-2.5 sm:gap-3">
+        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-white p-0 overflow-hidden ring-2 ring-[#C89B3C]/85 shadow-sm shrink-0">
             <img
               src="/images/brand/qtcci-logo.png"
               alt="QTCCI Crest"
@@ -244,14 +244,14 @@ export function Navbar() {
           {user ? (
             <Link
               href="/portal"
-              className="px-3 py-1.5 rounded-lg bg-[#0B1F3A] text-white text-xs font-semibold"
+              className="px-3 py-1.5 rounded-lg bg-[#0B1F3A] text-white text-xs font-semibold whitespace-nowrap"
             >
               {t.nav.portal}
             </Link>
           ) : (
             <Link
               href="/membership#apply"
-              className="px-3 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-semibold"
+              className="px-3 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-semibold whitespace-nowrap"
             >
               {t.nav.joinUs}
             </Link>

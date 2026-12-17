@@ -33,7 +33,7 @@ export function PageHero({
         }));
 
   return (
-    <section className="relative overflow-hidden bg-[#0B1F3A] text-white py-16 sm:py-24 border-b border-[#C89B3C]/30">
+    <section className="relative overflow-hidden bg-[#0B1F3A] text-white py-14 sm:py-20 border-b border-[#C89B3C]/30">
       <HeroBackgroundSlider
         slides={slides}
         intervalMs={6000}

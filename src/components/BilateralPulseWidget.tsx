@@ -54,7 +54,7 @@ export function BilateralPulseWidget() {
   });
 
   return (
-    <div className="rounded-2xl bg-[#0B1F3A]/78 backdrop-blur-md border border-[#C89B3C]/40 p-6 shadow-2xl text-white">
+    <div className="rounded-2xl bg-[#0B1F3A]/78 backdrop-blur-md border border-[#C89B3C]/40 p-5 sm:p-6 shadow-2xl text-white">
       <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-[#C89B3C] flex items-center gap-1.5">
@@ -75,7 +75,7 @@ export function BilateralPulseWidget() {
             <span>{t.pulse.brisbane}</span>
             <Clock className="w-3.5 h-3.5 text-[#C89B3C]" />
           </div>
-          <div className="mt-1 font-mono-data text-2xl font-bold tracking-tight text-white">
+          <div className="mt-1 font-mono-data text-xl xl:text-2xl font-bold tracking-tight text-white">
             {brisbaneTime}
           </div>
           <div className="text-[11px] text-slate-400">UTC+10 · QLD</div>
@@ -86,7 +86,7 @@ export function BilateralPulseWidget() {
             <span>{t.pulse.istanbul}</span>
             <Clock className="w-3.5 h-3.5 text-[#C8102E]" />
           </div>
-          <div className="mt-1 font-mono-data text-2xl font-bold tracking-tight text-white">
+          <div className="mt-1 font-mono-data text-xl xl:text-2xl font-bold tracking-tight text-white">
             {istanbulTime}
           </div>
           <div className="text-[11px] text-slate-400">UTC+3 · Türkiye</div>
@@ -105,7 +105,7 @@ export function BilateralPulseWidget() {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">
               AUD

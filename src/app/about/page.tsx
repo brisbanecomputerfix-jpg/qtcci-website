@@ -35,7 +35,7 @@ export default function AboutPage() {
             <p className="mt-3 text-slate-600">{t.about.boardSubtitle}</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {BOARD_MEMBERS.map((member) => (
               <div
                 key={member.id}

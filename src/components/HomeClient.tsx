@@ -112,7 +112,7 @@ export function HomeClient({
     <div>
       {/* HERO SECTION WITH OFFICIAL QTCCI.ORG.AU 6-SLIDE BACKGROUND SLIDER */}
       <section
-        className="relative overflow-hidden bg-[#0B1F3A] text-white min-h-[600px] lg:min-h-[660px] flex flex-col justify-between"
+        className="relative overflow-hidden bg-[#0B1F3A] text-white min-h-[560px] lg:min-h-[640px] flex flex-col justify-between"
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
       >
@@ -125,8 +125,8 @@ export function HomeClient({
           overlayClassName="bg-gradient-to-r from-[#0B1F3A]/82 via-[#0B1F3A]/55 to-[#0B1F3A]/35"
         />
 
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10 lg:pt-24 lg:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center flex-1">
-          <div className="lg:col-span-7 space-y-6">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8 lg:pt-20 lg:pb-10 grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center flex-1">
+          <div className="xl:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B1F3A]/65 backdrop-blur-md border border-[#C89B3C]/50 text-xs font-semibold uppercase tracking-widest text-[#F3E8CE]">
               <span className="h-2 w-2 rounded-full bg-[#C8102E]" />
               {t.hero.eyebrow}
@@ -166,7 +166,7 @@ export function HomeClient({
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="xl:col-span-5">
             <BilateralPulseWidget />
           </div>
         </div>
@@ -233,7 +233,7 @@ export function HomeClient({
       </section>
 
       {/* MISSION + METRICS + 6-SLIDE CORRIDOR GALLERY STRIP */}
-      <section className="py-16 bg-white border-b border-slate-200">
+      <section className="py-14 sm:py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-4">
             <p className="text-xs font-bold uppercase tracking-widest text-[#C8102E]">
@@ -278,7 +278,7 @@ export function HomeClient({
           </div>
 
           {/* 6-Slide Bilateral Visual Showcase Strip */}
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
             {HERO_SLIDES.map((slide, idx) => (
               <button
                 key={slide.src}
@@ -309,8 +309,8 @@ export function HomeClient({
       </section>
 
       {/* 4 EDITORIAL PILLARS: INFORM, GUIDE, CONNECT, ENHANCE */}
-      <section className="py-20 bg-[#FAF9F6]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="py-14 sm:py-16 lg:py-20 bg-[#FAF9F6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           {PILLARS.map((pillar, idx) => {
             const reverse = idx % 2 === 1;
             return (
@@ -331,7 +331,7 @@ export function HomeClient({
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/40 to-transparent" />
                 </div>
                 <div
-                  className={`lg:col-span-6 p-8 sm:p-12 flex flex-col justify-center ${
+                  className={`lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-center ${
                     reverse ? "lg:order-1" : ""
                   }`}
                 >
@@ -352,7 +352,7 @@ export function HomeClient({
       </section>
 
       {/* CHAMBER SERVICES VISUAL PREVIEW */}
-      <section className="py-20 bg-white border-t border-slate-200">
+      <section className="py-14 sm:py-16 lg:py-20 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div>
@@ -372,7 +372,7 @@ export function HomeClient({
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
             {SERVICES_LIST.map((svc) => (
               <Link
                 key={svc.id}
@@ -410,7 +410,7 @@ export function HomeClient({
       </section>
 
       {/* UPCOMING SEMINARS PREVIEW */}
-      <section className="py-20 bg-[#FAF9F6] border-y border-slate-200">
+      <section className="py-14 sm:py-16 lg:py-20 bg-[#FAF9F6] border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div>
@@ -430,7 +430,7 @@ export function HomeClient({
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {seminars.map((sem, idx) => {
               const coverImage =
                 sem.imageUrl || `/images/seminars/seminar-${(idx % 6) + 1}.jpg`;
@@ -467,7 +467,7 @@ export function HomeClient({
                       </div>
                     </div>
 
-                    <div className="p-6">
+                    <div className="p-6 pb-0">
                       <h3 className="font-serif-display text-xl font-bold text-[#0B1F3A] leading-snug">
                         {lang === "tr" ? sem.titleTr : sem.titleEn}
                       </h3>
@@ -477,7 +477,7 @@ export function HomeClient({
                     </div>
                   </div>
 
-                  <div className="mx-6 mb-6 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+                  <div className="mx-6 mb-6 mt-5 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
                     <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
                       <Calendar className="w-3.5 h-3.5 text-[#C8102E]" />
                       {new Date(sem.startsAt).toLocaleDateString("en-AU", {
@@ -501,11 +501,11 @@ export function HomeClient({
       </section>
 
       {/* TRADE BOARD + NEWSROOM BENTO */}
-      <section className="py-20 bg-white">
+      <section className="py-14 sm:py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Trade Board Column */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="flex items-end justify-between">
+            <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-[#C8102E]">
                   {t.tradeBoard.eyebrow}
@@ -516,7 +516,7 @@ export function HomeClient({
               </div>
               <Link
                 href="/trade-board"
-                className="text-sm font-semibold text-[#0B1F3A] hover:text-[#C8102E]"
+                className="text-sm font-semibold text-[#0B1F3A] hover:text-[#C8102E] shrink-0"
               >
                 {lang === "tr" ? "Panoya Git →" : "Explore Board →"}
               </Link>
@@ -529,7 +529,7 @@ export function HomeClient({
                   href="/trade-board"
                   className="group flex gap-4 rounded-2xl bg-[#FAF9F6] border border-slate-200 p-4 hover:border-[#C89B3C] transition shadow-xs"
                 >
-                  <div className="w-24 h-24 rounded-xl overflow-hidden shrink-0 bg-slate-100">
+                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden shrink-0 bg-slate-100">
                     <img
                       src={
                         TRADE_SECTOR_THUMBNAILS[
@@ -566,7 +566,7 @@ export function HomeClient({
 
           {/* Newsroom Column */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="flex items-end justify-between">
+            <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-[#C8102E]">
                   {t.news.eyebrow}
@@ -577,7 +577,7 @@ export function HomeClient({
               </div>
               <Link
                 href="/news"
-                className="text-sm font-semibold text-[#0B1F3A] hover:text-[#C8102E]"
+                className="text-sm font-semibold text-[#0B1F3A] hover:text-[#C8102E] shrink-0"
               >
                 {lang === "tr" ? "Tüm Haberler →" : "All Articles →"}
               </Link>
@@ -590,7 +590,7 @@ export function HomeClient({
                   href={`/news/${art.slug}`}
                   className="group flex gap-4 rounded-2xl bg-[#FAF9F6] border border-slate-200 p-4 hover:border-[#0B1F3A] transition shadow-xs"
                 >
-                  <div className="w-28 h-28 sm:w-32 sm:h-28 rounded-xl overflow-hidden shrink-0 bg-slate-100">
+                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden shrink-0 bg-slate-100">
                     <img
                       src={art.imageUrl || "/images/hero/brisbane-skyline.webp"}
                       alt={lang === "tr" ? art.titleTr : art.titleEn}
@@ -619,9 +619,9 @@ export function HomeClient({
       </section>
 
       {/* QUEENSLAND <-> TURKIYE TRADE & OPPORTUNITY HUB SPOTLIGHT */}
-      <section className="py-16 bg-[#FAF9F6] border-y border-slate-200">
+      <section className="py-14 sm:py-16 lg:py-20 bg-[#FAF9F6] border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-[#0B1F3A] text-white p-8 sm:p-10 border border-[#C89B3C]/40 shadow-xl">
+          <div className="relative overflow-hidden rounded-3xl bg-[#0B1F3A] text-white p-6 sm:p-8 lg:p-10 border border-[#C89B3C]/40 shadow-xl">
             <img
               src="/images/hero/slider-6.jpg"
               alt="Brisbane night skyline along the river"
@@ -751,7 +751,7 @@ export function HomeClient({
       </section>
 
       {/* MEMBERSHIP CTA BAND WITH BACKGROUND SLIDER */}
-      <section className="relative overflow-hidden py-20 bg-[#0B1F3A] text-white">
+      <section className="relative overflow-hidden py-14 sm:py-16 lg:py-20 bg-[#0B1F3A] text-white">
         <HeroBackgroundSlider
           slides={MEMBERSHIP_CTA_SLIDES}
           intervalMs={6500}
@@ -770,7 +770,7 @@ export function HomeClient({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {MEMBERSHIP_TIERS.map((tier) => (
               <div
                 key={tier.id}

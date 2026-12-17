@@ -43,7 +43,7 @@ function MembershipContent() {
       <section className="py-16 bg-[#FAF9F6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           {/* Tier Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {MEMBERSHIP_TIERS.map((tier) => (
               <div
                 key={tier.id}
@@ -73,7 +73,7 @@ function MembershipContent() {
                     </div>
                   </div>
 
-                  <div className="p-7 pb-0">
+                  <div className="p-6 pb-0">
                     <h2 className="font-serif-display text-3xl font-bold text-[#0B1F3A]">
                       {lang === "tr" ? tier.nameTr : tier.nameEn}
                     </h2>
@@ -94,7 +94,7 @@ function MembershipContent() {
                   </div>
                 </div>
 
-                <div className="p-7 pt-5 mt-8 border-t border-slate-100 space-y-2.5">
+                <div className="mx-6 mb-6 mt-6 pt-5 border-t border-slate-100 space-y-2.5">
                   <a
                     href="#apply"
                     onClick={() => setSelectedTier(tier.id)}
@@ -121,7 +121,7 @@ function MembershipContent() {
           </div>
 
           {/* Interactive Online Form */}
-          <div id="apply" className="scroll-mt-24">
+          <div id="apply" className="scroll-mt-36 lg:scroll-mt-20">
             <MembershipApplyForm
               selectedTier={selectedTier}
               onTierChange={setSelectedTier}

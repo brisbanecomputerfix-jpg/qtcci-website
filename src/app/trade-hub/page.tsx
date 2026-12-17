@@ -124,7 +124,7 @@ export default function TradeHubPage() {
       />
 
       {/* Sticky Quick-Jump Bar */}
-      <div className="bg-white border-b border-slate-200 sticky top-[104px] lg:top-10 z-20">
+      <div className="bg-white border-b border-slate-200 lg:sticky lg:top-[42px] z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center gap-2.5">
           <a
             href="#brisbane-2032"
@@ -149,7 +149,7 @@ export default function TradeHubPage() {
           </a>
           <a
             href="#hub-advisory"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#C8102E]/10 text-[#C8102E] text-xs font-semibold hover:bg-[#C8102E]/20 transition ml-auto"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#C8102E]/10 text-[#C8102E] text-xs font-semibold hover:bg-[#C8102E]/20 transition sm:ml-auto"
           >
             {isTr ? "Danışmanlık Talep Et →" : "Request Trade Advisory →"}
           </a>
@@ -159,7 +159,7 @@ export default function TradeHubPage() {
       {/* ============================================================
           SECTION 1: BRISBANE 2032 OLYMPICS & INFRASTRUCTURE GUIDE
          ============================================================ */}
-      <section id="brisbane-2032" className="py-16 sm:py-20 bg-[#FAF9F6] scroll-mt-32">
+      <section id="brisbane-2032" className="py-16 sm:py-20 bg-[#FAF9F6] scroll-mt-36 lg:scroll-mt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl">
@@ -199,7 +199,7 @@ export default function TradeHubPage() {
           </div>
 
           {/* 3 Official Procurement Portals */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {BRISBANE_2032_PORTALS.map((portal, idx) => {
               const portalImages = [
                 "/images/hero/brisbane-skyline.webp",
@@ -257,7 +257,7 @@ export default function TradeHubPage() {
                 ? "Türk ve QLD Firmaları İçin 4 Adımda İhalelere Hazırlık"
                 : "4-Step Pathway to Win Brisbane 2032 Work Packages"}
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
               {BRISBANE_2032_STEPS.map((st) => (
                 <div
                   key={st.step}
@@ -290,7 +290,7 @@ export default function TradeHubPage() {
                 ? "Öne Çıkan 6 İkili Tedarik Sektörü"
                 : "High-Potential Sectors for Turkish–Queensland Partnerships"}
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
               {BRISBANE_2032_SECTORS.map((sec) => (
                 <div
                   key={sec.titleEn}
@@ -332,7 +332,7 @@ export default function TradeHubPage() {
          ============================================================ */}
       <section
         id="checklists"
-        className="py-16 sm:py-20 bg-white border-y border-slate-200 scroll-mt-32"
+        className="py-16 sm:py-20 bg-white border-y border-slate-200 scroll-mt-36 lg:scroll-mt-28"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -515,7 +515,7 @@ export default function TradeHubPage() {
       {/* ============================================================
           SECTION 3: QLD SMALL BUSINESS GRANTS TRACKER
          ============================================================ */}
-      <section id="grants-tracker" className="py-16 sm:py-20 bg-[#FAF9F6] scroll-mt-32">
+      <section id="grants-tracker" className="py-16 sm:py-20 bg-[#FAF9F6] scroll-mt-36 lg:scroll-mt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-[#C8102E] flex items-center gap-1.5">
@@ -576,7 +576,7 @@ export default function TradeHubPage() {
           </div>
 
           {/* Grants Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {filteredGrants.map((grant) => (
               <div
                 key={grant.id}
@@ -636,7 +636,7 @@ export default function TradeHubPage() {
          ============================================================ */}
       <section
         id="hub-advisory"
-        className="py-16 bg-white border-t border-slate-200 scroll-mt-32"
+        className="py-16 bg-white border-t border-slate-200 scroll-mt-36 lg:scroll-mt-28"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C8102E] mb-2">
