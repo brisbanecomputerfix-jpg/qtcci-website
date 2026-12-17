@@ -18,7 +18,6 @@ import {
   Users,
 } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
-import { BilateralPulseWidget } from "./BilateralPulseWidget";
 import { HeroBackgroundSlider } from "./HeroBackgroundSlider";
 import {
   BOARD_MEMBERS,
@@ -70,20 +69,31 @@ const TRADE_SECTOR_THUMBNAILS = [
   "/images/pillars/enhance.jpg",
 ];
 
-const MEMBERSHIP_CTA_SLIDES = [
+const TRADE_HUB_SLIDES = [
   {
-    src: "/images/hero/istanbul-skyline.jpg",
-    alt: "Istanbul skyline overlooking the Sea of Marmara",
+    src: HERO_SLIDES[5].src,
+    alt: HERO_SLIDES[5].alt,
   },
   {
-    src: "/images/hero/slider-5.jpg",
-    alt: "Istanbul Suleymaniye Mosque and ferries at dusk",
+    src: HERO_SLIDES[0].src,
+    alt: HERO_SLIDES[0].alt,
   },
   {
-    src: "/images/hero/slider-3.jpg",
-    alt: "Golden Horn and Galata Bridge at sunset in Istanbul",
+    src: HERO_SLIDES[3].src,
+    alt: HERO_SLIDES[3].alt,
+  },
+  {
+    src: HERO_SLIDES[1].src,
+    alt: HERO_SLIDES[1].alt,
   },
 ];
+
+const MEMBERSHIP_CTA_SLIDES = [...HERO_SLIDES.slice(1), HERO_SLIDES[0]].map(
+  (s) => ({
+    src: s.src,
+    alt: s.alt,
+  })
+);
 
 export function HomeClient({
   seminars,
@@ -96,7 +106,6 @@ export function HomeClient({
 }) {
   const { lang, t } = useLanguage();
   const [heroIndex, setHeroIndex] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
 
   const activeSlide = HERO_SLIDES[heroIndex] ?? HERO_SLIDES[0];
 
@@ -111,34 +120,29 @@ export function HomeClient({
   return (
     <div>
       {/* HERO SECTION WITH OFFICIAL QTCCI.ORG.AU 6-SLIDE BACKGROUND SLIDER */}
-      <section
-        className="relative overflow-hidden bg-[#0B1F3A] text-white min-h-[560px] lg:min-h-[640px] flex flex-col justify-between"
-        onMouseEnter={() => setHeroPaused(true)}
-        onMouseLeave={() => setHeroPaused(false)}
-      >
+      <section className="relative overflow-hidden bg-[#0B1F3A] text-white min-h-[560px] lg:min-h-[640px] flex flex-col justify-between">
         <HeroBackgroundSlider
           slides={HERO_SLIDES}
           activeIndex={heroIndex}
           onIndexChange={setHeroIndex}
-          paused={heroPaused}
-          intervalMs={5500}
-          overlayClassName="bg-gradient-to-r from-[#0B1F3A]/82 via-[#0B1F3A]/55 to-[#0B1F3A]/35"
+          intervalMs={4500}
+          overlayClassName="bg-gradient-to-r from-[#0B1F3A]/58 via-[#0B1F3A]/22 to-transparent"
         />
 
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8 lg:pt-20 lg:pb-10 grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center flex-1">
-          <div className="xl:col-span-7 space-y-6">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8 lg:pt-20 lg:pb-10 flex items-center flex-1">
+          <div className="max-w-3xl space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0B1F3A]/65 backdrop-blur-md border border-[#C89B3C]/50 text-xs font-semibold uppercase tracking-widest text-[#F3E8CE]">
               <span className="h-2 w-2 rounded-full bg-[#C8102E]" />
               {t.hero.eyebrow}
             </div>
 
-            <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white drop-shadow-sm">
+            <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white [text-shadow:0_2px_14px_rgba(11,31,58,0.75)]">
               {t.hero.title}
             </h1>
 
             <div className="w-24 h-1 bg-gradient-to-r from-[#C8102E] via-[#C89B3C] to-transparent rounded-full" />
 
-            <p className="text-lg text-slate-100 max-w-2xl leading-relaxed drop-shadow-xs">
+            <p className="text-lg text-slate-100 max-w-2xl leading-relaxed [text-shadow:0_2px_14px_rgba(11,31,58,0.75)]">
               {t.hero.subtitle}
             </p>
 
@@ -159,15 +163,11 @@ export function HomeClient({
               </Link>
               <Link
                 href="/seminars"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-amber-200 hover:text-white font-semibold text-sm transition"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-amber-200 hover:text-white font-semibold text-sm transition [text-shadow:0_2px_10px_rgba(11,31,58,0.75)]"
               >
                 {t.hero.ctaSeminars} →
               </Link>
             </div>
-          </div>
-
-          <div className="xl:col-span-5">
-            <BilateralPulseWidget />
           </div>
         </div>
 
@@ -296,7 +296,7 @@ export function HomeClient({
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-[#0B1F3A]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/65 via-transparent to-transparent" />
                 <div className="absolute bottom-2 left-2.5 right-2.5">
                   <div className="text-[11px] font-semibold text-white leading-tight truncate">
                     {lang === "tr" ? slide.labelTr : slide.labelEn}
@@ -328,7 +328,7 @@ export function HomeClient({
                     alt={lang === "tr" ? pillar.titleTr : pillar.titleEn}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/25 to-transparent" />
                 </div>
                 <div
                   className={`lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-center ${
@@ -387,7 +387,7 @@ export function HomeClient({
                     decoding="async"
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/55 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/35 via-transparent to-transparent" />
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
@@ -448,7 +448,7 @@ export function HomeClient({
                         decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/65 via-transparent to-[#0B1F3A]/20" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/40 via-transparent to-transparent" />
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                         <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0B1F3A]/90 text-white backdrop-blur-xs">
                           {sem.category}
@@ -622,14 +622,11 @@ export function HomeClient({
       <section className="py-14 sm:py-16 lg:py-20 bg-[#FAF9F6] border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-3xl bg-[#0B1F3A] text-white p-6 sm:p-8 lg:p-10 border border-[#C89B3C]/40 shadow-xl">
-            <img
-              src="/images/hero/slider-6.jpg"
-              alt="Brisbane night skyline along the river"
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+            <HeroBackgroundSlider
+              slides={TRADE_HUB_SLIDES}
+              intervalMs={5500}
+              overlayClassName="bg-gradient-to-br from-[#0B1F3A]/62 via-[#132B4C]/48 to-[#0B1F3A]/58"
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-[#0B1F3A]/85 via-[#132B4C]/80 to-[#0B1F3A]/85 pointer-events-none" />
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/15">
               <div className="max-w-2xl">
@@ -638,12 +635,12 @@ export function HomeClient({
                     ? "Yeni Kaynak Merkezi · Queensland ↔ Türkiye"
                     : "Bilateral Resource Centre · Queensland ↔ Türkiye"}
                 </p>
-                <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl font-bold">
+                <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl font-bold [text-shadow:0_2px_10px_rgba(11,31,58,0.65)]">
                   {lang === "tr"
                     ? "Queensland ↔ Türkiye Ticaret ve Fırsat Merkezi"
                     : "Queensland ↔ Türkiye Trade & Opportunity Hub"}
                 </h2>
-                <p className="mt-2 text-sm text-slate-200">
+                <p className="mt-2 text-sm text-slate-100 [text-shadow:0_1px_8px_rgba(11,31,58,0.65)]">
                   {lang === "tr"
                     ? "Brisbane 2032 altyapı ihaleleri, uygulamalı gümrük/biyogüvenlik listeleri ve Queensland hibe takipçisi."
                     : "Navigate Brisbane 2032 Olympic procurement, plain-English import/export compliance checklists, and active QLD & TIQ grants."}
@@ -661,7 +658,7 @@ export function HomeClient({
             <div className="relative z-10 mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
               <Link
                 href="/trade-hub#brisbane-2032"
-                className="group rounded-2xl bg-[#0B1F3A]/75 hover:bg-[#0B1F3A]/90 backdrop-blur-md border border-white/20 overflow-hidden transition"
+                className="group rounded-2xl bg-[#0B1F3A]/65 hover:bg-[#0B1F3A]/85 backdrop-blur-md border border-white/20 overflow-hidden transition"
               >
                 <div className="h-28 overflow-hidden relative">
                   <img
@@ -671,7 +668,7 @@ export function HomeClient({
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/55 via-transparent to-transparent" />
                 </div>
                 <div className="p-5">
                   <Trophy className="w-5 h-5 text-[#C89B3C]" />
@@ -690,7 +687,7 @@ export function HomeClient({
 
               <Link
                 href="/trade-hub#checklists"
-                className="group rounded-2xl bg-[#0B1F3A]/75 hover:bg-[#0B1F3A]/90 backdrop-blur-md border border-white/20 overflow-hidden transition"
+                className="group rounded-2xl bg-[#0B1F3A]/65 hover:bg-[#0B1F3A]/85 backdrop-blur-md border border-white/20 overflow-hidden transition"
               >
                 <div className="h-28 overflow-hidden relative">
                   <img
@@ -700,7 +697,7 @@ export function HomeClient({
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/55 via-transparent to-transparent" />
                 </div>
                 <div className="p-5">
                   <ClipboardCheck className="w-5 h-5 text-[#C89B3C]" />
@@ -719,7 +716,7 @@ export function HomeClient({
 
               <Link
                 href="/trade-hub#grants-tracker"
-                className="group rounded-2xl bg-[#0B1F3A]/75 hover:bg-[#0B1F3A]/90 backdrop-blur-md border border-white/20 overflow-hidden transition"
+                className="group rounded-2xl bg-[#0B1F3A]/65 hover:bg-[#0B1F3A]/85 backdrop-blur-md border border-white/20 overflow-hidden transition"
               >
                 <div className="h-28 overflow-hidden relative">
                   <img
@@ -729,7 +726,7 @@ export function HomeClient({
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/55 via-transparent to-transparent" />
                 </div>
                 <div className="p-5">
                   <Award className="w-5 h-5 text-[#C89B3C]" />
@@ -754,8 +751,8 @@ export function HomeClient({
       <section className="relative overflow-hidden py-14 sm:py-16 lg:py-20 bg-[#0B1F3A] text-white">
         <HeroBackgroundSlider
           slides={MEMBERSHIP_CTA_SLIDES}
-          intervalMs={6500}
-          overlayClassName="bg-gradient-to-b from-[#0B1F3A]/82 via-[#0B1F3A]/75 to-[#0B1F3A]/86"
+          intervalMs={5500}
+          overlayClassName="bg-gradient-to-b from-[#0B1F3A]/60 via-[#0B1F3A]/45 to-[#0B1F3A]/65"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">

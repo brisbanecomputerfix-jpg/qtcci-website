@@ -62,7 +62,7 @@ function MembershipContent() {
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/75 via-[#0B1F3A]/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/55 via-[#0B1F3A]/10 to-transparent" />
                     <div className="absolute bottom-3 left-5 right-5 flex items-center justify-between gap-2">
                       <span className="text-xs font-bold uppercase tracking-widest text-[#F3E8CE]">
                         {tier.id}

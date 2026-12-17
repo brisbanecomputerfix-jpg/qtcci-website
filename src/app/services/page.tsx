@@ -55,7 +55,7 @@ export default function ServicesPage() {
                     alt={lang === "tr" ? svc.titleTr : svc.titleEn}
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/60 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/35 via-transparent to-transparent" />
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col">
@@ -92,7 +92,7 @@ export default function ServicesPage() {
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             />
-            <div className="absolute inset-0 bg-[#0B1F3A]/80 pointer-events-none" />
+            <div className="absolute inset-0 bg-[#0B1F3A]/60 pointer-events-none" />
             <div className="relative z-10 text-center sm:text-left">
               <p className="text-sm sm:text-base text-slate-100 font-medium">
                 {t.services.ctaCall}

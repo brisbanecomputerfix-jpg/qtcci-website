@@ -25,7 +25,7 @@ export function HeroBackgroundSlider({
   activeIndex,
   onIndexChange,
   paused = false,
-  overlayClassName = "bg-gradient-to-r from-[#0B1F3A]/82 via-[#0B1F3A]/55 to-[#0B1F3A]/35",
+  overlayClassName = "bg-gradient-to-r from-[#0B1F3A]/55 via-[#0B1F3A]/20 to-transparent",
   kenBurns = true,
 }: HeroBackgroundSliderProps) {
   const [internalIndex, setInternalIndex] = useState(0);
@@ -36,14 +36,14 @@ export function HeroBackgroundSlider({
 
   useEffect(() => {
     if (paused || slides.length <= 1) return;
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       const next = (currentIndex + 1) % slides.length;
       if (!isControlled) {
         setInternalIndex(next);
       }
       onIndexChange?.(next);
     }, intervalMs);
-    return () => clearInterval(timer);
+    return () => clearTimeout(timer);
   }, [paused, slides.length, intervalMs, currentIndex, isControlled, onIndexChange]);
 
   if (slides.length === 0) return null;
@@ -63,7 +63,7 @@ export function HeroBackgroundSlider({
             <img
               src={slide.src}
               alt={slide.alt}
-              loading={idx === 0 ? "eager" : "lazy"}
+              loading="eager"
               decoding="async"
               className={`w-full h-full object-cover object-center ${
                 kenBurns && isActive ? "animate-hero-kenburns" : ""
@@ -73,7 +73,7 @@ export function HeroBackgroundSlider({
         );
       })}
       <div className={`absolute inset-0 ${overlayClassName}`} />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/75 via-transparent to-[#0B1F3A]/25" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/40 via-transparent to-transparent" />
     </div>
   );
 }

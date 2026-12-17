@@ -252,7 +252,7 @@ export default function SeminarsPage() {
                           decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/65 via-transparent to-[#0B1F3A]/20" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/40 via-transparent to-transparent" />
                         <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
                           <span className="px-2.5 py-1 rounded-full bg-[#0B1F3A]/90 text-white text-xs font-semibold backdrop-blur-xs">
                             {sem.category}
@@ -370,7 +370,7 @@ export default function SeminarsPage() {
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/55 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/35 via-transparent to-transparent" />
                 </div>
                 <div className="p-5">
                   <h3 className="font-serif-display text-xl font-bold text-[#0B1F3A]">

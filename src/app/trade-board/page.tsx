@@ -225,7 +225,7 @@ export default function TradeBoardPage() {
                         decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/75 via-[#0B1F3A]/20 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/55 via-[#0B1F3A]/10 to-transparent" />
                       <div className="absolute bottom-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B1F3A]/90 text-white text-xs font-semibold backdrop-blur-xs">
                           <Handshake className="w-3.5 h-3.5 text-[#C89B3C]" />

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeftRight, Clock, Globe2, TrendingUp } from "lucide-react";
+import { ArrowLeftRight, Globe2, TrendingUp } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 
 interface ExchangeRateData {
@@ -77,7 +77,6 @@ export function PulseBar() {
 
   const audVal = parseFloat(audAmount) || 0;
   const tryVal = fx ? (audVal * fx.audToTry).toFixed(2) : "—";
-  const overlapActive = brisbane.isOpen && istanbul.isOpen;
 
   return (
     <div className="no-print relative z-50 bg-[#0B1F3A] text-slate-200 border-b border-white/10 text-xs">
@@ -121,17 +120,6 @@ export function PulseBar() {
               {istanbul.isOpen ? t.pulse.open : t.pulse.closed}
             </span>
           </div>
-
-          <span
-            className={`hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border ${
-              overlapActive
-                ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/30"
-                : "bg-white/5 text-slate-300 border-white/10"
-            }`}
-          >
-            <Clock className="w-3 h-3" />
-            {overlapActive ? t.pulse.overlapYes : t.pulse.overlapNo}
-          </span>
         </div>
 
         {/* FX Pill + Language Switcher */}
