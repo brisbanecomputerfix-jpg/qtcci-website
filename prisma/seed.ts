@@ -150,7 +150,7 @@ async function main() {
       country: "Australia",
       tradeFocus: "Industrial Machinery · Robotics · Manufacturing",
       linkedinUrl: "https://www.linkedin.com/in/sadullah-karatas000/",
-      avatarUrl: "/images/board/sadullah-karatas.jpg",
+      avatarUrl: "/images/board/sadullah-karatas-v2.jpg",
     },
     {
       email: "info@aegeanstone.example.com",

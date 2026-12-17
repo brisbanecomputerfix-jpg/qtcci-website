@@ -280,7 +280,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
     qualificationsTr: "Makine Mühendisliği Lisansı",
     email: "secretary@qtcci.org.au",
     linkedinUrl: "https://www.linkedin.com/in/sadullah-karatas000/",
-    imageUrl: "/images/board/sadullah-karatas.jpg",
+    imageUrl: "/images/board/sadullah-karatas-v2.jpg",
   },
 ];
 
