@@ -228,7 +228,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
     qualificationsTr: "Uluslararası Ekonomi ve Finans Yüksek Lisansı, MBA",
     email: "hasan@qtcci.org.au",
     linkedinUrl: "https://www.linkedin.com/in/hasan-basyigit-a0b274295/",
-    imageUrl: "/images/board/hasan-basyigit.jpg",
+    imageUrl: "/images/board/hasan-basyigit-v2.jpg",
   },
   {
     id: "nilufer-kurt",

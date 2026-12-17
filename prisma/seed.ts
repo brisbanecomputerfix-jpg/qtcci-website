@@ -102,7 +102,7 @@ async function main() {
       country: "Australia",
       tradeFocus: "Trade Finance · Investment · M&A Advisory",
       linkedinUrl: "https://www.linkedin.com/in/hasan-basyigit-a0b274295/",
-      avatarUrl: "/images/board/hasan-basyigit.jpg",
+      avatarUrl: "/images/board/hasan-basyigit-v2.jpg",
     },
     {
       email: "secretary@qtcci.org.au",
